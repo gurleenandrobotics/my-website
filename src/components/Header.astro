@@ -2,7 +2,7 @@
 import siteConfig from '../data/site-config';
 import CustomImage from './CustomImage.astro';
 
-const tagline = 'Hey welcome to my home on the internet (besides reddit ofc)';
+const tagline = Astro.url.pathname === '/' ? 'Hey welcome to my home on the internet (besides reddit ofc)' : siteConfig.title;
 const titleClass = 'text-theme-foreground font-serif text-2xl leading-tight font-medium sm:text-3xl';
 ---
 
@@ -33,6 +33,5 @@ const titleClass = 'text-theme-foreground font-serif text-2xl leading-tight font
                 </a>
             )
         }
-        {siteConfig.subtitle && <p class="text-sm leading-tight">{siteConfig.subtitle}</p>}
     </div>
 </header>

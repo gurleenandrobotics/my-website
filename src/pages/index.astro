@@ -5,27 +5,46 @@ import Hero from '../components/Hero.astro';
 import PostPreview from '../components/PostPreview.astro';
 import TechStack from '../components/TechStack.astro';
 import siteConfig from '../data/site-config';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseHead from '../components/BaseHead.astro';
+import '../styles/home.css';
 
 const letter = await getEntry('blog', 'a-love-letter');
 const featuredPosts = letter?.data.isFeatured ? [letter] : [];
 ---
 
-<BaseLayout description={siteConfig.description}>
-    <Hero {...siteConfig.hero} />
-    <TechStack />
-    {
-        featuredPosts?.length > 0 && (
-            <div class="mb-16 sm:mb-24">
-                <h2 class="mb-12 font-serif text-xl italic sm:mb-16 sm:text-2xl">Writing</h2>
-                {featuredPosts.map((post) => (
-                    <PostPreview post={post} class="mb-10 sm:mb-12" headingLevel="h3" />
-                ))}
-                <div class="mt-12 sm:mt-16">
-                    <Button href="/blog">View All Posts</Button>
-                </div>
-            </div>
-        )
-    }
-</BaseLayout>
-
+<!doctype html>
+<html lang="en" class="portfolio">
+    <head>
+        <BaseHead description={siteConfig.description} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500&display=swap" />
+    </head>
+    <body class="mx-auto max-w-[800px] px-5">
+        <nav aria-label="Main" class="flex flex-wrap gap-x-4 gap-y-2 pt-7 text-sm text-(--muted) sm:gap-x-7 sm:text-base">
+            {siteConfig.headerNavLinks?.map(({ href, text }) => (
+                <a href={href} aria-current={href === '/' ? 'page' : undefined}
+                    class="border-b-2 border-transparent pb-1 hover:text-(--ink) aria-[current=page]:border-(--copper) aria-[current=page]:text-(--ink)">
+                    {text}
+                </a>
+            ))}
+        </nav>
+        <main>
+            <Hero {...siteConfig.hero} />
+            <TechStack />
+            {
+                featuredPosts?.length > 0 && (
+                    <div class="mb-16 sm:mb-24">
+                        <h2 class="mb-12 font-serif text-xl italic sm:mb-16 sm:text-2xl">Writing</h2>
+                        {featuredPosts.map((post) => (
+                            <PostPreview post={post} class="mb-10 sm:mb-12" headingLevel="h3" />
+                        ))}
+                        <div class="mt-12 sm:mt-16">
+                            <Button href="/blog">View All Posts</Button>
+                        </div>
+                    </div>
+                )
+            }
+        </main>
+    </body>
+</html>

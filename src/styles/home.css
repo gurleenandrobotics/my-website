@@ -1,0 +1,66 @@
+html.portfolio {
+    --bg: #EEF1EC;
+    --surface: #F8FAF6;
+    --ink: #17251F;
+    --muted: #56655D;
+    --line: #C9D2CA;
+    --mask: #1F4D3A;
+    --copper: #B5652B;
+    --copper-soft: #F1DFD0;
+    --heading: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.portfolio body {
+    font: 400 17px/1.6 'Instrument Sans', 'Segoe UI', Arial, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.portfolio :is(h1, h2, h3, .role) {
+    font-family: var(--heading);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.portfolio h2 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.portfolio :focus-visible {
+    outline: 3px solid var(--copper);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio * {
+        transition: none !important;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    html.portfolio:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0F1A15;
+        --surface: #16251E;
+        --ink: #E7EEE8;
+        --muted: #9BAEA3;
+        --line: #2B4036;
+        --mask: #6FB08F;
+        --copper: #E08A4C;
+        --copper-soft: #3A2619;
+    }
+}
+
+html.portfolio[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0F1A15;
+    --surface: #16251E;
+    --ink: #E7EEE8;
+    --muted: #9BAEA3;
+    --line: #2B4036;
+    --mask: #6FB08F;
+    --copper: #E08A4C;
+    --copper-soft: #3A2619;
+}

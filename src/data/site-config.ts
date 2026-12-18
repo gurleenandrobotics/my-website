@@ -68,11 +68,11 @@ const siteConfig: SiteConfig = {
         },
         actions: [
             {
-                text: 'Get in touch →',
+                text: 'Get in touch',
                 href: '/contact'
             },
             {
-                text: 'View Projects →',
+                text: 'View projects',
                 href: '/projects'
             }
         ]

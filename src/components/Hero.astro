@@ -1,39 +1,32 @@
 ---
-import { marked } from 'marked';
-import type { Hero as HeroProps } from '../types';
-import Button from './Button.astro';
+import type { Hero as Props } from '../types';
 import CustomImage from './CustomImage.astro';
 
-type Props = HeroProps;
-
-const { title, image, text, actions } = Astro.props;
+const { title, image, actions } = Astro.props;
 ---
 
-{
-    (title || image?.src || text || (actions && actions.length > 0)) && (
-        <section class="mb-16 flex w-full flex-col gap-8 sm:mb-24">
-            {title && <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{title}</h1>}
-            {image?.src && (
-                <figure>
-                    <CustomImage
-                        class="w-full"
-                        {...image}
-                        widths={[480, 640, 768, 1024, 1536]}
-                        sizes="(min-width: 832px) 768px, calc(100vw - 32px)"
-                        fetchpriority="high"
-                        loading="eager"
-                    />
-                    {image.caption && <figcaption class="mt-1.5 text-xs sm:text-sm">{image.caption}</figcaption>}
-                </figure>
-            )}
-            {text && <div class="prose sm:prose-lg max-w-none" set:html={marked.parse(text)} />}
-            {actions && actions.length > 0 && (
-                <div class="flex flex-wrap gap-4">
-                    {actions.map((action) => (
-                        <Button href={action.href}>{action.text}</Button>
-                    ))}
-                </div>
-            )}
-        </section>
-    )
-}
+<section class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 pt-14 pb-10 sm:gap-8">
+    <div>
+        <p class="mb-3 text-[0.95rem] text-(--muted)">Hey welcome to my home on the internet (besides reddit ofc)</p>
+        <h1>{title}</h1>
+        <div class="mt-6 flex flex-wrap gap-3">
+            {actions?.map(({ href, text }) => (
+                <a href={href} class="rounded-full border-[1.5px] border-(--ink) px-5 py-2 text-base font-medium first:bg-(--ink) first:text-(--bg) hover:border-(--copper)">
+                    {text}
+                </a>
+            ))}
+        </div>
+    </div>
+    {image && (
+        <CustomImage {...image} width={396} loading="eager" fetchpriority="high"
+            class="size-[84px] rounded-full border-3 border-(--copper) object-cover min-[560px]:size-[132px]" />
+    )}
+</section>
+
+<style>
+    :global(.portfolio) h1 {
+        font-size: clamp(2.75rem, 9vw, 4.75rem);
+        line-height: .98;
+        letter-spacing: -.03em;
+    }
+</style>

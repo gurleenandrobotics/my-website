@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 24 104 104" width="32" height="32" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <!-- Palm -->
+  <rect id="palm" x="30" y="50" width="60" height="70" rx="8" fill="#444" stroke="white" stroke-width="2"/>
+  <!-- Thumb -->
+  <rect id="thumb" x="20" y="70" width="20" height="15" rx="3" fill="#444" stroke="white" stroke-width="2"/>
+  <!-- Index finger -->
+  <rect id="index" x="45" y="30" width="12" height="35" rx="2" fill="#444" stroke="white" stroke-width="2"/>
+  <!-- Middle finger -->
+  <rect id="middle" x="60" y="30" width="12" height="40" rx="2" fill="#444" stroke="white" stroke-width="2"/>
+  <!-- Ring finger -->
+  <rect id="ring" x="75" y="40" width="10" height="30" rx="2" fill="#444" stroke="white" stroke-width="2"/>
+  <!-- Pinky finger -->
+  <rect id="pinky" x="90" y="55" width="8" height="20" rx="2" fill="#444" stroke="white" stroke-width="2"/>
+</svg>

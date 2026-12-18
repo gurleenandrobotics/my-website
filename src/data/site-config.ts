@@ -9,7 +9,6 @@ const siteConfig: SiteConfig = {
         alt: 'Gurleen Batra'
     },
     title: 'Gurleen Batra',
-    subtitle: 'Computer Engineering @ Purdue · Embedded Systems · Robotics · PCB Design · ECE Merit Scholar',
     description: 'Computer engineering student at Purdue building robotics, embedded systems, and custom PCBs.',
     image: {
         src: '/dante-preview.jpg',
@@ -63,7 +62,6 @@ const siteConfig: SiteConfig = {
     ],
     hero: {
         title: 'Gurleen Batra',
-        text: "I'm **Gurleen Batra**, a Computer Engineering student at Purdue University specializing in **robotics, embedded systems, and PCB design**.\n\nI build hardware that moves and firmware that runs — from autonomous robotic hands and production GNSS firmware to custom multi-layer PCBs and Hardware-in-the-Loop test benches. Currently: Electronics Lead @ Autonomous Robotics Club · Undergraduate Researcher @ SoCET · ECE Merit Scholar.",
         image: {
             src: hero,
             alt: 'beautiful photo of gurleen batra in a black saree'

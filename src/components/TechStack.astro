@@ -1,123 +1,5 @@
----
-import { getCollection } from 'astro:content';
-
-const projects = await getCollection('projects');
-function projectById(id: string) {
-    const project = projects.find((entry) => entry.id === id);
-    if (!project) throw new Error(`Missing homepage project ${id}`);
-    return project;
-}
-
-const experience = [
-    {
-        id: "experience-wavelogix",
-        role: "Embedded Systems Intern",
-        company: "Wavelogix, Inc.",
-        dates: "May-Jul 2026",
-        project: projectById("project-2"),
-        teaser: "I built a test bench that torture-tests GNSS firmware and measures every bit of power it uses.",
-        bullets: [
-            "→ Deployed production C GNSS firmware on Quectel 4G modules using an FSM; maintained sub-2.0 HDOP",
-            "→ Built automated HIL test bench (Python, RPi, Nordic PPK2) for firmware validation & power profiling",
-            "→ Resolved STM32 telemetry bug + wrote unit tests; built full-stack Python GUI for manufacturing workflows"
-        ]
-    },
-    {
-        id: "experience-arc",
-        role: "Electronics Lead",
-        company: "Autonomous Robotics Club",
-        dates: "Aug 2024-Present",
-        project: projectById("project-1"),
-        teaser: "A robotic hand that plays piano, running on electronics I designed myself.",
-        bullets: [
-            "→ Built piano-playing robotic hand; PID finger control with <10% position error",
-            "→ Designed multi-layer PCB (KiCAD), buck converter, PMOS switch, and BLE wireless control",
-            "→ Migrating architecture from ESP32/MicroPython to STM32 for v2"
-        ]
-    },
-    {
-        id: "experience-socet",
-        role: "Undergraduate Researcher",
-        company: "SoCET",
-        dates: "Aug 2026-Present",
-        project: projectById("project-3"),
-        teaser: "Making sure a chip's clock signal arrives everywhere at the same time.",
-        bullets: [
-            "→ H-tree-based global clock distribution for the AFTx08 SoC in Synopsys Fusion Compiler (Tcl)",
-            "→ Configured clock buffers and routing to minimize skew in multi-source Clock Tree Synthesis (CTS)"
-        ]
-    },
-    {
-        id: "experience-humanoid",
-        role: "Electrical Engineer",
-        company: "Humanoid Robotics Club",
-        dates: "Jan 2025-Present",
-        teaser: "Designing the power and control boards for a humanoid robot's legs.",
-        bullets: [
-            "→ Led PCB design for the full-leg actuation system (Altium Designer)",
-            "→ Hardware testing & validation using proprietary Unitree software; sensor integration"
-        ]
-    },
-    {
-        id: "experience-rise",
-        role: "Director of RISE",
-        company: "Robotics & Intelligent Systems Expo",
-        project: projectById("project-8"),
-        teaser: "Running a student-led robotics expo, from sponsors to showtime."
-    },
-    {
-        id: "experience-mlh",
-        role: "Fire Evacuation and Live Location App",
-        company: "MLH x Innovate Her hackathon",
-        project: projectById("project-5"),
-        teaser: "A real-time evacuation app that won 1st place at an MLH hackathon."
-    }
-];
----
-
-<section class="pt-6 pb-10">
-    <h2>Experience and projects</h2>
-    <ul class="trace relative space-y-4 pl-9">
-        {experience.map(({ id, role, company, dates, teaser, bullets, project }) => (
-            <li class="experience-card relative rounded-[10px] border-[1.5px] bg-(--surface)">
-                <h3>
-                    <button type="button" aria-expanded="false" aria-controls={id}
-                        class="group grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 rounded-[10px] p-4 text-left sm:p-5">
-                        <span>
-                            <span class="role block text-[1.2rem]">{role}</span>
-                            <span class="mt-1 block text-[0.95rem] text-(--muted)">
-                                {company}{dates && <span class="inline-block"> ({dates})</span>}
-                            </span>
-                        </span>
-                        <span aria-hidden="true" class="grid size-[1.9rem] place-items-center rounded-full border-[1.5px] border-(--line) text-2xl leading-none transition duration-300 group-aria-expanded:rotate-45 group-aria-expanded:border-(--copper) group-aria-expanded:bg-(--copper) group-aria-expanded:text-(--bg)">+</span>
-                        <span class="col-span-2">{teaser}</span>
-                    </button>
-                </h3>
-                <div id={id} class="experience-details" inert>
-                    <div class="overflow-hidden">
-                        <div class="space-y-3 pr-5 pb-5 pl-[2.4rem]">
-                            {bullets ? (
-                                <ul class="space-y-1.5">
-                                    {bullets.map((bullet) => <li>{bullet}</li>)}
-                                </ul>
-                            ) : (
-                                <p>{project.data.description}</p>
-                            )}
-                            {project && (
-                                <a class="inline-block text-(--copper) underline underline-offset-4" href={`/projects/${project.id}/`}>
-                                    View project
-                                </a>
-                            )}
-                        </div>
-                    </div>
-                </div>
-            </li>
-        ))}
-    </ul>
-</section>
-
-<section class="pt-6 pb-10">
-    <h2>Technical skills</h2>
+<section class="mb-16 sm:mb-24">
+    <h2 class="mb-8 font-serif text-xl italic sm:mb-12 sm:text-2xl">Technical skills</h2>
 
     <div class="space-y-6">
         <!-- Programming -->
@@ -125,7 +7,7 @@ const experience = [
             <h3 class="mb-3 text-base">Programming</h3>
             <div class="flex flex-wrap gap-2">
                 {['Python', 'C', 'C++', 'MATLAB', 'MicroPython', 'JavaScript', 'HTML/CSS'].map((skill) => (
-                    <span class="skill-badge">{skill}</span>
+                    <span class="rounded-full border border-dashed border-main px-3 py-1 text-sm">{skill}</span>
                 ))}
             </div>
         </div>
@@ -135,7 +17,7 @@ const experience = [
             <h3 class="mb-3 text-base">Hardware & Microcontrollers</h3>
             <div class="flex flex-wrap gap-2">
                 {['ESP32', 'STM32', 'FPGA', 'Verilog', 'Raspberry Pi', 'Sensors', 'Motors'].map((skill) => (
-                    <span class="skill-badge">{skill}</span>
+                    <span class="rounded-full border border-dashed border-main px-3 py-1 text-sm">{skill}</span>
                 ))}
             </div>
         </div>
@@ -145,7 +27,7 @@ const experience = [
             <h3 class="mb-3 text-base">Tools & Frameworks</h3>
             <div class="flex flex-wrap gap-2">
                 {['KiCAD', 'Altium Designer', 'LTSpice', 'TensorFlow', 'Fusion 360', 'MongoDB', 'ROS2'].map((skill) => (
-                    <span class="skill-badge">{skill}</span>
+                    <span class="rounded-full border border-dashed border-main px-3 py-1 text-sm">{skill}</span>
                 ))}
             </div>
         </div>
@@ -155,77 +37,9 @@ const experience = [
             <h3 class="mb-3 text-base">Other</h3>
             <div class="flex flex-wrap gap-2">
                 {['Linux', 'Git', 'Docker', 'API Integration', 'PLC Programming'].map((skill) => (
-                    <span class="skill-badge">{skill}</span>
+                    <span class="rounded-full border border-dashed border-main px-3 py-1 text-sm">{skill}</span>
                 ))}
             </div>
         </div>
     </div>
 </section>
-
-<script>
-    document.addEventListener('click', (event) => {
-        if (!(event.target instanceof Element)) return;
-        const button = event.target.closest('.experience-card button');
-        if (!button) return;
-        const panel = document.getElementById(button.getAttribute('aria-controls') ?? '');
-        if (!panel) return;
-
-        panel.inert = !panel.inert;
-        button.setAttribute('aria-expanded', String(!panel.inert));
-    });
-</script>
-
-<style>
-    .skill-badge {
-        padding: .25rem .65rem;
-        border: 1.5px solid var(--line);
-        border-radius: 6px;
-        background: var(--surface);
-        font-size: .9rem;
-    }
-    .trace::before, .experience-card::before, .experience-card::after {
-        content: '';
-        position: absolute;
-        background: var(--line);
-    }
-    .trace::before {
-        inset: 0 auto 0 .7rem;
-        width: 3px;
-    }
-    .experience-card {
-        --trace: var(--line);
-        border-color: var(--trace);
-    }
-    .experience-card:has([aria-expanded="true"]) {
-        --trace: var(--copper);
-        --node: var(--copper);
-    }
-    .experience-card::before {
-        top: 2rem;
-        right: 100%;
-        width: 1.1rem;
-        height: 3px;
-        background: var(--trace);
-    }
-    .experience-card::after {
-        top: 2rem;
-        left: -1.55rem;
-        transform: translate(-50%, calc(-50% + 1.5px));
-        width: .95rem;
-        height: .95rem;
-        border: 3px solid var(--trace);
-        border-radius: 50%;
-        background: var(--node, var(--bg));
-    }
-    .experience-card h3 {
-        font: inherit;
-    }
-    .experience-details {
-        display: grid;
-        grid-template-rows: 1fr;
-        transition: grid-template-rows .3s;
-    }
-    .experience-details[inert] {
-        grid-template-rows: 0fr;
-    }
-</style>

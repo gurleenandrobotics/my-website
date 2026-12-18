@@ -10,7 +10,7 @@ const siteConfig: SiteConfig = {
     },
     title: 'Gurleen Batra',
     subtitle: 'Computer Engineering @ Purdue · Embedded Systems · Robotics · PCB Design · ECE Merit Scholar',
-    description: 'ECE @ Purdue building robots and embedded systems.',
+    description: 'Computer engineering student at Purdue building robotics, embedded systems, and custom PCBs.',
     image: {
         src: '/dante-preview.jpg',
         alt: "Gurleen Batra's portfolio"

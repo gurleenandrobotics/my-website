@@ -1,6 +1,5 @@
 ---
 import { getEntry } from 'astro:content';
-import Button from '../components/Button.astro';
 import Hero from '../components/Hero.astro';
 import PostPreview from '../components/PostPreview.astro';
 import TechStack from '../components/TechStack.astro';
@@ -34,13 +33,13 @@ const featuredPosts = letter?.data.isFeatured ? [letter] : [];
             <TechStack />
             {
                 featuredPosts?.length > 0 && (
-                    <div class="mb-16 sm:mb-24">
-                        <h2 class="mb-12 font-serif text-xl italic sm:mb-16 sm:text-2xl">Writing</h2>
+                    <div class="pt-6 pb-10">
+                        <h2>Writing</h2>
                         {featuredPosts.map((post) => (
-                            <PostPreview post={post} class="mb-10 sm:mb-12" headingLevel="h3" />
+                            <PostPreview post={post} class="rounded-[10px] border-[1.5px] border-(--line) bg-(--surface) p-5 hover:border-(--copper)" headingLevel="h3" />
                         ))}
-                        <div class="mt-12 sm:mt-16">
-                            <Button href="/blog">View All Posts</Button>
+                        <div class="mt-5">
+                            <a class="text-(--mask) underline underline-offset-4" href="/blog">View All Posts</a>
                         </div>
                     </div>
                 )

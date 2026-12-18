@@ -116,13 +116,13 @@ const experience = [
     </ul>
 </section>
 
-<section class="mb-16 sm:mb-24">
-    <h2 class="mb-8 font-serif text-xl italic sm:mb-12 sm:text-2xl">Technical Skills</h2>
+<section class="pt-6 pb-10">
+    <h2>Technical skills</h2>
 
     <div class="space-y-6">
         <!-- Programming -->
         <div>
-            <p class="mb-3 text-xs uppercase tracking-widest opacity-60">Programming</p>
+            <h3 class="mb-3 text-base">Programming</h3>
             <div class="flex flex-wrap gap-2">
                 {['Python', 'C', 'C++', 'MATLAB', 'MicroPython', 'JavaScript', 'HTML/CSS'].map((skill) => (
                     <span class="skill-badge">{skill}</span>
@@ -132,7 +132,7 @@ const experience = [
 
         <!-- Hardware -->
         <div>
-            <p class="mb-3 text-xs uppercase tracking-widest opacity-60">Hardware & Microcontrollers</p>
+            <h3 class="mb-3 text-base">Hardware & Microcontrollers</h3>
             <div class="flex flex-wrap gap-2">
                 {['ESP32', 'STM32', 'FPGA', 'Verilog', 'Raspberry Pi', 'Sensors', 'Motors'].map((skill) => (
                     <span class="skill-badge">{skill}</span>
@@ -142,7 +142,7 @@ const experience = [
 
         <!-- Tools -->
         <div>
-            <p class="mb-3 text-xs uppercase tracking-widest opacity-60">Tools & Frameworks</p>
+            <h3 class="mb-3 text-base">Tools & Frameworks</h3>
             <div class="flex flex-wrap gap-2">
                 {['KiCAD', 'Altium Designer', 'LTSpice', 'TensorFlow', 'Fusion 360', 'MongoDB', 'ROS2'].map((skill) => (
                     <span class="skill-badge">{skill}</span>
@@ -152,7 +152,7 @@ const experience = [
 
         <!-- Other -->
         <div>
-            <p class="mb-3 text-xs uppercase tracking-widest opacity-60">Other</p>
+            <h3 class="mb-3 text-base">Other</h3>
             <div class="flex flex-wrap gap-2">
                 {['Linux', 'Git', 'Docker', 'API Integration', 'PLC Programming'].map((skill) => (
                     <span class="skill-badge">{skill}</span>
@@ -177,18 +177,11 @@ const experience = [
 
 <style>
     .skill-badge {
-        display: inline-block;
-        padding: 0.25rem 0.65rem;
-        border: 1px dashed var(--border-main);
-        border-radius: 9999px;
-        font-size: 0.8rem;
-        font-family: var(--font-sans);
-        transition: background-color 0.15s ease, border-style 0.15s ease;
-        cursor: default;
-    }
-    .skill-badge:hover {
-        border-style: solid;
-        background-color: var(--bg-muted);
+        padding: .25rem .65rem;
+        border: 1.5px solid var(--line);
+        border-radius: 6px;
+        background: var(--surface);
+        font-size: .9rem;
     }
     .trace::before, .experience-card::before, .experience-card::after {
         content: '';

@@ -8,12 +8,12 @@ const siteConfig: SiteConfig = {
         src: avatar,
         alt: 'Gurleen Batra'
     },
-    title: 'Hey welcome to my home on the internet (besides reddit ofc)',
+    title: 'Gurleen Batra',
     subtitle: 'Computer Engineering @ Purdue · Embedded Systems · Robotics · PCB Design · ECE Merit Scholar',
-    description: 'Gurleen Batra',
+    description: 'ECE @ Purdue building robots and embedded systems.',
     image: {
         src: '/dante-preview.jpg',
-        alt: 'Dante - Astro.js and Tailwind CSS theme'
+        alt: "Gurleen Batra's portfolio"
     },
     headerNavLinks: [
         {
@@ -58,7 +58,7 @@ const siteConfig: SiteConfig = {
         },
         {
             text: 'GitHub',
-            href: 'https://github.com/'
+            href: 'https://github.com/gurleenandrobotics'
         }
     ],
     hero: {

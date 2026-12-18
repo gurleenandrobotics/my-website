@@ -7,6 +7,11 @@ import siteConfig from '../data/site-config';
 import BaseHead from '../components/BaseHead.astro';
 import '../styles/home.css';
 
+const footerLinks = [
+    ...(siteConfig.footerNavLinks ?? []).filter(({ href }) => href !== '/projects'),
+    ...(siteConfig.socialLinks ?? [])
+];
+
 const letter = await getEntry('blog', 'a-love-letter');
 const featuredPosts = letter?.data.isFeatured ? [letter] : [];
 ---
@@ -45,5 +50,10 @@ const featuredPosts = letter?.data.isFeatured ? [letter] : [];
                 )
             }
         </main>
+        <footer class="flex flex-wrap gap-x-6 gap-y-2 border-t-[1.5px] border-(--line) py-8 text-base text-(--muted)">
+            {footerLinks.map(({ href, text }) => (
+                <a href={href} class="hover:text-(--ink)">{text}</a>
+            ))}
+        </footer>
     </body>
 </html>

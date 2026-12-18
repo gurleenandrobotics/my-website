@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import { experience } from '../data/experience';
+
+const selections = [
+    {
+        id: 'project-2',
+        title: 'Embedded Systems Internship',
+        alt: 'A five-finger robotic hand positioned over the keys of an electronic keyboard'
+    },
+    {
+        id: 'project-1',
+        title: 'Electronics Lead, Piano-Playing Robotic Hand',
+        alt: 'Circuit boards, cables and test equipment connected on an electronics bench'
+    },
+    {
+        id: 'project-8',
+        title: 'Director of RISE',
+        alt: 'Photos from RISE showing student robot demonstrations and a panel discussion'
+    }
+];
+
+const work = await Promise.all(selections.map(async ({ id, title, alt }) => {
+    const project = await getEntry('projects', id);
+    const role = experience.find((item) => item.projectId === id);
+    const photo = project?.data.seo?.image?.src;
+    if (!role || !photo) throw new Error(`Missing work entry or image for ${id}`);
+    return { id, title, alt, photo, role, description: project.data.description };
+}));
+---
+
+<section class="mb-16 sm:mb-24">
+    <h2 class="mb-8 font-serif text-xl italic sm:mb-12 sm:text-2xl">Work</h2>
+    <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2">
+        {work.map(({ id, title, alt, photo, role, description }, index) => (
+            <article class="min-w-0 first:col-span-full">
+                <a href={`/projects/${id}/`} class="group block">
+                    <Image
+                        src={photo}
+                        alt={alt}
+                        widths={[320, 480, 768, 1024, 1536]}
+                        sizes={index === 0 ? '(min-width: 832px) 768px, 100vw' : '(min-width: 640px) 368px, 80vw'}
+                        class:list={['mb-5 h-auto w-full', index === 0 ? 'max-h-[28rem] object-contain object-left' : 'max-w-[80%] sm:max-w-full']}
+                    />
+                    <h3 class="font-serif text-xl leading-tight font-medium group-hover:underline group-hover:decoration-dashed group-hover:underline-offset-4 sm:text-2xl">
+                        {title}
+                    </h3>
+                </a>
+                <p class="mt-1 text-sm">{role.company}{role.dates && ` (${role.dates})`}</p>
+                <p class="mt-3 leading-relaxed">{description}</p>
+            </article>
+        ))}
+    </div>
+    <a href="/projects" class="mt-10 inline-block underline decoration-dashed underline-offset-4 hover:decoration-solid">See all projects</a>
+</section>

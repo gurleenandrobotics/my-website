@@ -25,7 +25,7 @@ const work = await Promise.all(selections.map(async ({ id, title, alt }) => {
     const project = await getEntry('projects', id);
     const role = experience.find((item) => item.projectId === id);
     const photo = project?.data.seo?.image?.src;
-    if (!role || !photo) throw new Error(`Missing work entry or image for ${id}`);
+    if (!role || !project || !photo) throw new Error(`Missing work entry or image for ${id}`);
     return { id, title, alt, photo, role, description: project.data.description };
 }));
 ---
@@ -34,14 +34,14 @@ const work = await Promise.all(selections.map(async ({ id, title, alt }) => {
     <h2 class="mb-8 font-serif text-xl italic sm:mb-12 sm:text-2xl">Work</h2>
     <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2">
         {work.map(({ id, title, alt, photo, role, description }, index) => (
-            <article class="min-w-0 first:col-span-full">
+            <article class="min-w-0 first:col-span-full first:flow-root">
                 <a href={`/projects/${id}/`} class="group block">
                     <Image
                         src={photo}
                         alt={alt}
                         widths={[320, 480, 768, 1024, 1536]}
-                        sizes={index === 0 ? '(min-width: 832px) 768px, 100vw' : '(min-width: 640px) 368px, 80vw'}
-                        class:list={['mb-5 h-auto w-full', index === 0 ? 'max-h-[28rem] object-contain object-left' : 'max-w-[80%] sm:max-w-full']}
+                        sizes={index === 0 ? '(min-width: 832px) 430px, (min-width: 640px) 56vw, 100vw' : '(min-width: 640px) 368px, 80vw'}
+                        class:list={['mb-5 h-auto w-full', index === 0 ? 'sm:float-left sm:mr-8 sm:mb-0 sm:w-[56%]' : 'max-w-[80%] sm:max-w-full']}
                     />
                     <h3 class="font-serif text-xl leading-tight font-medium group-hover:underline group-hover:decoration-dashed group-hover:underline-offset-4 sm:text-2xl">
                         {title}

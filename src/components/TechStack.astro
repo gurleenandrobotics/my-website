@@ -13,7 +13,7 @@ const experience = [
         id: "experience-wavelogix",
         role: "Embedded Systems Intern",
         company: "Wavelogix, Inc.",
-        dates: "May–Jul 2026",
+        dates: "May-Jul 2026",
         project: projectById("project-2"),
         teaser: "I built a test bench that torture-tests GNSS firmware and measures every bit of power it uses.",
         bullets: [
@@ -26,7 +26,7 @@ const experience = [
         id: "experience-arc",
         role: "Electronics Lead",
         company: "Autonomous Robotics Club",
-        dates: "Aug 2024–Present",
+        dates: "Aug 2024-Present",
         project: projectById("project-1"),
         teaser: "A robotic hand that plays piano, running on electronics I designed myself.",
         bullets: [
@@ -39,7 +39,7 @@ const experience = [
         id: "experience-socet",
         role: "Undergraduate Researcher",
         company: "SoCET",
-        dates: "Aug 2026–Present",
+        dates: "Aug 2026-Present",
         project: projectById("project-3"),
         teaser: "Making sure a chip's clock signal arrives everywhere at the same time.",
         bullets: [
@@ -51,7 +51,7 @@ const experience = [
         id: "experience-humanoid",
         role: "Electrical Engineer",
         company: "Humanoid Robotics Club",
-        dates: "Jan 2025–Present",
+        dates: "Jan 2025-Present",
         teaser: "Designing the power and control boards for a humanoid robot's legs.",
         bullets: [
             "→ Led PCB design for the full-leg actuation system (Altium Designer)",
@@ -60,52 +60,42 @@ const experience = [
     },
     {
         id: "experience-rise",
-        role: "Director",
-        company: "RISE (Robotics & Intelligent Systems Expo)",
+        role: "Director of RISE",
+        company: "Robotics & Intelligent Systems Expo",
         project: projectById("project-8"),
         teaser: "Running a student-led robotics expo, from sponsors to showtime."
     },
     {
         id: "experience-mlh",
-        role: "Fire Evacuation & Live Location Web App",
-        company: "MLH × Innovate Her",
+        role: "Fire Evacuation and Live Location App",
+        company: "MLH x Innovate Her hackathon",
         project: projectById("project-5"),
         teaser: "A real-time evacuation app that won 1st place at an MLH hackathon."
     }
 ];
 ---
 
-<section class="mb-16 sm:mb-24">
-    <h2 class="mb-8 font-serif text-xl italic sm:mb-12 sm:text-2xl">Experience &amp; Projects</h2>
-
-    <div class="space-y-8">
+<section class="pt-6 pb-10">
+    <h2>Experience and projects</h2>
+    <ul class="trace relative space-y-4 pl-9">
         {experience.map(({ id, role, company, dates, teaser, bullets, project }) => (
-            <div class="experience-card border-l-2 border-dashed border-main hover:border-solid">
+            <li class="experience-card relative rounded-[10px] border-[1.5px] bg-(--surface)">
                 <h3>
-                    <button
-                        type="button"
-                        class="group block w-full cursor-pointer px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-4"
-                        aria-expanded="false"
-                        aria-controls={id}
-                    >
-                        <span class="flex items-start gap-3">
-                            <span class="grow">
-                                <span class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                                    <span class="font-serif text-lg font-medium leading-tight">{role}</span>
-                                    {dates && <span class="shrink-0 text-sm opacity-60">{dates}</span>}
-                                </span>
-                                <span class="mt-0.5 block text-sm font-medium opacity-70">{company}</span>
-                                <span class="mt-2 block text-sm">{teaser}</span>
+                    <button type="button" aria-expanded="false" aria-controls={id}
+                        class="group grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 rounded-[10px] p-4 text-left sm:p-5">
+                        <span>
+                            <span class="role block text-[1.2rem]">{role}</span>
+                            <span class="mt-1 block text-[0.95rem] text-(--muted)">
+                                {company}{dates && <span class="inline-block"> ({dates})</span>}
                             </span>
-                            <svg aria-hidden="true" class="mt-1 size-4 shrink-0 motion-safe:transition-transform group-aria-expanded:rotate-180" viewBox="0 0 16 16" fill="none">
-                                <path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.5" />
-                            </svg>
                         </span>
+                        <span aria-hidden="true" class="grid size-[1.9rem] place-items-center rounded-full border-[1.5px] border-(--line) text-2xl leading-none transition duration-300 group-aria-expanded:rotate-45 group-aria-expanded:border-(--copper) group-aria-expanded:bg-(--copper) group-aria-expanded:text-(--bg)">+</span>
+                        <span class="col-span-2">{teaser}</span>
                     </button>
                 </h3>
                 <div id={id} class="experience-details" inert>
                     <div class="overflow-hidden">
-                        <div class="space-y-3 px-5 pb-4 text-sm leading-relaxed">
+                        <div class="space-y-3 pr-5 pb-5 pl-[2.4rem]">
                             {bullets ? (
                                 <ul class="space-y-1.5">
                                     {bullets.map((bullet) => <li>{bullet}</li>)}
@@ -114,16 +104,16 @@ const experience = [
                                 <p>{project.data.description}</p>
                             )}
                             {project && (
-                                <a class="inline-block underline underline-offset-4" href={`/projects/${project.id}/`}>
-                                    View project →
+                                <a class="inline-block text-(--copper) underline underline-offset-4" href={`/projects/${project.id}/`}>
+                                    View project
                                 </a>
                             )}
                         </div>
                     </div>
                 </div>
-            </div>
+            </li>
         ))}
-    </div>
+    </ul>
 </section>
 
 <section class="mb-16 sm:mb-24">
@@ -200,18 +190,49 @@ const experience = [
         border-style: solid;
         background-color: var(--bg-muted);
     }
+    .trace::before, .experience-card::before, .experience-card::after {
+        content: '';
+        position: absolute;
+        background: var(--line);
+    }
+    .trace::before {
+        inset: 0 auto 0 .7rem;
+        width: 3px;
+    }
+    .experience-card {
+        --trace: var(--line);
+        border-color: var(--trace);
+    }
+    .experience-card:has([aria-expanded="true"]) {
+        --trace: var(--copper);
+        --node: var(--copper);
+    }
+    .experience-card::before {
+        top: 2rem;
+        right: 100%;
+        width: 1.1rem;
+        height: 3px;
+        background: var(--trace);
+    }
+    .experience-card::after {
+        top: 2rem;
+        left: -1.55rem;
+        transform: translate(-50%, calc(-50% + 1.5px));
+        width: .95rem;
+        height: .95rem;
+        border: 3px solid var(--trace);
+        border-radius: 50%;
+        background: var(--node, var(--bg));
+    }
+    .experience-card h3 {
+        font: inherit;
+    }
     .experience-details {
         display: grid;
         grid-template-rows: 1fr;
-        opacity: 1;
+        transition: grid-template-rows .3s;
     }
     .experience-details[inert] {
         grid-template-rows: 0fr;
-        opacity: 0;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-        .experience-details {
-            transition: grid-template-rows 220ms ease, opacity 180ms ease;
-        }
     }
 </style>

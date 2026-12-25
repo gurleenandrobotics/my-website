@@ -18,8 +18,12 @@ const { page } = Astro.props;
 const portfolio = page.data;
 ---
 
-<BaseLayout title="Projects" description="My work in robotics, firmware, circuit design and student leadership at Purdue." showHeader={false}>
+<BaseLayout
+    title={page.currentPage === 1 ? 'Projects' : 'Projects · ' + page.currentPage}
+    description="My work in robotics, firmware, circuit design and student leadership at Purdue."
+    showHeader={false}
+>
     <h1 class="mb-12 font-serif text-5xl leading-tight sm:mb-16 sm:text-7xl">Projects</h1>
-    {portfolio.map((project,index) => <ProjectPreview project={project} index={index+(page.currentPage-1)*page.size} />)}
+    {portfolio.map((project, index) => <ProjectPreview project={project} index={index + (page.currentPage - 1) * page.size} />)}
     <Pagination page={page} class="my-16 sm:my-24" />
 </BaseLayout>

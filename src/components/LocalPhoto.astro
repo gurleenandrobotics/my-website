@@ -1,14 +1,28 @@
 ---
 import { Image, getImage } from 'astro:assets';
 interface Props {
-    src:string; alt:string; sizes?:string; enlarge?:boolean; eager?:boolean; class?:string;
+    src: string;
+    alt: string;
+    sizes?: string;
+    enlarge?: boolean;
+    eager?: boolean;
+    class?: string;
 }
-const {src,alt,sizes='(min-width:768px) 240px, 44vw',enlarge=false,eager=false,class:style='h-auto w-full'}=Astro.props;
-const photos=import.meta.glob<{default:ImageMetadata}>('../assets/images/*.{png,jpg,jpeg}');
-const {default:photo}=await photos['../assets/images/'+src]();
-const full=enlarge ? await getImage({src:photo,width:Math.min(photo.width,1600)}) : null;
-const Tag=full?'a':'span';
+const { src, alt, sizes = '(min-width:768px) 240px, 44vw', enlarge = false, eager = false, class: style = 'h-auto w-full' } = Astro.props;
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.{png,jpg,jpeg}');
+const { default: photo } = await photos['../assets/images/' + src]();
+const full = enlarge ? await getImage({ src: photo, width: Math.min(photo.width, 1600) }) : null;
+const Tag = full ? 'a' : 'span';
 ---
-<Tag class="block" href={full?.src} data-enlarge={full ? '' : undefined} aria-label={full?'Enlarge — '+alt:undefined}>
-<Image src={photo} alt={alt} loading={eager?'eager':'lazy'} widths={[120,240,360,480,720,960,1440].filter(w=>w<=photo.width)} sizes={sizes} class={style} draggable="false"/>
+
+<Tag class="block" href={full?.src} data-enlarge={full ? '' : undefined} aria-label={full ? 'Enlarge — ' + alt : undefined}>
+    <Image
+        src={photo}
+        alt={alt}
+        loading={eager ? 'eager' : 'lazy'}
+        widths={[...new Set([120, 240, 360, 480, 720, 960, 1440].map((w) => Math.min(w, photo.width)))]}
+        sizes={sizes}
+        class={style}
+        draggable="false"
+    />
 </Tag>

@@ -1,15 +1,29 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
+
 <BaseLayout title="Page not found" description="This page could not be found on Gurleen Batra’s website." showHeader={false}>
-<svg class="mx-auto mb-10 w-full max-w-lg" viewBox="0 0 500 200" role="img" aria-label="Two loose test leads almost touching across a break in a circuit" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-<path d="M0 140C140 233 22 4 135 60M500 55C372 -30 474 208 364 144"/>
-{[0,180].map(angle=><g transform={'rotate('+angle+' 250 100) translate(135 58) rotate(19)'}>
-<path d="M0 -12h59v24H0zM59 -8l19 5v6L59 8M78 0h28M8 -12v24m6-24v24m6-24v24M52 -17v34"/>
-<circle cx="106" cy="0" r="2"/>
-</g>)}
-<path d="M236 51l9 18m19-18-9 18m-12 62-8 17m21-17 8 17" stroke-width="1"/>
-</svg>
-<h1 class="mb-5 font-serif text-5xl sm:text-7xl">404 · Open circuit</h1>
-<p>I couldn’t find that page. <a class="underline" href="/search/">Search the archive</a> or <a class="underline" href="/">go home</a>.</p>
+    <svg
+        class="mx-auto mb-10 w-full max-w-lg"
+        viewBox="0 0 500 200"
+        role="img"
+        aria-label="Two loose test leads almost touching across a break in a circuit"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+    >
+        <path d="M0 140C140 233 22 4 135 60M500 55C372 -30 474 208 364 144"></path>
+        {
+            [0, 180].map((angle) => (
+                <g transform={'rotate(' + angle + ' 250 100) translate(135 58) rotate(19)'}>
+                    <path d="M0 -12h59v24H0zM59 -8l19 5v6L59 8M78 0h28M8 -12v24m6-24v24m6-24v24M52 -17v34" />
+                    <circle cx="106" cy="0" r="2" />
+                </g>
+            ))
+        }
+        <path d="M236 51l9 18m19-18-9 18m-12 62-8 17m21-17 8 17" stroke-width="1"></path>
+    </svg>
+    <h1 class="mb-5 font-serif text-5xl sm:text-7xl">404 · Open circuit</h1>
+    <p>I couldn’t find that page. <a class="underline" href="/search/">Search the archive</a> or <a class="underline" href="/">go home</a>.</p>
 </BaseLayout>

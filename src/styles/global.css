@@ -81,7 +81,7 @@ html.dark {
     }
 
     .prose a {
-        @apply underline font-normal decoration-1 underline-offset-2 decoration-dashed hover:decoration-solid;
+        @apply font-normal underline decoration-dashed decoration-1 underline-offset-2 hover:decoration-solid;
     }
 
     .prose :where(h1, h2, h3, h4, h5, h6) {
@@ -93,9 +93,49 @@ html.dark {
     }
 
     .prose blockquote {
-        @apply font-serif font-normal italic border-none pl-0 text-[1.375em] leading-snug sm:text-[1.66667em];
+        @apply border-none pl-0 font-serif text-[1.375em] leading-snug font-normal italic sm:text-[1.66667em];
     }
 }
 
-:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+[data-enlarge] {
+    cursor: zoom-in;
+}
+figure:target {
+    outline: 1px solid currentColor;
+    outline-offset: 6px;
+}
+figure[id],
+#timeline {
+    scroll-margin-top: 1rem;
+}
+.prose pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+.prose table {
+    overflow-wrap: anywhere;
+}
+@media (scripting: none) and (max-width: 767px) {
+    nav .menu-toggle {
+        display: none;
+    }
+    nav #menu-items {
+        position: static;
+        visibility: visible;
+        opacity: 1;
+        max-width: 100%;
+        padding: 0 2rem 0 0;
+        border: 0;
+    }
+}

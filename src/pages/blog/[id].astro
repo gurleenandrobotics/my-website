@@ -48,14 +48,14 @@ const { Content } = await render(post);
             </div>
         </header>
         {post.data.marginNote && <aside class="mb-5 border-t pt-2 font-serif italic xl:absolute xl:left-full xl:ml-10 xl:w-44">{post.data.marginNote}</aside>}
-<div class="prose max-w-none font-serif text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
+        <div class="prose max-w-none font-serif text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
             <Content />
         </div>
         <div class="mt-8 flex flex-wrap items-center justify-between gap-6 text-sm sm:mt-12 sm:text-base">
             {
                 tags.length > 0 && (
                     <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-                        {tags.slice(0,2).map((tag) => (
+                        {tags.slice(0, 2).map((tag) => (
                             <a class="text-main hover:underline" href={`/tags/${slugify(tag)}`}>
                                 #{tag}
                             </a>

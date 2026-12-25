@@ -1,62 +1,108 @@
-// Put photos in public/ and enter paths starting with /, plus alt text and captions.
-export const robots = [
-    { src: '', alt: '', caption: '[Robot 1 caption]' },
-    { src: '', alt: '', caption: '[Robot 2 caption]' },
-    { src: '', alt: '', caption: '[Robot 3 caption]' },
-    { src: '', alt: '', caption: '[Robot 4 caption]' },
-    { src: '', alt: '', caption: '[Robot 5 caption]' },
-    { src: '', alt: '', caption: '[Robot 6 caption]' },
-];
-
-type Entry = { name: string; why: string; url?: string };
-
-export const recommendations: { title: string; entries: Entry[] }[] = [
+// TODO Add the Krillion URL when supplied.
+type Entry = { title: string; src: string; alt: string; url?: string; status: 'confirmed' | 'reading-list' | 'draft' };
+export const recommendations: { category: string; entries: Entry[] }[] = [
     {
-        title: "Movies",
+        category: 'Movies',
         entries: [
-            { name: '[Movie 1]', why: '[Why I love it]' },
-            { name: '[Movie 2]', why: '[Why I love it]' },
-            { name: '[Movie 3]', why: '[Why I love it]' },
+            {
+                title: 'The Shawshank Redemption',
+                src: 'the-shawshank-redemption.png',
+                alt: 'Image placeholder for The Shawshank Redemption',
+                status: 'confirmed'
+            },
+            {
+                title: '3 Idiots',
+                src: '3-idiots.png',
+                alt: 'Image placeholder for 3 Idiots',
+                status: 'confirmed'
+            },
+            {
+                title: 'Confessions of a Shopaholic',
+                src: 'confessions-of-a-shopaholic.png',
+                alt: 'Image placeholder for Confessions of a Shopaholic',
+                status: 'confirmed'
+            }
         ]
     },
     {
-        title: "Shows",
+        category: 'Foods',
         entries: [
-            { name: '[Show 1]', why: '[Why I love it]' },
-            { name: '[Show 2]', why: '[Why I love it]' },
-            { name: '[Show 3]', why: '[Why I love it]' },
+            {
+                title: 'Cheddar jalapeño nuggets',
+                src: 'cheddar-jalapeno-nuggets.png',
+                alt: 'Image placeholder for Cheddar jalapeño nuggets',
+                status: 'confirmed'
+            },
+            {
+                title: 'Butter garlic naan',
+                src: 'butter-garlic-naan.png',
+                alt: 'Image placeholder for Butter garlic naan',
+                status: 'confirmed'
+            }
         ]
     },
     {
-        title: "Games",
+        category: 'Games',
         entries: [
-            { name: 'Krillion', why: '[Why I love it]', url: '' }, // TODO: Add Krillion URL
-            { name: '[Game 2]', why: '[Why I love it]' },
-            { name: '[Game 3]', why: '[Why I love it]' },
+            {
+                title: 'Krillion',
+                src: 'krillion.png',
+                alt: 'Image placeholder for Krillion',
+                status: 'confirmed'
+            }
         ]
     },
     {
-        title: "Foods",
+        category: 'On my reading list',
         entries: [
-            { name: '[Food 1]', why: '[Why I love it]' },
-            { name: '[Food 2]', why: '[Why I love it]' },
-            { name: '[Food 3]', why: '[Why I love it]' },
+            {
+                title: 'The Innovators — Walter Isaacson',
+                src: 'the-innovators.png',
+                alt: 'Image placeholder for The Innovators — Walter Isaacson',
+                status: 'reading-list'
+            },
+            {
+                title: 'The Second Machine Age — Erik Brynjolfsson and Andrew McAfee',
+                src: 'the-second-machine-age.png',
+                alt: 'Image placeholder for The Second Machine Age — Erik Brynjolfsson and Andrew McAfee',
+                status: 'reading-list'
+            },
+            {
+                title: 'The Design of Everyday Things — Don Norman',
+                src: 'the-design-of-everyday-things.png',
+                alt: 'Image placeholder for The Design of Everyday Things — Don Norman',
+                status: 'reading-list'
+            },
+            {
+                title: 'The Lessons of History — Will and Ariel Durant',
+                src: 'the-lessons-of-history.png',
+                alt: 'Image placeholder for The Lessons of History — Will and Ariel Durant',
+                status: 'reading-list'
+            },
+            {
+                title: "Surely You're Joking, Mr. Feynman! — Richard Feynman",
+                src: 'surely-you-re-joking-mr-feynman.png',
+                alt: "Image placeholder for Surely You're Joking, Mr. Feynman! — Richard Feynman",
+                status: 'reading-list'
+            },
+            {
+                title: 'The Righteous Mind — Jonathan Haidt',
+                src: 'the-righteous-mind.png',
+                alt: 'Image placeholder for The Righteous Mind — Jonathan Haidt',
+                status: 'reading-list'
+            }
         ]
     },
     {
-        title: "Places",
-        entries: [
-            { name: '[Place 1]', why: '[Why I love it]' },
-            { name: '[Place 2]', why: '[Why I love it]' },
-            { name: '[Place 3]', why: '[Why I love it]' },
-        ]
+        category: 'Shows',
+        entries: []
     },
     {
-        title: "Gurleen's Favorite Things",
-        entries: [
-            { name: '[Favorite thing 1]', why: '[Why I love it]' },
-            { name: '[Favorite thing 2]', why: '[Why I love it]' },
-            { name: '[Favorite thing 3]', why: '[Why I love it]' },
-        ]
+        category: 'Places',
+        entries: []
     },
+    {
+        category: 'Favorite Things',
+        entries: []
+    }
 ];

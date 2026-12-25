@@ -16,60 +16,112 @@ const selections = [
         title: 'Electronics Lead',
         caption: 'I led the electronics for a piano-playing robotic hand',
         alt: 'A five-finger robotic hand positioned over the keys of an electronic keyboard',
-        lines: ['I designed and built a robotic hand capable of playing the piano wirelessly.', 'The project spans two hardware generations.']
+        lines: ['Our team built the first hand around an ESP32.', 'I used encoder feedback to keep finger position error below 10%.']
     },
     {
         id: 'project-8',
         title: 'Director of RISE',
-        caption: "I lead Purdue's Robotics & Intelligent Systems Expo",
+        caption: "I directed Purdue's Robotics & Intelligent Systems Expo",
         alt: 'Photos from RISE showing student robot demonstrations and a panel discussion',
         lines: ['I joined as Director of Outreach and later became the Director.', 'Our team raised $6,000 to put on the event.']
     }
 ];
 
-const work = await Promise.all(selections.map(async (item) => {
-    const project = await getEntry('projects', item.id);
-    const photo = project?.data.seo?.image?.src;
-    if (!photo) throw new Error(`Missing photo for ${item.id}`);
-    return { ...item, photo };
-}));
+const work = await Promise.all(
+    selections.map(async (item) => {
+        const project = await getEntry('projects', item.id);
+        const photo = project?.data.seo?.image?.src;
+        if (!photo) throw new Error(`Missing photo for ${item.id}`);
+        return { ...item, photo };
+    })
+);
 ---
 
 <section class="mb-16 sm:mb-24">
     <h2 class="mb-8 font-serif text-xl italic sm:mb-12 sm:text-2xl">Work</h2>
     <div class="grid gap-6 sm:grid-cols-3 sm:gap-4">
-        {work.map(({ id, title, alt, photo, caption, lines }) => (
-            <project-print class="relative mx-auto block w-full max-w-xs min-w-0">
-                <button type="button" aria-label={`Flip photo: ${caption}`} aria-expanded="false"
-                    aria-controls={id} class="absolute inset-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4"></button>
-                <div class="faces pointer-events-none grid h-full">
-                    <Polaroid caption={caption}>
-                        <Image src={photo} alt={alt} widths={[320, 480, 640]}
-                            sizes="(min-width: 640px) 245px, 320px" class="h-full w-full object-contain" />
-                    </Polaroid>
-                    <div id={id} class="back flex flex-col justify-center gap-3 bg-white p-5 text-sm text-neutral-900 shadow-md">
-                        <h3 class="font-serif text-xl leading-tight font-medium">{title}</h3>
-                        {lines.map(line => <p>{line}</p>)}
-                        <a href={`/projects/${id}/`} aria-label={`View project: ${title}`}
-                            class="self-start py-2 underline decoration-dashed underline-offset-4 hover:decoration-solid">View project</a>
+        {
+            work.map(({ id, title, alt, photo, caption, lines }) => (
+                <project-print class="relative mx-auto block w-full max-w-xs min-w-0">
+                    <button
+                        hidden
+                        type="button"
+                        aria-label={`Flip photo: ${caption}`}
+                        aria-expanded="false"
+                        aria-controls={id}
+                        class="absolute inset-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4"
+                    />
+                    <div class="faces pointer-events-none grid h-full">
+                        <Polaroid caption={caption}>
+                            <Image
+                                src={photo}
+                                alt={alt}
+                                widths={[320, 480, 640]}
+                                sizes="(min-width: 640px) 245px, 320px"
+                                class="h-full w-full object-contain"
+                            />
+                        </Polaroid>
+                        <div id={id} class="back flex flex-col justify-center gap-3 bg-white p-5 text-sm text-neutral-900 shadow-md">
+                            <h3 class="font-serif text-xl leading-tight font-medium">{title}</h3>
+                            {lines.map((line) => (
+                                <p>{line}</p>
+                            ))}
+                            <a
+                                href={`/projects/${id}/`}
+                                aria-label={`View project: ${title}`}
+                                class="self-start py-2 underline decoration-dashed underline-offset-4 hover:decoration-solid"
+                            >
+                                View project
+                            </a>
+                        </div>
                     </div>
-                </div>
-            </project-print>
-        ))}
+                </project-print>
+            ))
+        }
     </div>
     <a href="/projects" class="mt-10 inline-block underline decoration-dashed underline-offset-4 hover:decoration-solid">See all projects</a>
 </section>
 
 <style>
-    project-print { perspective: 1000px; }
-    .faces { transform-style: preserve-3d; transition: transform .4s ease; }
-    .faces > :global(*) { grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; }
-    .back, [aria-expanded="true"] + .faces { transform: rotateY(180deg); }
-    [aria-expanded="true"] + .faces a { pointer-events: auto; }
+    project-print {
+        perspective: 1000px;
+    }
+    project-print:defined .faces {
+        transform-style: preserve-3d;
+        transition: transform 0.4s ease;
+    }
+    project-print:defined .faces > :global(*) {
+        grid-area: 1 / 1;
+        min-width: 0;
+        backface-visibility: hidden;
+    }
+    project-print:not(:defined) .faces {
+        pointer-events: auto;
+    }
+    @media (scripting: enabled) {
+        project-print:not(:defined) .faces > :global(*) { grid-area: 1 / 1; }
+        project-print:not(:defined) .back {
+            visibility: hidden;
+        }
+    }
+    project-print:defined .back,
+    [aria-expanded='true'] + .faces {
+        transform: rotateY(180deg);
+    }
+    [aria-expanded='true'] + .faces a {
+        pointer-events: auto;
+    }
     @media (prefers-reduced-motion: reduce) {
-        .faces, .back, [aria-expanded="true"] + .faces { transition: none; transform: none; }
-        [aria-expanded="false"] + .faces .back,
-        [aria-expanded="true"] + .faces :global(figure) { opacity: 0; }
+        project-print:defined .faces,
+        project-print:defined .back,
+        [aria-expanded='true'] + .faces {
+            transition: none;
+            transform: none;
+        }
+        project-print:defined [aria-expanded='false'] + .faces .back,
+        [aria-expanded='true'] + .faces :global(figure) {
+            opacity: 0;
+        }
     }
 </style>
 
@@ -77,18 +129,23 @@ const work = await Promise.all(selections.map(async (item) => {
     class ProjectPrint extends HTMLElement {
         connectedCallback() {
             const button = this.querySelector('button')!;
-            const show = (open: boolean) => button.setAttribute('aria-expanded', String(open));
+            const back = this.querySelector<HTMLElement>('.back')!;
+            const front = this.querySelector('figure')!;
+            const show = (open: boolean) => {
+                button.setAttribute('aria-expanded', String(open));
+                back.inert = !open;
+                front.inert = open;
+            };
+            button.hidden = false;
+            show(false);
             this.onpointerenter = (event) => {
                 if (event.pointerType === 'mouse') show(true);
             };
             this.onpointerleave = (event) => {
-                if (event.pointerType === 'mouse' && !this.matches(':has(:focus-visible)')) show(false);
+                if (event.pointerType === 'mouse' && !this.matches(':focus-within')) show(false);
             };
-            this.addEventListener('focusin', (event) => {
-                if (event.target instanceof Element && event.target.matches('a, :focus-visible')) show(true);
-            });
             this.addEventListener('focusout', (event) => {
-                if (!this.contains(event.relatedTarget as Node)) show(false);
+                if (!this.contains(event.relatedTarget as Node) && !this.matches(':hover')) show(false);
             });
             button.onclick = () => show(button.getAttribute('aria-expanded') !== 'true');
         }

@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+interface Props {
+    src: string;
+    alt: string;
+    small?: boolean;
+}
+const { src, alt, small } = Astro.props;
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.{png,jpg}');
+const { default: photo } = await photos['../assets/images/' + src]();
+---
+
+<Image
+    src={photo}
+    alt={alt}
+    loading="lazy"
+    widths={small ? [64, 128] : [180, 320, 480, 640]}
+    sizes={small ? '64px' : '(min-width:640px) 220px, 42vw'}
+    class={small ? 'size-16 shrink-0 object-cover' : 'h-full w-full object-cover'}
+/>

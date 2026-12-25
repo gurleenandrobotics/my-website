@@ -11,4 +11,4 @@ _Email:_
 [gurleenbatra14@gmail.com](mailto:gurleenbatra14@gmail.com). I usually respond within 24 hours. For a guaranteed response include: "website:" at the beginning of your subject.
 
 _Social Media:_
-Find me on [Instagram](https://www.instagram.com/gurleenkbatra/) or [LinkedIn](https://www.linkedin.com/in/gurleen-batra-366870214/).
+Find me on [Instagram](https://www.instagram.com/gurleenkbatra/) or [LinkedIn](https://www.linkedin.com/in/gurleenbatra/).

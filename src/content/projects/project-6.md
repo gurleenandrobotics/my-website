@@ -2,13 +2,9 @@
 title: 'Analog Audio Equalizer — Hardware Design'
 description: 'Designed and built a fully analog audio equalizer using bass, treble, and band-pass op-amp filter stages, summing amplifier, and crossover network for speaker output.'
 publishDate: 'Jan 01 2025'
-seo:
-  image:
-    src: '../../assets/images/project-6.jpg'
-    alt: Analog audio equalizer hardware project
 ---
 
-![Analog audio equalizer](../../assets/images/project-6.jpg)
+![Placeholder for the equalizer circuit](../../assets/images/project-6.png)
 
 ## Overview
 
@@ -36,4 +32,4 @@ The equalizer is split into three main signal-processing stages:
 
 ## Key Takeaway
 
-This project reinforced the gap between simulation and reality — component tolerances, parasitic capacitance, and power supply noise all required empirical tuning on the bench, a critical skill for hardware engineering.
+On the bench, I had to tune the circuit to account for component tolerances, parasitic capacitance and power supply noise.

@@ -1,5 +1,8 @@
 ---
 import { getEntry } from 'astro:content';
+import LocalPhoto from '../components/LocalPhoto.astro';
+import Polaroid from '../components/Polaroid.astro';
+import { robots } from '../data/robots';
 import Button from '../components/Button.astro';
 import Hero from '../components/Hero.astro';
 import PostPreview from '../components/PostPreview.astro';
@@ -15,6 +18,18 @@ const featuredPosts = letter?.data.isFeatured ? [letter] : [];
 <BaseLayout showHeader={false} description={siteConfig.description}>
     <Hero {...siteConfig.hero} />
     <Work />
+    <section class="mb-16 sm:mb-24">
+        <h2 class="mb-8 font-serif text-xl italic sm:text-2xl">Gurleen + Robots</h2>
+        <div class="grid grid-cols-2 gap-5 sm:grid-cols-3 sm:gap-8">
+            {
+                robots.map(({ src, alt, caption, date }) => (
+                    <Polaroid caption={[caption, date].filter(Boolean).join(' · ')}>
+                        <LocalPhoto src={src} alt={alt} />
+                    </Polaroid>
+                ))
+            }
+        </div>
+    </section>
     <TechStack />
     {
         featuredPosts?.length > 0 && (

@@ -1,6 +1,7 @@
 ---
 title: "A Love Letter"
 publishDate: "2026-11-18"
+excerpt: "A letter about why I chose computer engineering, from transistors to logic gates."
 isFeatured: true
 ---
 

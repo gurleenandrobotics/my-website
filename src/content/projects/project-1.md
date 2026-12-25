@@ -1,6 +1,6 @@
 ---
 title: 'Piano-Playing Robotic Hand'
-description: 'ESP32/STM32-driven autonomous robotic hand with custom PCB, PID-controlled finger actuation, and BLE wireless control — built as Electronics Lead of Purdue Autonomous Robotics Club.'
+description: 'I led electronics for our ESP32 piano hand. We are migrating the next version to STM32.'
 publishDate: 'Aug 01 2024'
 order: 2
 isFeatured: true
@@ -14,7 +14,7 @@ seo:
 
 ## Project Overview
 
-As **Electronic Engineering Lead** of the Autonomous Robotics Club at Purdue University, I designed and built a robotic hand capable of playing the piano wirelessly. The project spans two hardware generations and involves full-stack embedded systems work — from firmware to custom PCB design.
+Our team built a hand that could play a keyboard wirelessly. I led electronics for Purdue’s Autonomous Robotics Club. To control how far each finger moved, I compared rotary encoder readings with the target position and used the difference to adjust the motor drive.
 
 ## What I Built
 
@@ -37,4 +37,4 @@ As **Electronic Engineering Lead** of the Autonomous Robotics Club at Purdue Uni
 ## Role
 
 Electronic Engineering Lead — Autonomous Robotics Club, Purdue University
-**August 2024 – Present**
+Club membership since **August 2024**

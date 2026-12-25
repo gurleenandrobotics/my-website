@@ -14,7 +14,7 @@ export type Props = {
     pageType?: 'website' | 'article';
 };
 
-const { description = '', pageType = 'website' } = Astro.props;
+const { description = siteConfig.description, pageType = 'website' } = Astro.props;
 const title = [Astro.props.title, siteConfig.title].filter(Boolean).join(' | ');
 const image = Astro.props.image ?? siteConfig.image;
 let resolvedImage: { src: string; alt?: string } | undefined;
@@ -38,7 +38,7 @@ if (image?.src) {
         };
     }
 }
-const canonicalURL = new URL(Astro.request.url, Astro.site);
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 /**
  * Enforce some standard canonical URL formatting across the site.
@@ -59,6 +59,7 @@ function formatCanonicalURL(url: string | URL) {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>{title}</title>
+{['/404','/404.html','/terms'].includes(Astro.url.pathname.replace(/\/$/,'')) && <meta name="robots" content="noindex" />}
 <meta name="generator" content={Astro.generator} />
 
 <!-- Fonts -->

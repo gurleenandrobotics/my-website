@@ -11,7 +11,7 @@ const siteConfig: SiteConfig = {
     title: 'Gurleen Batra',
     description: 'Computer engineering student at Purdue building robotics, embedded systems, and custom PCBs.',
     image: {
-        src: '/dante-preview.jpg',
+        src: hero,
         alt: "Gurleen Batra's portfolio"
     },
     headerNavLinks: [
@@ -29,7 +29,7 @@ const siteConfig: SiteConfig = {
         },
         {
             text: 'Women in STEM',
-            href: '/tags'
+            href: '/women-in-stem'
         },
         {
             text: 'Gurleen Recommends',
@@ -37,6 +37,7 @@ const siteConfig: SiteConfig = {
         }
     ],
     footerNavLinks: [
+        { text: 'Resume', href: '/resume' },
         {
             text: 'About',
             href: '/about'
@@ -81,16 +82,8 @@ const siteConfig: SiteConfig = {
             }
         ]
     },
-    subscribe: {
-        enabled: true,
-        title: 'for gurleens thoughts.',
-        text: 'one update per week. All the latest posts directly in your inbox.',
-        form: {
-            action: '#'
-        }
-    },
     postsPerPage: 8,
-    projectsPerPage: 8
+    projectsPerPage: 9
 };
 
 export default siteConfig;

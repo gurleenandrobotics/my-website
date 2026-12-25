@@ -1,20 +1,27 @@
----
-const useHand = ['/', '/recommends', '/recommends/'].includes(Astro.url.pathname);
----
-
-{useHand ? (
-    <span hidden data-home-cursor></span>
-) : (
-    <div class="fixed bottom-4 right-4 bg-blue-500 text-white px-3 py-2 rounded-lg shadow-md">
-        👋 I'm here!
-    </div>
-)}
-
 <style is:global>
-    @media (pointer: fine) and (hover: hover) {
-        html.robo-cursor-on body:has([data-home-cursor]),
-        html.robo-cursor-on body:has([data-home-cursor]) :is(a, button) {
-            cursor: url('/robot-hand.svg') 12 2, auto;
+    @media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+        html.robo-cursor-on body,
+        html.robo-cursor-on :is(a, button) {
+            cursor:
+                url('/robot-hand.svg') 12 2,
+                auto;
         }
     }
 </style>
+<script>
+    const supported = matchMedia('(pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference) and (forced-colors:none)');
+    function syncCursor() {
+        const button = document.querySelector<HTMLButtonElement>('#cursor-toggle');
+        if (!button) return;
+        button.hidden = !supported.matches;
+        const enabled = localStorage.getItem('roboCursorEnabled') === 'true';
+        document.documentElement.classList.toggle('robo-cursor-on', enabled && supported.matches);
+        button.textContent = enabled ? 'Disable robot cursor' : 'Enable robot cursor';
+        button.onclick = () => {
+            localStorage.setItem('roboCursorEnabled', String(!enabled));
+            syncCursor();
+        };
+    }
+    supported.addEventListener('change', syncCursor);
+    document.addEventListener('astro:page-load', syncCursor);
+</script>

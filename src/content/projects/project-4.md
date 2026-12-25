@@ -1,19 +1,15 @@
 ---
 title: 'Humanoid Robot Full-Leg PCB Design'
-description: 'Designed and validated the full-leg actuation PCB for Purdue Humanoid Robotics Club using Altium Designer, with hardware testing via Unitree proprietary software.'
+description: 'Designed the full-leg actuation PCB for Purdue Humanoid Robotics Club using Altium Designer, with hardware testing via Unitree proprietary software.'
 publishDate: 'Jan 01 2025'
-seo:
-  image:
-    src: '../../assets/images/project-4.jpg'
-    alt: Humanoid robotics PCB project preview
 ---
 
-![Humanoid robotics leg actuator](../../assets/images/project-4.jpg)
+![Placeholder for the leg actuation board](../../assets/images/project-4.png)
 
 ## Overview
 
 **Electrical Engineer — Humanoid Robotics Club, Purdue University**
-**January 2025 – Present**
+**January – December 2025**
 
 As part of the Electrical Engineering team for Purdue's Humanoid Robotics Club, I took ownership of the PCB design for the full-leg actuation system — the hardware backbone enabling the robot to walk, balance, and move.
 
@@ -32,7 +28,3 @@ As part of the Electrical Engineering team for Purdue's Humanoid Robotics Club, 
 ## Tools & Tech
 
 `Altium Designer` · `PCB Layout` · `Motor Drivers` · `Unitree SDK` · `Sensor Integration` · `Hardware Debugging`
-
-## Context
-
-Building a full humanoid leg demands extreme reliability — any PCB failure translates directly to a physical fall. This project pushed my skills in layout-for-reliability, high-current design, and iterative hardware validation.

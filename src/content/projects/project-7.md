@@ -2,13 +2,9 @@
 title: 'Adaptive Cruise Control — MATLAB Sensor Data Analysis'
 description: 'Developed MATLAB algorithms to preprocess, smooth, and analyze large experimental sensor datasets for adaptive cruise control (ACC) systems, reducing noise and identifying performance trends.'
 publishDate: 'Jan 01 2025'
-seo:
-  image:
-    src: '../../assets/images/project-7.jpg'
-    alt: Adaptive cruise control MATLAB project
 ---
 
-![Adaptive cruise control sensor analysis](../../assets/images/project-7.jpg)
+![Placeholder for a sensor data plot](../../assets/images/project-7.png)
 
 ## Overview
 
@@ -34,6 +30,6 @@ A **MATLAB-based data analysis project** focused on preprocessing and interpreti
 
 `MATLAB` · `Signal Processing` · `Data Preprocessing` · `Time-Series Analysis` · `Control Systems` · `Sensor Fusion Concepts`
 
-## Why It Matters
+## The filtering tradeoff
 
-ACC systems sit at the intersection of control theory and real-world sensor noise — this project built intuition for how messy data translates into safety-critical decisions in autonomous vehicles.
+Smoothing a signal can also delay it. I compared how much noise each filter removed against the lag it introduced, since that lag affects the response time measured from a test run.

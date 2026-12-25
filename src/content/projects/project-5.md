@@ -1,21 +1,16 @@
 ---
 title: 'Fire Evacuation & Live Location Web App — MLH Hackathon #1'
-description: 'Real-time fire evacuation and live location tracking web app. Won 1st place at Major League Hacking × Innovate Her. Stack: MongoDB, Flask, React, Python, Figma.'
+description: 'Real-time fire evacuation and live location tracking web app. Won 1st place at Major League Hacking × InnovateHer. Stack: MongoDB, Flask, React, Python, Figma.'
 publishDate: 'Jan 01 2025'
-isFeatured: true
-seo:
-  image:
-    src: '../../assets/images/project-5.jpg'
-    alt: Hackathon fire evacuation app preview
 ---
 
-![Hackathon project](../../assets/images/project-5.jpg)
+![Placeholder for the evacuation app](../../assets/images/project-5.png)
 
 ## Overview
 
-**🏆 1st Place — Major League Hacking × Innovate Her Hackathon (2025)**
+**1st Place — Major League Hacking × InnovateHer Hackathon (2025)**
 
-Built in a 24-hour hackathon sprint, this web application provides **real-time fire evacuation guidance and live location tracking** to help people navigate emergencies safely. It was one of two back-to-back #1 wins at MLH × Innovate Her.
+Our team built a prototype for sharing live locations during a fire evacuation in a 24-hour hackathon. This was one of our two first-place projects.
 
 ## The Problem
 
@@ -42,4 +37,4 @@ During building evacuations, occupants often lack:
 
 ## Outcome
 
-Won **1st place** at the MLH × Innovate Her hackathon. The judges highlighted the real-world impact potential, the clean UI, and how quickly the team shipped a working prototype.
+Won **1st place** at the MLH × InnovateHer hackathon.

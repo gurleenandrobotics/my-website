@@ -6,11 +6,12 @@ import CustomImage from './CustomImage.astro';
 const { title, image, actions } = Astro.props;
 ---
 
-<section class="mb-16 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 sm:mb-24 sm:gap-8">
+<section class="mb-16 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:items-center sm:mb-24 sm:gap-8">
     <div>
         <div class="mb-3 text-sm leading-relaxed">Hey welcome to my home on the internet (besides reddit ofc)</div>
         <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl">{title}</h1>
-        <!-- TODO: one sentence in my own voice -->
+        <!-- TODO Gurleen to confirm introduction. -->
+        <p class="mt-4">I study computer engineering at Purdue. I build robots, write firmware and occasionally write about things that have nothing to do with engineering.</p>
         <div class="mt-6 flex flex-wrap gap-3">
             {actions?.map(({ href, text }) => <Button href={href}>{text}</Button>)}
         </div>
@@ -24,4 +25,8 @@ const { title, image, actions } = Astro.props;
             fetchpriority="high"
         />
     )}
+<div class="col-span-full mt-4 border-t border-dashed pt-4 text-sm">
+<strong>Purdue University</strong> · Computer Engineering · Aug 2024 – Dec 2027 (expected)
+<p>My focus is on machine learning and embedded systems.</p>
+</div>
 </section>

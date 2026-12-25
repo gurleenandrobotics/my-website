@@ -1,6 +1,6 @@
 ---
 title: 'Director of RISE'
-description: 'Director of the Robotics & Intelligent Systems Expo (RISE) at Purdue – leading outreach, sponsorship, and team building for a student‑led robotics showcase.'
+description: I directed Purdue’s Robotics & Intelligent Systems Expo. Our team raised $6,000 in sponsorship.
 publishDate: 'Aug 01 2024'
 order: 3
 isFeatured: true
@@ -10,10 +10,14 @@ seo:
     alt: 'Director of RISE preview'
 ---
 
-## Overview
+![Robot demonstrations and a panel at RISE](../../assets/images/project-8.jpg)
 
-RISE (Robotics & Intelligent Systems Expo) is a student‑led expo at Purdue that brings together students, researchers, and companies for live robotics demos, student project showcases, research talks, and industry panels. A previous edition drew **500+ attendees** and **100+ participants** from five universities.
+## Bringing exhibitors to Purdue
 
-I joined as **Director of Outreach** and later became the **Director**. I am currently a Director. I helped build the organizing team from the ground up and scale the expo by bringing more research labs, robotics companies, and student teams into the program. I led outreach, met directly with founders to figure out what would make exhibiting worthwhile for them, and helped student teams work through what they needed to demo their projects.
+RISE (Robotics & Intelligent Systems Expo) is a student‑led expo at Purdue that brings together students, researchers, and companies for live robotics demos, student project showcases, research talks, and industry panels.
 
-Our team raised **$6,000** to put on the event, with sponsorship from **Purdue ICON** and **Purdue’s Department of Industrial Engineering**.
+I joined as **Director of Outreach** and later became the **Director**. I helped build the organizing team from the ground up and scale the expo by bringing more research labs, robotics companies, and student teams into the program. I led outreach, met directly with founders to figure out what would make exhibiting worthwhile for them, and helped student teams work through what they needed to demo their projects.
+
+## December 4, 2026
+
+The event drew 150+ attendees, 15 research groups and six industry partners. Our team raised **$6,000** to put on the event, with sponsorship from **Purdue ICON** and **Purdue’s Department of Industrial Engineering**.

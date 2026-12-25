@@ -9,7 +9,7 @@ export function sortItemsByDateDesc(itemA: CollectionEntry<'blog' | 'projects' |
     }
     if (typeof aOrder === 'number') return -1;
     if (typeof bOrder === 'number') return 1;
-    return new Date(itemB.data.publishDate).getTime() - new Date(itemA.data.publishDate).getTime();
+    return new Date(itemB.data.publishDate ?? 0).getTime() - new Date(itemA.data.publishDate ?? 0).getTime();
 }
 
 export function getAllTags(posts: CollectionEntry<'blog'>[]) {

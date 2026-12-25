@@ -1,45 +1,8 @@
 <section class="mb-16 sm:mb-24">
-    <h2 class="mb-8 font-serif text-xl italic sm:mb-12 sm:text-2xl">Technical skills</h2>
-
-    <div class="space-y-6">
-        <!-- Programming -->
-        <div>
-            <h3 class="mb-3 text-base">Programming</h3>
-            <div class="flex flex-wrap gap-2">
-                {['Python', 'C', 'C++', 'MATLAB', 'MicroPython', 'JavaScript', 'HTML/CSS'].map((skill) => (
-                    <span class="rounded-full border border-dashed border-main px-3 py-1 text-sm">{skill}</span>
-                ))}
-            </div>
-        </div>
-
-        <!-- Hardware -->
-        <div>
-            <h3 class="mb-3 text-base">Hardware & Microcontrollers</h3>
-            <div class="flex flex-wrap gap-2">
-                {['ESP32', 'STM32', 'FPGA', 'Verilog', 'Raspberry Pi', 'Sensors', 'Motors'].map((skill) => (
-                    <span class="rounded-full border border-dashed border-main px-3 py-1 text-sm">{skill}</span>
-                ))}
-            </div>
-        </div>
-
-        <!-- Tools -->
-        <div>
-            <h3 class="mb-3 text-base">Tools & Frameworks</h3>
-            <div class="flex flex-wrap gap-2">
-                {['KiCAD', 'Altium Designer', 'LTSpice', 'TensorFlow', 'Fusion 360', 'MongoDB', 'ROS2'].map((skill) => (
-                    <span class="rounded-full border border-dashed border-main px-3 py-1 text-sm">{skill}</span>
-                ))}
-            </div>
-        </div>
-
-        <!-- Other -->
-        <div>
-            <h3 class="mb-3 text-base">Other</h3>
-            <div class="flex flex-wrap gap-2">
-                {['Linux', 'Git', 'Docker', 'API Integration', 'PLC Programming'].map((skill) => (
-                    <span class="rounded-full border border-dashed border-main px-3 py-1 text-sm">{skill}</span>
-                ))}
-            </div>
-        </div>
-    </div>
+    <h2 class="mb-6 font-serif text-xl italic sm:text-2xl">Technical skills</h2>
+    <dl class="grid gap-3 text-sm sm:grid-cols-[11rem_1fr]">
+        <dt class="font-medium">Languages</dt><dd><a class="underline" href="/projects/project-2/">C and Python</a>, C++, MicroPython, MATLAB</dd>
+        <dt class="font-medium">Embedded hardware</dt><dd>STM32, ESP32, <a class="underline" href="/projects/protopaw/">RP2350</a>, SPI, I2C, UART, PWM</dd>
+        <dt class="font-medium">Tools</dt><dd>Git, Linux, <a class="underline" href="/projects/project-1/">KiCad</a>, Altium Designer</dd>
+    </dl>
 </section>

@@ -1,17 +1,17 @@
 # Website roadmap
 
-This is a local implementation record. No deployment, Google authorization or external message was performed. Paths beginning with components, data, pages, layouts, styles, content, utils or scripts/meet and scripts/lab are under src. Other paths are relative to the Astro project. Each row is independently reviewable.
+This is a local implementation record. No deployment, Google authorization or external message was performed. Paths beginning with components, data, pages, layouts, styles, content, utils or scripts/lab are under src. Other paths are relative to the Astro project. Each row is independently reviewable.
 
 ## Verification key
 
 - Built means generated locally and checked against the static output. It does not imply browser review.
 - Mocked means exercised with substitutes, without a provider account. Integrated means implemented but awaiting the listed service or browser check.
 - Pending means content or functionality is absent. Optional items are not launch requirements.
-- B = npm run build, 51 HTML pages plus eight SVG routes, vCard, sitemap and RSS. In this Windows sandbox esbuild could not read an ancestor. A temporary drive rooted at this project and temporary Vite preserveSymlinks let the build run. Configuration was restored. One Vite dependency warning concerns unused remote-image imports.
-- A = node scripts/check-archive.mjs. Passed 1,895 local references and 196 assets, including image candidates, OG images, IDs, heading checks, fragment targets and titles. Generated image files also undergo a decode check.
+- B = npm run build, 50 pages plus the /meet redirect plus eight SVG routes, vCard, sitemap and RSS. In this Windows sandbox esbuild could not read an ancestor. A temporary drive rooted at this project and temporary Vite preserveSymlinks let the build run. Configuration was restored. One Vite dependency warning concerns unused remote-image imports.
+- A = node scripts/check-archive.mjs. Passed 1,857 local references and 195 assets, including image candidates, OG images, IDs, heading checks, fragment targets and titles. Generated image files also undergo a decode check (185 files).
 - T = npm run typecheck, tsc --noEmit passed. This checks TypeScript, not Astro template diagnostics. No lint script is configured.
-- C = scripts/booking.test.mjs server tests. U = scripts/booking-ui.test.mjs compiled client simulated against the in-memory service. L = scripts/models.test.mjs. I = scripts/interactions.test.cjs compiled handler simulations. All passed under npm test after build.
-- V = visual, browser keyboard, real pointer and screen reader verification pending. Chrome timed out and the sandbox refused localhost connections. Browser captures, console logs and real device checks were not available. scripts/browser-check.html runs only under npm run preview:mock at /__checks/. It exercises 360, 390, 768 and 1440 px, overflow, image decoding, console errors, the menu, cards, photo controls, timeline, lab and mock label. Review Safari, reduced motion, dark mode, focus return and print separately.
+- S = scripts/site.test.mjs, L = scripts/models.test.mjs, I = scripts/interactions.test.cjs. All nine tests in npm test passed after building. Interactions run against simulated browser objects.
+- V = visual, browser keyboard, real pointer and screen reader verification pending. Chrome timed out and the sandbox refused localhost connections. Browser captures, console logs and real device checks were not available. scripts/browser-check.html runs only under npm run preview:checks at /__checks/. It exercises 360, 390, 768 and 1440 px, overflow, image decoding, console errors, the menu, cards, photo controls, timeline, lab, contact constraints and search. Review Safari, reduced motion, dark mode, focus return and print separately.
 
 ## P1 · Front page
 
@@ -23,37 +23,21 @@ This is a local implementation record. No deployment, Google authorization or ex
 | Yearbook preview | Built | pages/index.astro, data/timeline.ts | Scroll to photographs and open the corresponding milestone | A, V |
 | Robots | Built | pages/index.astro, data/robots.ts | Three approved existing images lead to six album positions | B A, V |
 | Currently | Built | data/archive.ts, pages/index.astro | Understated status leads to current page and version notes | A |
-| Meeting invitation | Built | components/Hero.astro, Footer.astro | Both links reach scheduling | A |
-| Editorial index | Built | pages/index.astro | Writing and five destinations replace the skills inventory | B A |
+| Contact link | Built | components/Hero.astro, Footer.astro | Links lead to contact | A |
+| Editorial index | Built | pages/index.astro | Recent writing and selected destinations replace the skills inventory | B A |
 | Footer | Built | components/Footer.astro, data/site-config.ts | Public email, secondary navigation, socials, cursor and random link | A, external profiles pending |
 
-## P2 · Booking
-
-Use CALENDAR_SETUP.md for local mock mode and owner-only configuration. None of the tests uses live provider credentials.
+## P2 · Navigation, collections and contact
 
 | Task | Status | Files | Acceptance | Result |
 | --- | --- | --- | --- | --- |
-| Owner consent | Integrated | scripts/authorize.mjs | Local callback, state, PKCE, offline grant and two scoped permissions | Syntax checked, real consent pending |
-| Secret isolation | Built | .gitignore, .env.example, netlify/functions/booking.mjs | Only variable names in example, no tokens in client or committed environment files | Source, C fallback |
-| Access renewal | Mocked | server/services.mjs | Exchange refresh token on server only | C |
-| Availability | Mocked | server/services.mjs | Include destination and optional calendars, fail on partial FreeBusy errors | C |
-| Hours and holidays | Mocked | server/schedule.mjs | Configurable local weekday hours, blocked days via calendar | C |
-| Zone conversion | Mocked | server/schedule.mjs, src/scripts/meet.ts | Use visitor dates and distinguish offsets with real instants | C spring, autumn and India, U |
-| Durations | Mocked | server/schedule.mjs | Configurable subset of 15, 30, 45 only | C |
-| Buffers | Mocked | server/schedule.mjs | Reject occupied intervals and configured gap | C |
-| Notice and window | Mocked | server/schedule.mjs | Reject too early or too late even on manual submissions | C |
-| Date and time selection | Mocked | pages/meet.astro, src/scripts/meet.ts | Select date, previous/next day, length and slot | U, V |
-| Visitor information | Mocked | pages/meet.astro, server/booking.mjs | Require name/email, bound optional text and reject links or honeypot | C U |
-| Status handling | Mocked | src/scripts/meet.ts | Loading, empty, unavailable, retry and confirmation messages | U success and fallback, V |
-| Calendar event | Mocked | server/booking.mjs | Recheck availability and create a private event with one guest | C U |
-| Invitation and Meet | Mocked | server/services.mjs | Notify attendee, optional conference request and validated link | C request only, delivery pending |
-| Management token | Mocked | server/booking.mjs | Verify keyed event-specific capability and original event before changes | C |
-| Cancel | Mocked | server/services.mjs, src/scripts/meet.ts | Explicit confirmation and conditional deletion, reject replay | C U |
-| Reschedule | Mocked | server/booking.mjs | Recheck non-overlapping replacement slot, use ETag, reject stale requests | C |
-| Duplicate prevention | Mocked | server/booking.mjs, server/services.mjs | Deterministic event ID, request guard, global lease and propagation hold | C, live race test pending |
-| Abuse controls | Mocked | netlify/functions/booking.mjs, server/services.mjs | Origin, payload limits, IP/email counters and fail-closed lock | C, live Redis pending |
-| Local preview | Built | scripts/mock-preview.mjs, mock-calendar.mjs | Loopback only, conspicuous mock label, no live adapters | U, browser pending |
-| Provisioning | Pending | CALENDAR_SETUP.md, netlify.toml | Owner confirms hours, OAuth, Redis, Calendar, Netlify and authorized test mailbox | No deployment |
+| Primary navigation | Built | components/Nav.astro, data/site-config.ts, data/archive.ts | Home via name, Projects disclosure, Thoughts, Recommendations, Contact and magnifier | S menu open, arrows, outside click and Escape, V |
+| Search dialog | Built | components/SearchDialog.astro, pages/search-index.json.ts, utils/search.ts, utils/filter.ts | Autofocus, keyboard shortcut, arrow selection, Enter, dismiss and return focus | S I, V |
+| Engineering | Built | pages/projects/[...page].astro, data/exhibits.ts | Photo spread, technical index, RISE and all nine original exhibit routes | S A, V |
+| Women in STEM | Built | components/Outreach.astro, data/outreach.ts, content/pages/women-in-stem.md | Dated program and Purdue outreach record including SWE | S A, V |
+| Legacy redirect | Built | astro.config.mjs, netlify.toml | /meet goes to /contact/ and stays out of search | S, HTTP status pending deployment |
+| Contact | Integrated | components/ContactForm.astro, content/pages/contact.md, data/archive.ts | Public contacts, optional affiliation, required fields, honeypot and accessible submission feedback | S markup, simulated error, duplicate and success, V |
+| Notification delivery | Pending | CONTACT_SETUP.md, Netlify dashboard | Enable detection, verify Purdue inbox and visitor Reply-To after an approved deploy | No live submission |
 
 ## P3 · Yearbook
 
@@ -114,7 +98,7 @@ All experiments live in pages/lab.astro, src/scripts/lab.ts and src/scripts/mode
 
 | Task | Status | Files | Acceptance | Result |
 | --- | --- | --- | --- | --- |
-| Search | Built | pages/search.astro, components/Utilities.astro | Local filtering, accents, multiple words and Ctrl/Cmd+K | I filtering and shortcuts, V |
+| Search | Built | pages/search.astro, components/SearchDialog.astro | Local filtering, accents, multiple words and Ctrl/Cmd+K | I filtering, S shortcuts, V |
 | Surprise Me | Built | components/Footer.astro | Random eligible page or real photo, no drafts | Source and A, V |
 | Contact | Integrated | components/ContactForm.astro, pages/[...id].astro | Name/email/message and honeypot via Netlify Forms | A markup, live discovery/delivery pending |
 | Print | Integrated | components/Utilities.astro, styles/global.css | Print handler and paper layout without navigation or phone | B, print preview pending |
@@ -135,5 +119,4 @@ All experiments live in pages/lab.astro, src/scripts/lab.ts and src/scripts/mode
 | Exhibits and résumé | Built | data/experience.ts, data/exhibits.ts, content/projects, content/pages/resume.md | Remove stale duplicate role inventory and avoid home résumé repetition | Source review |
 | Photos and shelves | Built | data/robots.ts, data/recommendations.ts | One entry per slot, optional metadata, no generated endorsements | A |
 | Original writing | Built | pages/blog, utils/data-utils.ts | Keep 14 legacy URLs discoverable separately from authored work | A, author review pending |
-| Scheduling | Integrated | pages/meet.astro | Focus on private booking and fallback only | C U |
 | Media and author review | Pending | MEDIA.md, CONTENT_TODOS.md | Replace mounts, check public permissions and review current statements | Awaiting owner input |

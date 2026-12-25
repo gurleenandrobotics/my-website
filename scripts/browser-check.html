@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><title>Local archive checks</title>
-<h1>Browser checks · local mock only</h1>
+<h1>Browser checks · local preview</h1>
 <pre id="log" aria-live="polite"></pre>
 <script type="module">
 const log=document.querySelector('#log');
@@ -27,17 +27,29 @@ for(const width of [360,390,768,1440]){
  if(path==='/'){
  const b=doc.querySelector('project-print button');b.focus();b.click();check(b.ariaExpanded==='true',key+' card');
  b.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));check(b.ariaExpanded==='false',key+' close');
- if(width<768){const menu=doc.querySelector('.menu-toggle');menu.click();check(menu.ariaExpanded==='true',key+' menu');menu.click()}
+ if(width<768){const menu=doc.querySelector('.menu-toggle');menu.click();check(menu.ariaExpanded==='true',key+' menu');}
+ const project=doc.querySelector('#projects-menu');project.querySelector('summary').click();check(project.open&&project.querySelectorAll('a').length===2,key+' dropdown');
+ doc.querySelector('#search-trigger').click();const search=doc.querySelector('#search-dialog');check(search.open&&doc.activeElement.id==='search-term',key+' autofocus');search.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape'}));check(!search.open,key+' escape');
  }
  if(path==='/timeline/'){
  const rail=doc.querySelector('#years');rail.focus();rail.dispatchEvent(new win.KeyboardEvent('keydown',{key:'End'}));check(rail.scrollLeft>0,key+' timeline');
  }
  if(path==='/photos/'){
- doc.querySelector('[data-enlarge]').click();const dialog=doc.querySelector('dialog');check(dialog.open,key+' lightbox');
+ doc.querySelector('[data-enlarge]').click();const dialog=doc.querySelector('#print-view');check(dialog.open,key+' lightbox');
  dialog.dispatchEvent(new win.KeyboardEvent('keydown',{key:'ArrowRight'}));check(dialog.querySelector('span').textContent.startsWith('2 /'),key+' next photograph');dialog.close()
  }
  if(path==='/lab/')check(doc.querySelectorAll('[data-demo] svg path,[data-demo] svg polyline,[data-demo] svg line').length>=8,key+' plots');
- if(path==='/meet/')check(!doc.querySelector('#demo').hidden,key+' mock label');
+ if(path==='/meet/')check(win.location.pathname==='/contact/',key+' redirect');
+ if(path==='/contact/'){
+ const form=doc.querySelector('#contact-form');
+ check(!form.checkValidity(),key+' blank form');
+ form.elements.namedItem('name').value='Test';
+ form.elements.namedItem('message').value='Local test only';
+ form.elements.namedItem('email').value='invalid';
+ check(!form.checkValidity(),key+' invalid email');
+ form.elements.namedItem('email').value='test@example.invalid';
+ check(form.checkValidity(),key+' valid form');
+ }
  report(key+' checked');
  }catch(e){failures.push(key+' '+String(e))}
  }

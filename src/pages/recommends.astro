@@ -7,8 +7,8 @@ const groups = recommendations
     .filter((group) => group.entries.length);
 ---
 
-<BaseLayout title="Gurleen Recommends" description="Movies, foods, a game and the books on my reading list." showHeader={false}>
-    <h1 class="mb-14 font-serif text-5xl sm:text-7xl">Gurleen Recommends</h1>
+<BaseLayout title="Recommendations" description="Movies, foods, a game and the books on my reading list." showHeader={false}>
+    <h1 class="mb-14 font-serif text-5xl sm:text-7xl">Recommendations</h1>
     {
         groups.map(({ category, entries }) => {
             const shelf = category === 'Movies' || category === 'On my reading list';

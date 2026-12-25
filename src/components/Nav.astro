@@ -1,113 +1,206 @@
 ---
 import NavLink from './NavLink.astro';
-import ThemeToggle from './ThemeToggle.astro';
-import siteConfig from '../data/site-config';
-
-const navLinks = siteConfig.headerNavLinks ?? [];
+import site from '../data/site-config';
+import { collections } from '../data/archive';
+import SearchDialog from './SearchDialog.astro';
 ---
 
-<nav class="relative min-h-10 pt-4 pb-12 sm:min-h-14 sm:pb-12 md:pt-8" aria-label="Primary navigation">
-    {
-        navLinks.length > 0 && (
-            <div class="relative mx-auto w-full max-w-5xl">
-                <button
-                    class="menu-toggle relative z-30 -ml-1 flex h-8 w-8 cursor-pointer items-center justify-center md:hidden"
-                    aria-label="Open Menu"
-                    aria-expanded="false"
-                    aria-controls="menu-items"
-                >
-                    <span class="menu-toggle-icon relative h-px w-6 bg-current" />
-                </button>
-                <ul
-                    id="menu-items"
-                    class="menu max-md:bg-main max-md:border-main flex gap-x-5 gap-y-2 max-md:absolute max-md:-top-2.5 max-md:-left-2.5 max-md:z-20 max-md:max-w-64 max-md:flex-col max-md:gap-1 max-md:border max-md:border-dashed max-md:px-3 max-md:pt-16 max-md:pb-10 md:flex-wrap md:pr-14"
-                >
-                    {navLinks.map((link) => (
-                        <li class="py-1">
-                            <NavLink
-                                class="text-main font-serif text-xl hover:underline hover:decoration-1 hover:underline-offset-2 md:text-base"
-                                href={link.href}
-                            >
-                                {link.text}
-                            </NavLink>
-                        </li>
-                    ))}
-                </ul>
+<nav class="primary" aria-label="Primary navigation">
+    <a class="name" href="/">{site.title}</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu-items">Menu</button>
+    <div id="menu-items">
+        <details id="projects-menu">
+            <summary
+                >Projects<svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8"
+                    ><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg
+                ></summary
+            >
+            <div class="destinations">
+                {collections.map((link) => <NavLink href={link.href}>{link.text}</NavLink>)}
             </div>
-        )
-    }
-    <div class="absolute top-4 right-0 z-10 md:top-8">
-        <ThemeToggle />
+        </details>
+        {site.headerNavLinks?.map((link) => <NavLink href={link.href}>{link.text}</NavLink>)}
     </div>
+    <a href="/search/" id="search-trigger" aria-label="Search" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="Control+k Meta+k">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+            ><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg
+        >
+    </a>
 </nav>
-
+<SearchDialog />
 <style>
-    @reference "tailwindcss";
-
+    .primary {
+        display: flex;
+        max-width: 64rem;
+        margin: 0 auto 2.75rem;
+        width: 100%;
+        align-items: center;
+        gap: 1.4rem;
+        position: relative;
+        z-index: 10;
+        border-bottom: 1px solid;
+        padding: 1.1rem 0;
+        font:
+            1.18rem 'Newsreader Variable',
+            serif;
+    }
+    .name {
+        margin-right: auto;
+        font-size: 1.55rem;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+    }
+    #menu-items,
+    summary,
+    .primary :global(a),
+    button {
+        display: flex;
+        align-items: center;
+    }
+    #menu-items {
+        gap: clamp(1rem, 3vw, 2.15rem);
+    }
+    summary,
+    .primary :global(a),
+    button {
+        cursor: pointer;
+        min-height: 44px;
+        text-underline-offset: 5px;
+    }
+    .primary :global(a:hover),
+    summary:hover {
+        text-decoration: underline;
+    }
+    summary {
+        gap: 0.5rem;
+        list-style: none;
+    }
+    summary::-webkit-details-marker {
+        display: none;
+    }
+    details {
+        position: relative;
+    }
+    details[open] svg {
+        transform: rotate(180deg);
+    }
+    .destinations {
+        position: absolute;
+        left: -1rem;
+        top: 100%;
+        min-width: 13rem;
+        padding: 0.3rem 1rem;
+        background: var(--bg-main);
+        border: 1px solid;
+    }
+    .destinations :global(a + a) {
+        border-top: 1px dashed;
+    }
+    #search-trigger {
+        width: 44px;
+        justify-content: center;
+        margin-right: -0.55rem;
+    }
+    .menu-toggle {
+        display: none;
+    }
     @media (max-width: 767px) {
-        .menu {
-            @apply invisible opacity-0;
-            width: calc(100% + 1.25rem);
+        .primary {
+            gap: 0.9rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding: 0.7rem 0;
         }
-        .menu.is-visible {
-            @apply visible opacity-100;
-            transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+        .name {
+            font-size: 1.35rem;
         }
-        .menu-toggle-icon {
-            transition: width 0.1s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+        .menu-toggle {
+            display: block;
         }
-        .menu-toggle.is-active .menu-toggle-icon {
-            @apply w-0;
-            transition: width 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+        #menu-items {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--bg-main);
+            padding: 0.65rem 0 1rem;
+            border-block: 1px solid;
+            max-height: 75dvh;
+            overflow: auto;
         }
-        .menu-toggle-icon:before,
-        .menu-toggle-icon:after {
-            @apply absolute top-0 left-1/2 h-px w-6 origin-center -translate-x-1/2 bg-current;
-            content: '';
-            transition:
-                rotate 0.2s cubic-bezier(0.4, 0, 0.2, 1),
-                margin 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+        .menu-toggle[aria-expanded='true'] + #menu-items {
+            display: block;
         }
-        .menu-toggle-icon:before {
-            @apply -mt-1.5;
+        .destinations {
+            position: static;
+            border: 0;
+            padding: 0 1.25rem;
         }
-        .menu-toggle-icon:after {
-            @apply mt-1.5;
+        .destinations :global(a + a) {
+            border: 0;
         }
-        .menu-toggle.is-active .menu-toggle-icon:before,
-        .menu-toggle.is-active .menu-toggle-icon:after {
-            @apply mt-0;
-            transition:
-                margin 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0.1s,
-                rotate 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+    }
+    @media (scripting: none) and (max-width: 767px) {
+        .menu-toggle {
+            display: none;
         }
-        .menu-toggle.is-active .menu-toggle-icon:before {
-            @apply rotate-45;
-        }
-        .menu-toggle.is-active .menu-toggle-icon:after {
-            @apply -rotate-45;
+        #menu-items {
+            display: block;
+            position: static;
+            order: 4;
+            width: 100%;
+            border: 0;
         }
     }
 </style>
-
 <script>
-    function menuToggle() {
-        const menu = document.querySelector('.menu');
-        const menuToggleBtn = document.querySelector('.menu-toggle');
-        menuToggleBtn?.addEventListener('click', () => {
-            const isMenuExpanded = menuToggleBtn.getAttribute('aria-expanded') === 'true';
-            menuToggleBtn.classList.toggle('is-active');
-            menuToggleBtn.setAttribute('aria-expanded', isMenuExpanded ? 'false' : 'true');
-            menuToggleBtn.setAttribute('aria-label', isMenuExpanded ? 'Open Menu' : 'Close Menu');
-            menu?.classList.toggle('is-visible');
-        });
-    }
-    document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape') return;
-        const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle[aria-expanded="true"]');
-        toggle?.click();
-        toggle?.focus();
+    document.addEventListener('astro:page-load', () => {
+        const nav = document.querySelector<HTMLElement>('.primary')!;
+        const toggle = nav.querySelector<HTMLButtonElement>('.menu-toggle')!;
+        const projects = nav.querySelector<HTMLDetailsElement>('details')!;
+        const summary = projects.querySelector('summary')!;
+        const choices = Array.from(projects.querySelectorAll('a'));
+        const expanded = () => toggle.getAttribute('aria-expanded') === 'true';
+        function close() {
+            projects.open = false;
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.textContent = 'Menu';
+        }
+        toggle.onclick = () => {
+            if (expanded()) return close();
+            toggle.setAttribute('aria-expanded', 'true');
+            toggle.textContent = 'Close';
+        };
+        nav.onkeydown = (e) => {
+            if (e.key === 'Escape') {
+                if (projects.open) {
+                    projects.open = false;
+                    summary.focus();
+                } else if (expanded()) {
+                    close();
+                    toggle.focus();
+                }
+            } else if (projects.contains(e.target as Node) && ['ArrowDown', 'ArrowUp'].includes(e.key)) {
+                e.preventDefault();
+                projects.open = true;
+                const i = choices.indexOf(e.target as HTMLAnchorElement);
+                choices[e.key === 'ArrowDown' ? (i + 1) % choices.length : i <= 0 ? choices.length - 1 : i - 1].focus();
+            }
+        };
+        nav.onfocusout = (e) => {
+            const next = e.relatedTarget as Node | null;
+            if (!next) return;
+            if (!nav.contains(next)) close();
+            else if (!projects.contains(next)) projects.open = false;
+        };
+        const outside = (e: Event) => {
+            if (!nav.contains(e.target as Node)) close();
+        };
+        document.addEventListener('pointerdown', outside);
+        nav.onclick = (e) => {
+            if ((e.target as Element).closest('a')) close();
+        };
+        document.addEventListener('astro:before-swap', () => document.removeEventListener('pointerdown', outside), { once: true });
     });
-    menuToggle();
-    document.addEventListener('astro:after-swap', menuToggle);
 </script>

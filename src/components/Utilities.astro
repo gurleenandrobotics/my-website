@@ -4,22 +4,13 @@ const documentIsArticle = /^\/blog\/[^0-9/]/.test(route);
 ---
 
 {
-    !route.startsWith('/meet') && !documentIsArticle && (
+    !documentIsArticle && (
         <button hidden type="button" id="share-page" class="mt-8 cursor-pointer text-sm underline" aria-live="polite">
             Copy link
         </button>
     )
 }
 <script>
-    document.addEventListener('keydown', (event) => {
-        if (!(event.ctrlKey || event.metaKey) || event.altKey || event.key.toLowerCase() !== 'k') return;
-        event.preventDefault();
-        const input = document.querySelector<HTMLInputElement>('#query');
-        if (input) {
-            input.focus();
-            input.select();
-        } else location.assign('/search/?focus=1');
-    });
     document.addEventListener('astro:page-load', () => {
         if (new URLSearchParams(location.search).get('focus') === '1') document.querySelector<HTMLInputElement>('#query')?.focus();
         const share = document.querySelector<HTMLButtonElement>('#share-page');

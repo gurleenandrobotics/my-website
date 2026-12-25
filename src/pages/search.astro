@@ -1,32 +1,7 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { recommendations } from '../data/recommendations';
-import { timeline } from '../data/timeline';
-import { writing } from '../utils/data-utils';
-
-const [projects, pages, posts] = await Promise.all([getCollection('projects'), getCollection('pages'), writing()]);
-const entries = [
-    { title: 'Book a Meeting', href: '/meet/', terms: 'booking calendar schedule chat' },
-    { title: 'Engineering lab', href: '/lab/', terms: 'servo PWM simulation finger SPI UART PID I2C clock trees flex sensor' },
-    { title: 'Robot museum', href: '/museum/', terms: 'Piano hand ProtoPaw leg' },
-    { title: 'Currently', href: '/now/', terms: 'STM32 migration now' },
-    ...projects.map(({ id, data, body }) => ({ title: data.title, href: '/projects/' + id + '/', terms: [data.year, data.description, body].join(' ') })),
-    ...pages.filter((page) => page.id !== 'terms').map(({ id, data, body }) => ({ title: data.title, href: '/' + id + '/', terms: body })),
-    ...posts.map(({ id, data, body }) => ({ title: data.title, href: '/blog/' + id + '/', terms: [data.excerpt, ...data.tags, body].join(' ') })),
-    {
-        title: 'Gurleen Recommends',
-        href: '/recommends/',
-        terms: recommendations
-            .flatMap((group) => [group.category, ...group.entries.filter((entry) => entry.status !== 'draft').map((entry) => entry.title)])
-            .join(' ')
-    },
-    { title: 'Through the years', href: '/timeline/', terms: timeline.map((item) => item.year + ' ' + item.title).join(' ') },
-    { title: 'Photographs', href: '/photos/', terms: 'Gurleen + Robots archive engineering university events' },
-    { title: 'Projects', href: '/projects/', terms: 'archive engineering' },
-    { title: 'Thoughts', href: '/blog/', terms: 'writing essays blog' },
-    { title: 'Gurleen Batra', href: '/', terms: 'home' }
-];
+import { searchEntries } from '../utils/search';
+const entries = await searchEntries();
 ---
 
 <BaseLayout title="Search" description="Search my projects, writing and personal archive." showHeader={false}>
@@ -37,7 +12,7 @@ const entries = [
     <ul id="results">
         {
             entries.map(({ href, title, terms }) => (
-                <li class="border-t py-3" data-terms={terms?.replace(/<!--[\s\S]*?-->/g, '')}>
+                <li class="border-t py-3" data-terms={terms}>
                     <a href={href} class="font-serif text-xl hover:underline">
                         {title}
                     </a>

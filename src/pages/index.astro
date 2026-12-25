@@ -1,5 +1,5 @@
 ---
-import { getEntry } from 'astro:content';
+import { writing, sortItemsByDateDesc } from '../utils/data-utils';
 import Hero from '../components/Hero.astro';
 import Work from '../components/Work.astro';
 import LocalPhoto from '../components/LocalPhoto.astro';
@@ -8,11 +8,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { timeline } from '../data/timeline';
 import { robots } from '../data/robots';
 import { current } from '../data/archive';
-const letter = await getEntry('blog', 'a-love-letter');
+const [letter] = (await writing()).sort(sortItemsByDateDesc);
 const contents = [
     ['Robot museum', '/museum/'],
     ['Interactive lab', '/lab/'],
-    ['Women in STEM', '/women-in-stem/'],
     ['Books, films & food', '/recommends/'],
     ['About me', '/about/']
 ];
@@ -27,10 +26,10 @@ const contents = [
     <Work />
     <section class="departments">
         <div class="reading">
-            <h2>From the notebook</h2>
+            <h2>Recent writing</h2>
             {
                 letter && !letter.data.draft && (
-                    <a href="/blog/a-love-letter/">
+                    <a href={'/blog/' + letter.id + '/'}>
                         <span class="text-sm">{letter.data.publishDate.toISOString().slice(0, 10)}</span>
                         <strong class="my-4 block font-serif text-5xl font-normal italic sm:text-6xl">{letter.data.title}</strong>
                         <p class="max-w-sm leading-relaxed">{letter.data.excerpt}</p>
@@ -73,7 +72,8 @@ const contents = [
     <section class="album">
         <div>
             <h2 class="font-serif text-5xl italic sm:text-6xl">Gurleen<br />+ Robots</h2><a href="/photos/#robots" class="mt-5 inline-block underline"
-                >Open the album</a>
+                >Open the album</a
+            >
         </div>
         {
             robots

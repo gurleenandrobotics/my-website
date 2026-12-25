@@ -1,0 +1,127 @@
+<dialog
+    id="search-dialog"
+    aria-labelledby="search-heading"
+    class="bg-main text-main mx-auto mt-[9vh] max-h-[80dvh] w-[min(40rem,92vw)] p-6 backdrop:bg-black/55 sm:p-9"
+>
+    <header class="flex items-center justify-between">
+        <h2 id="search-heading" class="font-serif text-4xl">Search</h2>
+        <form method="dialog"><button class="cursor-pointer py-2 underline">Close</button></form>
+    </header>
+    <label class="sr-only" for="search-term">Search this website</label>
+    <input
+        type="search"
+        id="search-term"
+        autofocus
+        autocomplete="off"
+        placeholder="Projects, writing, photographs…"
+        class="mt-4 w-full border-b bg-transparent py-3 text-lg"
+        aria-controls="matches"
+    />
+    <p role="status" class="my-4 text-sm"></p>
+    <ul id="matches"></ul>
+    <a class="underline" href="/search/" hidden>Open search page</a>
+</dialog>
+<style>
+    #matches :global(a) {
+        display: block;
+        padding: 0.75rem 0.3rem;
+        border-top: 1px solid;
+        font:
+            1.35rem 'Newsreader Variable',
+            serif;
+    }
+    #matches :global(a:is(:hover, :focus)) {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+    :global(html:has(#search-dialog[open])) {
+        overflow: hidden;
+    }
+</style>
+<script>
+    import { matches, type SearchEntry } from '../utils/filter';
+    let cache: SearchEntry[] | undefined;
+    async function openSearch() {
+        const dialog = document.querySelector<HTMLDialogElement>('#search-dialog')!;
+        if (document.querySelector('dialog[open]') && !dialog.open) return;
+        const input = dialog.querySelector('input')!;
+        if (dialog.open) {
+            input.focus();
+            input.select();
+            return;
+        }
+        const previous = document.activeElement as HTMLElement | null;
+        const list = dialog.querySelector('ul')!;
+        const status = dialog.querySelector('p')!;
+        const fallback = dialog.querySelector<HTMLAnchorElement>('a[href="/search/"]')!;
+        const render = () => {
+            if (!cache) return;
+            const results = cache.filter((entry) => matches(entry, input.value));
+            list.replaceChildren(
+                ...results.map((entry) => {
+                    const row = document.createElement('li'),
+                        link = document.createElement('a');
+                    link.href = entry.href;
+                    link.textContent = entry.title;
+                    link.onclick = () => dialog.close();
+                    row.append(link);
+                    return row;
+                })
+            );
+            status.textContent = results.length === 0 ? 'No matches. Try another word.' : results.length === 1 ? '1 result' : results.length + ' results';
+        };
+        dialog.onclose = () => previous?.isConnected && previous.focus({ preventScroll: true });
+        dialog.onkeydown = (e) => {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                dialog.close();
+                return;
+            }
+            const links = Array.from(list.querySelectorAll('a'));
+            if (!links.length) return;
+            if (e.key === 'Enter' && e.target === input) {
+                e.preventDefault();
+                links[0].click();
+                return;
+            }
+            if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+            e.preventDefault();
+            const index = links.indexOf(e.target as HTMLAnchorElement);
+            const next = e.key === 'ArrowDown' ? index + 1 : index === -1 ? links.length - 1 : index - 1;
+            (links[next] ?? input).focus();
+        };
+        input.value = '';
+        input.oninput = render;
+        status.textContent = 'Loading…';
+        fallback.hidden = true;
+        dialog.showModal();
+        input.focus();
+        try {
+            if (!cache) {
+                const response = await fetch('/search-index.json');
+                if (!response.ok) throw Error();
+                cache = await response.json();
+            }
+            render();
+        } catch {
+            status.textContent = 'Search could not load.';
+            fallback.hidden = false;
+        }
+    }
+    document.addEventListener('astro:page-load', () => {
+        const trigger = document.querySelector<HTMLAnchorElement>('#search-trigger')!;
+        trigger.onclick = (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            trigger.focus();
+            openSearch();
+        };
+    });
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            openSearch();
+        }
+    });
+    document.addEventListener('astro:before-swap', () => document.querySelector<HTMLDialogElement>('#search-dialog')?.close());
+</script>

@@ -1,0 +1,13 @@
+---
+type Props = { caption: string };
+const { caption } = Astro.props;
+---
+
+<figure class="flex min-w-0 flex-col bg-white p-3 text-neutral-900 shadow-md">
+    <div class="grid aspect-[4/5] place-items-center overflow-hidden bg-neutral-100">
+        <slot />
+    </div>
+    <figcaption class="flex grow items-center justify-center px-1 pt-4 pb-2 text-center font-serif text-lg leading-tight">
+        {caption}
+    </figcaption>
+</figure>

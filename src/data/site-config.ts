@@ -35,8 +35,12 @@ const siteConfig: SiteConfig = {
             text: 'Gurleen Recommends',
             href: '/recommends'
         }
+        ,{text:'Search',href:'/search/'}
     ],
     footerNavLinks: [
+        {text:'Timeline',href:'/#timeline'},
+        {text:'Photographs',href:'/photos/'},
+        {text:'Colophon',href:'/colophon/'},
         { text: 'Resume', href: '/resume' },
         {
             text: 'About',

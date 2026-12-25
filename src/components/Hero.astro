@@ -9,9 +9,9 @@ const { title, image, actions } = Astro.props;
 <section class="mb-16 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:items-center sm:mb-24 sm:gap-8">
     <div>
         <div class="mb-3 text-sm leading-relaxed">Hey welcome to my home on the internet (besides reddit ofc)</div>
-        <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl">{title}</h1>
+        <h1 class="font-serif text-5xl leading-none font-medium sm:text-7xl">{title}</h1>
         <!-- TODO Gurleen to confirm introduction. -->
-        <p class="mt-4">I study computer engineering at Purdue. I build robots, write firmware and occasionally write about things that have nothing to do with engineering.</p>
+        <p class="mt-4 max-w-sm leading-relaxed">I study computer engineering at Purdue. I build robots, write firmware and occasionally write about things that have nothing to do with engineering.</p>
         <div class="mt-6 flex flex-wrap gap-3">
             {actions?.map(({ href, text }) => <Button href={href}>{text}</Button>)}
         </div>
@@ -20,7 +20,7 @@ const { title, image, actions } = Astro.props;
         <CustomImage
             {...image}
             width={420}
-            class="h-auto w-[90px] sm:w-[140px]"
+            class="h-auto w-[108px] border-[6px] border-white shadow-sm sm:w-[235px]"
             loading="eager"
             fetchpriority="high"
         />

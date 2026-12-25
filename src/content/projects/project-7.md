@@ -1,10 +1,11 @@
 ---
 title: 'Adaptive Cruise Control — MATLAB Sensor Data Analysis'
-description: 'Developed MATLAB algorithms to preprocess, smooth, and analyze large experimental sensor datasets for adaptive cruise control (ACC) systems, reducing noise and identifying performance trends.'
+year: "2025"
+cover: project-7.png
+alt: Placeholder for a sensor data plot
+description: I compared noise reduction and signal lag in adaptive cruise control data.
 publishDate: 'Jan 01 2025'
 ---
-
-![Placeholder for a sensor data plot](../../assets/images/project-7.png)
 
 ## Overview
 

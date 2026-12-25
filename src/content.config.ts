@@ -20,6 +20,8 @@ const blog = defineCollection({
     schema: ({ image }) =>
         z.object({
             title: z.string(),
+            draft: z.boolean().default(false),
+            marginNote: z.string().optional(),
             excerpt: z.string().optional(),
             publishDate: z.coerce.date(),
             updatedDate: z.coerce.date().optional(),
@@ -44,6 +46,9 @@ const projects = defineCollection({
         z.object({
             title: z.string(),
             description: z.string().optional(),
+            year: z.string(),
+            cover: z.string(),
+            alt: z.string(),
             video: z.string().optional(),
             publishDate: z.coerce.date().optional(),
             order: z.number().optional(),

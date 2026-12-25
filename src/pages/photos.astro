@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Album from '../components/Album.astro';
+import {robots,archive} from '../data/robots';
+---
+<BaseLayout title="Photographs" description="My photo archive from Purdue, the electronics bench and RISE." showHeader={false}>
+<h1 class="mb-12 font-serif text-5xl sm:text-7xl">Photographs</h1>
+<Album items={archive}/>
+<h2 id="robots" class="mt-12 mb-8 border-t pt-6 font-serif text-4xl italic">Gurleen + Robots</h2>
+<Album items={robots}/>
+</BaseLayout>

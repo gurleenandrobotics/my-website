@@ -1,24 +1,17 @@
 ---
-import { type CollectionEntry } from 'astro:content';
-import ArrowRight from '../assets/icons/arrow-right.svg';
-
-type Props = { project: CollectionEntry<'projects'>; class?: string; headingLevel?: 'h2' | 'h3' };
-
-const { project, class: className, headingLevel = 'h2' } = Astro.props;
-const { title, description } = project.data;
-const TitleTag = headingLevel;
+import type {CollectionEntry} from 'astro:content';
+import LocalPhoto from './LocalPhoto.astro';
+interface Props {project:CollectionEntry<'projects'>; index:number}
+const {project,index}=Astro.props;
+const {title,description,year,cover,alt}=project.data;
 ---
-
-<a class:list={['group flex items-start justify-between gap-8', className]} href={`/projects/${project.id}/`}>
-    <div class="grow">
-        <TitleTag
-            class="font-serif text-xl leading-tight font-medium group-hover:underline group-hover:decoration-dashed group-hover:decoration-1 group-hover:underline-offset-4 sm:text-2xl"
-        >
-            {title}
-        </TitleTag>
-        {description && <div class="mt-1 text-sm leading-normal">{description}</div>}
-    </div>
-    <div class="hidden font-serif italic opacity-0 transition group-hover:opacity-100 sm:inline-flex sm:shrink-0 sm:items-center sm:gap-1">
-        View Project <ArrowRight class="h-4 w-4 fill-current" />
-    </div>
+<a class="group grid items-center gap-6 border-t py-10 sm:grid-cols-5 sm:gap-10 sm:py-14" href={'/projects/'+project.id+'/'}>
+<div class:list={['sm:col-span-3',{'sm:order-last':index%2===1}]}>
+<LocalPhoto src={cover} alt={alt} eager={index===0} class="max-h-[25rem] w-full object-contain object-left" sizes="(min-width:768px) 440px, 92vw"/>
+</div>
+<div class="sm:col-span-2">
+<p class="mb-3 text-xs tabular-nums">{String(index+1).padStart(2,'0')} / {year}</p>
+<h2 class="font-serif text-3xl leading-tight group-hover:underline">{title}</h2>
+<p class="mt-4 text-sm leading-relaxed">{description}</p>
+</div>
 </a>

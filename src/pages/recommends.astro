@@ -1,33 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LocalPhoto from '../components/LocalPhoto.astro';
-import { recommendations } from '../data/recommendations';
-const groups = recommendations
-    .map((group) => ({ ...group, entries: group.entries.filter((entry) => entry.status !== 'draft') }))
-    .filter((group) => group.entries.length);
+import {recommendations} from '../data/recommendations';
+const groups=recommendations.map(group=>({...group,entries:group.entries.filter(item=>item.status!=='draft')})).filter(group=>group.entries.length);
 ---
-
 <BaseLayout title="Gurleen Recommends" description="Movies, foods, a game and the books on my reading list." showHeader={false}>
-    <h1 class="mb-12 font-serif text-3xl font-medium sm:text-5xl">Gurleen Recommends</h1>
-    {
-        groups.map(({ category, entries }) => (
-            <section class="mb-12">
-                <h2 class="mb-5 font-serif text-2xl italic">{category}</h2>
-                <ul class="grid gap-5 sm:grid-cols-2">
-                    {entries.map(({ src, alt, title, url }) => (
-                        <li class="flex items-center gap-4 text-sm">
-                            <LocalPhoto small src={src} alt={alt} />
-                            {url ? (
-                                <a class="underline" href={url}>
-                                    {title}
-                                </a>
-                            ) : (
-                                title
-                            )}
-                        </li>
-                    ))}
-                </ul>
-            </section>
-        ))
-    }
+<h1 class="mb-14 font-serif text-5xl sm:text-7xl">Gurleen Recommends</h1>
+{groups.map(({category,entries})=>{
+const shelf=category==='Movies'||category==='On my reading list';
+return <section class="mb-16">
+<h2 class="mb-6 font-serif text-3xl italic">{category}</h2>
+<ul class={shelf?'grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3':'grid gap-6 sm:grid-cols-2'}>
+{entries.map(({title,src,alt,url})=>{
+const [name,author]=title.split(' — ');
+return <li class={shelf?'':'flex items-center gap-5'}>
+<div class={shelf?'mb-4 border-b-2 px-4 pb-1':'w-24 shrink-0'}>
+<LocalPhoto src={src} alt={alt} sizes={shelf?'180px':'96px'} class={shelf?'mx-auto aspect-[2/3] w-full max-w-44 object-contain object-bottom':'h-auto w-full'} />
+</div>
+<div>{url?<a href={url} class="underline">{name}</a>:<span class="font-serif text-xl leading-tight">{name}</span>}
+{author&&<p class="mt-1 text-sm">{author}</p>}</div>
+</li>})}
+</ul>
+</section>})}
 </BaseLayout>

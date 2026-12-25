@@ -1,8 +1,16 @@
 ---
+import { getCollection } from 'astro:content';
+import { publishedPosts } from '../utils/data-utils';
+import {archive,robots} from '../data/robots';
 import siteConfig from '../data/site-config';
 
 const socialLinks = siteConfig.socialLinks ?? [];
 const navLinks = siteConfig.footerNavLinks ?? [];
+const destinations=[
+    ...(await getCollection('projects')).map(item=>'/projects/'+item.id+'/'),
+    ...(await publishedPosts()).map(item=>'/blog/'+item.id+'/'),
+    ...[...archive,...robots].filter(item=>!item.alt.startsWith('Placeholder')).map(item=>'/photos/#'+item.src.split('.')[0])
+];
 const currentYear = new Date().getFullYear();
 ---
 
@@ -15,6 +23,7 @@ const currentYear = new Date().getFullYear();
                         {link.text}
                     </a>
                 ))}
+            <a id="surprise" class="font-serif hover:underline" href={destinations[0]} data-choices={JSON.stringify(destinations)}>Surprise Me</a>
             </nav>
         )
     }
@@ -47,3 +56,12 @@ const currentYear = new Date().getFullYear();
     </div>
     <button hidden id="cursor-toggle" class="mt-3 text-sm hover:underline">Toggle robot cursor</button>
 </footer>
+
+<script>
+document.addEventListener('astro:page-load',()=>{
+ const link=document.querySelector<HTMLAnchorElement>('#surprise');
+ if(!link)return;
+ const choices:string[]=JSON.parse(link.dataset.choices!).filter((href:string)=>href!==location.pathname+location.hash);
+ link.href=choices[Math.floor(Math.random()*choices.length)];
+});
+</script>

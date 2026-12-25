@@ -1,10 +1,11 @@
 ---
 title: ProtoPaw
-description: I used a wearable glove and an RP2350 to translate finger movement into servo commands.
+year: "2026"
+cover: protopaw.png
+alt: Placeholder for the glove and robotic finger
+description: I used an RP2350 to translate finger movement into servo commands.
 order: 4
 ---
-
-![Placeholder for the glove and robotic finger](../../assets/images/protopaw.png)
 
 October – December 2026
 

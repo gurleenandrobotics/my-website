@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
-import ProjectPreview from '../../components/ProjectPreview.astro';
+import LocalPhoto from '../../components/LocalPhoto.astro';
+import ControlLoop from '../../components/ControlLoop.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { sortItemsByDateDesc } from '../../utils/data-utils';
 
@@ -24,27 +25,30 @@ type Props = {
 };
 
 const { project, prevProject, nextProject } = Astro.props;
-const { title, description, seo } = project.data;
+const { title, description, seo, year, cover, alt } = project.data;
 const { Content } = await render(project);
 ---
 
 <BaseLayout title={seo?.title ?? title} description={seo?.description ?? description} image={seo?.image} pageType="article" showHeader={false}>
     <article class="mb-16 sm:mb-24">
-        <header class="mb-8">
-            <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{title}</h1>
-        </header>
-        <div class="prose sm:prose-lg max-w-none">
-            <Content />
-            {project.data.video && <video controls preload="none" src={project.data.video} />}
-        </div>
-    </article>
-    {
-        (prevProject || nextProject) && (
-            <div class="my-16 sm:my-24">
-                <h2 class="mb-12 font-serif text-xl italic sm:mb-16 sm:text-2xl">View Next</h2>
-                {nextProject && <ProjectPreview project={nextProject} class="mb-10 sm:mb-12" headingLevel="h3" />}
-                {prevProject && <ProjectPreview project={prevProject} class="mb-10 sm:mb-12" headingLevel="h3" />}
-            </div>
-        )
-    }
+
+<div class:list={['mb-10 grid items-center gap-8',{'sm:grid-cols-2':project.id==='project-1'||project.id==='project-2'}]}>
+<header>
+<a href="/projects/" class="text-sm underline">Projects</a> · {year}
+<h1 class="my-5 font-serif text-4xl leading-tight sm:text-5xl">{title}</h1>
+<p class="max-w-lg leading-relaxed">{description}</p>
+</header>
+<LocalPhoto src={cover} alt={alt} eager enlarge sizes="(min-width:768px) 760px, 92vw" class="max-h-[65vh] w-full object-contain object-left"/>
+</div>
+{project.id==='project-1' && <ControlLoop/>}
+<details open={project.id==='project-8'} class="border-y py-5">
+<summary class="cursor-pointer font-serif text-2xl">{project.id==='project-8'?'Organizing the expo':project.id==='project-1'?'Version history and electronics':'Engineering notes'}</summary>
+<div class="prose mt-8 max-w-[65ch] sm:prose-lg"><Content/></div>
+</details>
+{project.data.video && <video class="mt-6 w-full" controls preload="none" src={project.data.video} />}
+</article>
+<nav aria-label="Project archive" class="grid grid-cols-2 gap-6">
+{nextProject && <a rel="prev" href={'/projects/'+nextProject.id+'/'}><small>Previous project</small><span class="mt-2 block font-serif text-xl underline">{nextProject.data.title}</span></a>}
+{prevProject && <a class="col-start-2 text-right" rel="next" href={'/projects/'+prevProject.id+'/'}><small>Next project</small><span class="mt-2 block font-serif text-xl underline">{prevProject.data.title}</span></a>}
+</nav>
 </BaseLayout>

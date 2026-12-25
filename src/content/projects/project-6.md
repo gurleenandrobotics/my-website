@@ -1,10 +1,11 @@
 ---
 title: 'Analog Audio Equalizer — Hardware Design'
-description: 'Designed and built a fully analog audio equalizer using bass, treble, and band-pass op-amp filter stages, summing amplifier, and crossover network for speaker output.'
+year: "2025"
+cover: project-6.png
+alt: Placeholder for the equalizer circuit
+description: I built an analog equalizer with op-amp filters and a crossover network.
 publishDate: 'Jan 01 2025'
 ---
-
-![Placeholder for the equalizer circuit](../../assets/images/project-6.png)
 
 ## Overview
 

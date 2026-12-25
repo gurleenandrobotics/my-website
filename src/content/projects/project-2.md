@@ -1,6 +1,9 @@
 ---
 title: 'Embedded Systems Internship — Wavelogix, Inc.'
-description: 'Production C firmware on Quectel 4G/GNSS modules, automated HIL test bench (Python + RPi), and a full-stack desktop GUI for internal manufacturing workflows.'
+year: "2026"
+cover: project-2.jpg
+alt: Embedded systems work
+description: I wrote GNSS firmware in C and built a Python test bench with a Raspberry Pi and Nordic PPK2.
 publishDate: 'May 01 2026'
 order: 1
 isFeatured: true
@@ -9,8 +12,6 @@ seo:
     src: '../../assets/images/project-2.jpg'
     alt: Embedded systems internship preview
 ---
-
-![Embedded systems work](../../assets/images/project-2.jpg)
 
 ## Overview
 

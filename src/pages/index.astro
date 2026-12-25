@@ -1,7 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
-import LocalPhoto from '../components/LocalPhoto.astro';
-import Polaroid from '../components/Polaroid.astro';
+import Album from '../components/Album.astro';
+import Timeline from '../components/Timeline.astro';
 import { robots } from '../data/robots';
 import Button from '../components/Button.astro';
 import Hero from '../components/Hero.astro';
@@ -12,23 +12,22 @@ import siteConfig from '../data/site-config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const letter = await getEntry('blog', 'a-love-letter');
-const featuredPosts = letter?.data.isFeatured ? [letter] : [];
+const featuredPosts = letter?.data.isFeatured && !letter.data.draft ? [letter] : [];
 ---
 
 <BaseLayout showHeader={false} description={siteConfig.description}>
     <Hero {...siteConfig.hero} />
-    <Work />
+    <aside class="mb-14 grid gap-4 border-b pb-6 text-sm sm:grid-cols-[1fr_2fr]">
+<h2 class="font-serif text-2xl italic">Currently</h2>
+<div><p>Our <a class="underline" href="/projects/project-1/">piano hand</a> is moving from ESP32 to STM32.</p>
+<p class="mt-3"><time datetime="2026-12-04">Dec 4, 2026</time> · <a class="underline" href="/projects/project-8/">RISE at Purdue</a></p></div>
+</aside>
+<Work />
+    <Timeline />
     <section class="mb-16 sm:mb-24">
         <h2 class="mb-8 font-serif text-xl italic sm:text-2xl">Gurleen + Robots</h2>
-        <div class="grid grid-cols-2 gap-5 sm:grid-cols-3 sm:gap-8">
-            {
-                robots.map(({ src, alt, caption, date }) => (
-                    <Polaroid caption={[caption, date].filter(Boolean).join(' · ')}>
-                        <LocalPhoto src={src} alt={alt} />
-                    </Polaroid>
-                ))
-            }
-        </div>
+        <Album items={robots}/>
+<a class="underline" href="/photos/">All photographs</a>
     </section>
     <TechStack />
     {

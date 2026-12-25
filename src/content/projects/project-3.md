@@ -1,10 +1,11 @@
 ---
 title: 'SoCET Clock Tree Synthesis — AFTx08 SoC'
-description: 'H-tree-based global clock distribution for the AFTx08 System-on-Chip using Synopsys Fusion Compiler and Tcl, minimizing clock skew across a multi-source CTS.'
+year: "2026"
+cover: project-3.png
+alt: Placeholder for a clock tree diagram
+description: I compared two clock distribution networks and automated tap driver setup in Tcl.
 publishDate: 'Aug 01 2026'
 ---
-
-![Placeholder for a clock tree diagram](../../assets/images/project-3.png)
 
 ## Overview
 

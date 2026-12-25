@@ -1,6 +1,9 @@
 ---
 title: 'Piano-Playing Robotic Hand'
-description: 'I led electronics for our ESP32 piano hand. We are migrating the next version to STM32.'
+year: "2024 – present"
+cover: project-1.jpg
+alt: Robotic piano hand
+description: I led electronics for our piano hand. Encoder feedback kept finger position error below 10%.
 publishDate: 'Aug 01 2024'
 order: 2
 isFeatured: true
@@ -9,8 +12,6 @@ seo:
     src: '../../assets/images/project-1.jpg'
     alt: Robotic piano hand project preview
 ---
-
-![Robotic piano hand](../../assets/images/project-1.jpg)
 
 ## Project Overview
 

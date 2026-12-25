@@ -1,4 +1,4 @@
-import { type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { slugify } from './common-utils';
 
 export function sortItemsByDateDesc(itemA: CollectionEntry<'blog' | 'projects' | 'ghost'>, itemB: CollectionEntry<'blog' | 'projects' | 'ghost'>) {
@@ -29,4 +29,8 @@ export function getAllTags(posts: CollectionEntry<'blog'>[]) {
 export function getPostsByTag(posts: CollectionEntry<'blog'>[], tagId: string) {
     const filteredPosts: CollectionEntry<'blog'>[] = posts.filter((post) => (post.data.tags || []).map((tag) => slugify(tag)).includes(tagId));
     return filteredPosts;
+}
+
+export function publishedPosts() {
+    return getCollection('blog', ({data})=>!data.draft);
 }

@@ -1,0 +1,17 @@
+<dialog id="print-view" aria-label="Photograph" class="bg-main text-main m-auto max-w-[94vw] p-3 backdrop:bg-black/80">
+<form method="dialog" class="mb-2 text-right"><button class="cursor-pointer p-2 underline" autofocus>Close</button></form>
+<img alt="" class="mx-auto max-h-[75dvh] max-w-[86vw] object-contain"/>
+</dialog>
+<script>
+document.addEventListener('click', event=>{
+    const link=event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[data-enlarge]');
+    const dialog=document.querySelector<HTMLDialogElement>('#print-view');
+    if(!link||!dialog||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    const image=dialog.querySelector('img')!;
+    image.src=link.href;
+    image.alt=link.querySelector('img')?.alt??'';
+    dialog.showModal();
+});
+document.addEventListener('astro:before-swap',()=>document.querySelector<HTMLDialogElement>('#print-view')?.close());
+</script>

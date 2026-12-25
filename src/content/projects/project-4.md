@@ -2,7 +2,7 @@
 title: 'Humanoid Robot Full-Leg PCB Design'
 year: "2025"
 cover: project-4.png
-alt: Placeholder for the leg actuation board
+alt: Conceptual leg linkage with three motor axes
 description: I designed a leg actuation board in Altium and tested Unitree hardware.
 publishDate: 'Jan 01 2025'
 ---

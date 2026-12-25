@@ -3,13 +3,17 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { recommendations } from '../data/recommendations';
 import { timeline } from '../data/timeline';
-import { publishedPosts } from '../utils/data-utils';
+import { writing } from '../utils/data-utils';
 
-const [projects, pages, posts] = await Promise.all([getCollection('projects'), getCollection('pages'), publishedPosts()]);
+const [projects, pages, posts] = await Promise.all([getCollection('projects'), getCollection('pages'), writing()]);
 const entries = [
+    { title: 'Book a Meeting', href: '/meet/', terms: 'booking calendar schedule chat' },
+    { title: 'Engineering lab', href: '/lab/', terms: 'servo PWM simulation finger SPI UART PID I2C clock trees flex sensor' },
+    { title: 'Robot museum', href: '/museum/', terms: 'Piano hand ProtoPaw leg' },
+    { title: 'Currently', href: '/now/', terms: 'STM32 migration now' },
     ...projects.map(({ id, data, body }) => ({ title: data.title, href: '/projects/' + id + '/', terms: [data.year, data.description, body].join(' ') })),
     ...pages.filter((page) => page.id !== 'terms').map(({ id, data, body }) => ({ title: data.title, href: '/' + id + '/', terms: body })),
-    ...posts.map(({ id, data }) => ({ title: data.title, href: '/blog/' + id + '/', terms: [data.excerpt, ...data.tags].join(' ') })),
+    ...posts.map(({ id, data, body }) => ({ title: data.title, href: '/blog/' + id + '/', terms: [data.excerpt, ...data.tags, body].join(' ') })),
     {
         title: 'Gurleen Recommends',
         href: '/recommends/',
@@ -17,7 +21,7 @@ const entries = [
             .flatMap((group) => [group.category, ...group.entries.filter((entry) => entry.status !== 'draft').map((entry) => entry.title)])
             .join(' ')
     },
-    { title: 'Through the years', href: '/#timeline', terms: timeline.map((item) => item.year + ' ' + item.title).join(' ') },
+    { title: 'Through the years', href: '/timeline/', terms: timeline.map((item) => item.year + ' ' + item.title).join(' ') },
     { title: 'Photographs', href: '/photos/', terms: 'Gurleen + Robots archive engineering university events' },
     { title: 'Projects', href: '/projects/', terms: 'archive engineering' },
     { title: 'Thoughts', href: '/blog/', terms: 'writing essays blog' },

@@ -5,18 +5,22 @@ import Button from '../../components/Button.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import PostPreview from '../../components/PostPreview.astro';
 import Subscribe from '../../components/Subscribe.astro';
-import { publishedPosts, sortItemsByDateDesc } from '../../utils/data-utils';
+import { legacyPost, publishedPosts, sortItemsByDateDesc } from '../../utils/data-utils';
 import { slugify } from '../../utils/common-utils';
 
 export async function getStaticPaths() {
     const posts = (await publishedPosts()).sort(sortItemsByDateDesc);
-    const postCount = posts.length;
+
     return posts.map((post, index) => ({
         params: { id: post.id },
         props: {
             post,
-            prevPost: index + 1 !== postCount ? posts[index + 1] : null,
-            nextPost: index !== 0 ? posts[index - 1] : null
+            prevPost: posts.slice(index + 1).find((item) => legacyPost(item) === legacyPost(post)) ?? null,
+            nextPost:
+                posts
+                    .slice(0, index)
+                    .reverse()
+                    .find((item) => legacyPost(item) === legacyPost(post)) ?? null
         }
     }));
 }
@@ -32,6 +36,7 @@ const { Content } = await render(post);
 <BaseLayout title={seo?.title ?? title} description={seo?.description ?? excerpt} image={seo?.image} pageType="article" showHeader={false}>
     <article class="relative mx-auto mb-16 max-w-[62ch] sm:mb-24">
         <header class="mb-8">
+            {legacyPost(post) && <p class="mb-4 text-sm">Legacy template archive</p>}
             <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{title}</h1>
             <div class="mt-4 text-sm">
                 <FormattedDate date={publishDate} />
@@ -89,7 +94,12 @@ const { Content } = await render(post);
             let url = button.getAttribute('data-url') || '';
             let label = button.innerText;
 
-            await navigator.clipboard.writeText(url);
+            try {
+                await navigator.clipboard.writeText(url);
+            } catch {
+                button.innerText = 'Copy from address bar';
+                return;
+            }
 
             button.innerText = 'Copied';
 

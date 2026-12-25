@@ -1,0 +1,18 @@
+<form class="mt-10 grid max-w-xl gap-5 border-t pt-7" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" data-astro-reload>
+    <input type="hidden" name="form-name" value="contact" />
+    <label hidden>Company <input name="company" tabindex="-1" autocomplete="off" /></label>
+    <label>Name<input name="name" autocomplete="name" required maxlength="80" /></label>
+    <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required /></label>
+    <label>Message<textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+    <button class="w-fit cursor-pointer border px-5 py-3">Send message</button>
+    <p class="text-xs">Netlify processes this form. Please leave out sensitive information.</p>
+</form>
+<style>
+    input,
+    textarea {
+        display: block;
+        width: 100%;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid;
+    }
+</style>

@@ -2,7 +2,7 @@
 title: 'Fire Evacuation & Live Location Web App — MLH Hackathon #1'
 year: "2025"
 cover: project-5.png
-alt: Placeholder for the evacuation app
+alt: Illustrative location track on an abstract street plan
 description: Our live location and evacuation prototype took first place at MLH × InnovateHer.
 publishDate: 'Jan 01 2025'
 ---

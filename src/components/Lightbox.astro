@@ -1,18 +1,47 @@
 <dialog id="print-view" aria-label="Photograph" class="bg-main text-main m-auto max-w-[94vw] p-3 backdrop:bg-black/80">
-    <form method="dialog" class="mb-2 text-right"><button class="cursor-pointer p-2 underline" autofocus>Close</button></form>
+    <form method="dialog" class="mb-2 flex items-center gap-3 text-sm">
+        <button type="button" data-prev>Previous</button><span aria-live="polite"></span><button type="button" data-next>Next</button><button
+            class="ml-auto"
+            autofocus>Close</button>
+    </form>
     <div data-frame></div>
 </dialog>
+<style>
+    button {
+        cursor: pointer;
+        text-decoration: underline;
+        padding: 0.65rem 0.2rem;
+    }
+</style>
 <script>
     document.addEventListener('click', (event) => {
         const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[data-enlarge]');
         const dialog = document.querySelector<HTMLDialogElement>('#print-view');
         if (!link || !dialog?.showModal || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        const image = new Image();
-        image.className = 'mx-auto max-h-[75dvh] max-w-[86vw] object-contain';
-        dialog.querySelector('[data-frame]')!.replaceChildren(image);
-        image.src = link.href;
-        image.alt = link.querySelector('img')?.alt ?? '';
+        const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-enlarge]'));
+        let i = links.indexOf(link);
+        function show(step: number) {
+            i = (i + step + links.length) % links.length;
+            const image = new Image();
+            image.className = 'mx-auto max-h-[75dvh] max-w-[86vw] object-contain';
+            image.alt = links[i].querySelector('img')?.alt ?? '';
+            image.src = links[i].href;
+            dialog!.querySelector('[data-frame]')!.replaceChildren(image);
+            dialog!.querySelector('span')!.textContent = i + 1 + ' / ' + links.length;
+        }
+        for (const button of dialog.querySelectorAll('button[type=button]')) {
+            const b = button as HTMLButtonElement;
+            b.hidden = links.length < 2;
+            b.onclick = () => show(b.hasAttribute('data-prev') ? -1 : 1);
+        }
+        dialog.onkeydown = (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                show(e.key === 'ArrowLeft' ? -1 : 1);
+            }
+        };
+        show(0);
         dialog.showModal();
     });
     document.addEventListener('astro:before-swap', () => document.querySelector<HTMLDialogElement>('#print-view')?.close());

@@ -1,3 +1,4 @@
+import { selections } from './experience';
 import { timeline } from './timeline';
 export type Print = { src: string; alt: string; caption?: string; date?: string; location?: string };
 export const archive: Print[] = [
@@ -7,11 +8,11 @@ export const archive: Print[] = [
 export const robots: Print[] = [
     {
         src: 'robot-01.png',
-        alt: 'Circuit boards, cables and test equipment connected on the Wavelogix electronics bench'
+        alt: selections[0].alt
     },
     {
         src: 'robot-02.png',
-        alt: 'A five-finger robotic hand positioned over the keys of an electronic keyboard'
+        alt: selections[1].alt
     },
     {
         src: 'robot-03.png',
@@ -23,7 +24,7 @@ export const robots: Print[] = [
     },
     {
         src: 'robot-05.png',
-        alt: 'Photos from RISE showing student robot demonstrations and a panel discussion'
+        alt: selections[2].alt
     },
     {
         src: 'robot-06.png',

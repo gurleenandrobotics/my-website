@@ -2,7 +2,7 @@
 title: 'Adaptive Cruise Control — MATLAB Sensor Data Analysis'
 year: "2025"
 cover: project-7.png
-alt: Placeholder for a sensor data plot
+alt: Synthetic trace and its trailing moving average
 description: I compared noise reduction and signal lag in adaptive cruise control data.
 publishDate: 'Jan 01 2025'
 ---

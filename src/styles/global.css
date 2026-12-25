@@ -139,3 +139,40 @@ figure[id],
         border: 0;
     }
 }
+
+@media print {
+    html,
+    html.dark {
+        --text-main: black;
+        --bg-main: white;
+        --border-main: black;
+        color-scheme: light;
+    }
+    body:has(#resume) :is(nav, footer, button, dialog, .sr-only) {
+        display: none !important;
+    }
+    body:has(#resume) #resume header h1 {
+        font-size: 0;
+    }
+    body:has(#resume) #resume header h1::before {
+        content: 'Gurleen Batra';
+        font-size: 22pt;
+    }
+    #resume .prose {
+        font-size: 10pt;
+        line-height: 1.32;
+        max-width: none;
+    }
+    #resume .prose h2 {
+        margin: 1em 0 0.5em;
+        break-after: avoid;
+    }
+    #resume p,
+    #resume li {
+        break-inside: avoid;
+        margin: 0.5em 0;
+    }
+    #resume a[href^='mailto:']::after {
+        content: ' · gurleenbatra14@gmail.com';
+    }
+}

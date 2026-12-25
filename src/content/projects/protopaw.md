@@ -2,7 +2,7 @@
 title: ProtoPaw
 year: "2026"
 cover: protopaw.png
-alt: Placeholder for the glove and robotic finger
+alt: Illustrative sensor glove with finger traces and wrist connection
 description: I used an RP2350 to translate finger movement into servo commands.
 order: 4
 ---

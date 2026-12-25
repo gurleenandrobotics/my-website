@@ -19,7 +19,15 @@ export const timeline: Milestone[] = [
         href: '/women-in-stem/'
     },
     { year: 2024, month: 'August', title: 'From India to Purdue', src: 'purdue.png', alt: 'Placeholder for Purdue', href: '/about/' },
-    { year: 2024, title: 'Piano-playing robotic hand', src: 'project-1.jpg', alt: 'Robotic fingers over the keyboard', href: '/projects/project-1/' },
+    { year: 2024, title: 'I joined ARC · piano hand', src: 'project-1.jpg', alt: 'Robotic fingers over the keyboard', href: '/projects/project-1/' },
+    {
+        year: 2025,
+        month: 'January',
+        title: 'Humanoid Robotics Club',
+        src: 'project-4.png',
+        alt: 'Conceptual leg linkage with three motor axes',
+        href: '/projects/project-4/'
+    },
     { year: 2025, month: 'February', title: 'I started Stars Hollow Club', src: 'stars-hollow.png', alt: 'Placeholder for Stars Hollow Club' },
     {
         year: 2026,
@@ -31,10 +39,18 @@ export const timeline: Milestone[] = [
     },
     {
         year: 2026,
+        month: 'August',
+        title: 'Clock trees at SoCET',
+        src: 'project-3.png',
+        alt: 'Two illustrative clock trees with sixteen and sixty-four endpoints',
+        href: '/projects/project-3/'
+    },
+    {
+        year: 2026,
         month: 'October – December',
         title: 'ProtoPaw',
         src: 'protopaw.png',
-        alt: 'Placeholder for the glove and finger',
+        alt: 'Illustrative sensor glove with finger traces and wrist connection',
         href: '/projects/protopaw/'
     },
     {

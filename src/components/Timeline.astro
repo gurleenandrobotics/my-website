@@ -5,31 +5,35 @@ import LocalPhoto from './LocalPhoto.astro';
 
 <section id="timeline" aria-labelledby="timeline-title" class="mb-16 sm:mb-24">
     <header class="flex flex-wrap items-baseline justify-between gap-3 border-t pt-5">
-        <h2 id="timeline-title" class="font-serif text-4xl sm:text-5xl">Through the years</h2>
+        <h1 id="timeline-title" class="font-serif text-6xl sm:text-8xl">Yearbook</h1>
         <div class="flex gap-5 text-sm" data-controls hidden>
-            <button aria-controls="years" data-step="-1">Previous</button>
-            <button aria-controls="years" data-step="1">Next</button>
+            <button aria-controls="years" data-step="-1" aria-label="Previous milestone"
+                ><svg width="40" height="20" aria-hidden="true"><path d="M38 10H2L11 1M2 10l9 9" fill="none" stroke="currentColor"></path></svg></button
+            >
+            <button aria-controls="years" data-step="1" aria-label="Next milestone"
+                ><svg width="40" height="20" aria-hidden="true"><path d="M2 10H38L29 1M38 10l-9 9" fill="none" stroke="currentColor"></path></svg></button
+            >
         </div>
     </header>
     <div id="years" tabindex="0" role="region" aria-label="Life timeline. Use left and right arrows to scroll.">
         <ol>
             {
                 timeline.map(({ year, month, title, src, alt, href }, i) => (
-                    <li>
+                    <li id={src.split('.')[0]}>
                         <div class="entry">
-                            {href ? (
-                                <a href={href} class="block" aria-label={title} draggable="false">
-                                    <LocalPhoto src={src} alt={alt} sizes="210px" class="max-h-36 w-auto max-w-full bg-white p-1.5 shadow-sm" />
-                                </a>
-                            ) : (
-                                <LocalPhoto src={src} alt={alt} sizes="210px" class="max-h-36 w-auto max-w-full bg-white p-1.5 shadow-sm" enlarge />
-                            )}
+                            <LocalPhoto
+                                src={src}
+                                alt={alt}
+                                sizes="(min-width:768px) 300px,65vw"
+                                class="max-h-[min(24vh,15rem)] w-auto max-w-full bg-white p-2 shadow-sm"
+                                enlarge
+                            />
                             <div class="mt-3 text-xs">
                                 {month} {i > 0 && year === timeline[i - 1].year ? year : ''}
                             </div>
                             <h3 class="mt-1 font-serif text-xl leading-tight">
                                 {href ? (
-                                    <a href={href} tabindex="-1" draggable="false">
+                                    <a href={href} class="underline decoration-dashed underline-offset-4" draggable="false">
                                         {title}
                                     </a>
                                 ) : (
@@ -37,7 +41,7 @@ import LocalPhoto from './LocalPhoto.astro';
                                 )}
                             </h3>
                         </div>
-                        {year !== timeline[i - 1]?.year && <strong class="bg-main font-serif text-4xl font-normal">{year}</strong>}
+                        {year !== timeline[i - 1]?.year && <strong class="bg-main font-serif text-6xl font-normal">{year}</strong>}
                     </li>
                 ))
             }
@@ -84,9 +88,12 @@ import LocalPhoto from './LocalPhoto.astro';
         position: relative;
         display: grid;
         grid-template-rows: 1fr 1fr;
-        width: clamp(12rem, 55vw, 15rem);
+        width: clamp(15rem, 72vw, 21rem);
         scroll-snap-align: start;
         scroll-margin: 8px;
+    }
+    li:target h3 {
+        font-style: italic;
     }
     li:before {
         content: '';
@@ -104,12 +111,12 @@ import LocalPhoto from './LocalPhoto.astro';
     }
     .entry {
         align-self: end;
-        padding: 0 1.25rem 1.8rem 0;
+        padding: 0 1.25rem 2.6rem 0;
     }
     li:nth-child(even) .entry {
         grid-row: 2;
         align-self: start;
-        padding-block: 1.8rem 0;
+        padding-block: 2.6rem 0;
     }
     a:hover {
         text-decoration: underline;

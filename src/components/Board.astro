@@ -1,0 +1,96 @@
+---
+const parts = [
+    ['Power', 'The buck converter steps down the supply voltage. The PMOS switch controls the power path.'],
+    ['Controller', 'The ESP32 runs the first version. The STM32 migration is in progress.'],
+    ['Motor outputs', 'The board routes control signals to servo and stepper motor electronics.'],
+    ['Feedback', 'Encoder readings return to the controller for comparison with the requested position.']
+];
+---
+
+<section class="py-8">
+    <h2 class="font-serif text-3xl">On the board</h2>
+    <p class="my-3 text-sm">Select a circuit block in this illustrative layout. Component placement is schematic.</p>
+    <div class="board">
+        <svg viewBox="0 0 400 240" fill="none" stroke="currentColor" aria-hidden="true">
+            {
+                [0, 1, 2, 3].map((i) => (
+                    <g transform={'translate(0 ' + i * 5 + ')'}>
+                        <>
+                            <path d="M64 48H165L200 83V135L249 184H348M52 180H152L192 140M330 61H270L205 126" />
+                            <circle cx="200" cy="84" r="2" />
+                        </>
+                    </g>
+                ))
+            }
+            {[14, 386].map((x) => [14, 226].map((y) => <circle cx={x} cy={y} r="6" />))}
+        </svg>
+        {
+            parts.map(([title], i) => (
+                <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-part={i}>
+                    {title}
+                </button>
+            ))
+        }
+    </div>
+    <div aria-live="polite">
+        {
+            parts.map(([, text], i) => (
+                <p class="my-4" data-explanation={i}>
+                    {text}
+                </p>
+            ))
+        }
+    </div>
+</section>
+<style>
+    .board {
+        position: relative;
+        aspect-ratio: 5/3;
+        border: 2px solid;
+        margin-top: 1.5rem;
+    }
+    .board svg {
+        width: 100%;
+        height: 100%;
+    }
+    .board button {
+        position: absolute;
+        padding: 1.6%;
+        border: 1px solid;
+        background: var(--bg-main);
+        font-size: clamp(0.75rem, 2vw, 1rem);
+        cursor: pointer;
+    }
+    .board button[aria-pressed='true'] {
+        background: var(--text-main);
+        color: var(--bg-main);
+        outline-color: var(--text-main);
+    }
+    button:nth-of-type(1) {
+        left: 8%;
+        top: 13%;
+    }
+    button:nth-of-type(2) {
+        top: 42%;
+        left: 37%;
+    }
+    button:nth-of-type(3) {
+        bottom: 14%;
+        right: 6%;
+    }
+    button:nth-of-type(4) {
+        left: 7%;
+        bottom: 16%;
+    }
+</style>
+<script>
+    document.addEventListener('astro:page-load', () => {
+        const buttons = document.querySelectorAll<HTMLButtonElement>('[data-part]');
+        function select(index: number) {
+            buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
+            document.querySelectorAll<HTMLElement>('[data-explanation]').forEach((p, i) => (p.hidden = i !== index));
+        }
+        buttons.forEach((b, i) => (b.onclick = () => select(i)));
+        select(0);
+    });
+</script>

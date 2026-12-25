@@ -1,9 +1,9 @@
 import rss from '@astrojs/rss';
 import siteConfig from '../data/site-config.ts';
-import { publishedPosts, sortItemsByDateDesc } from '../utils/data-utils.ts';
+import { writing, sortItemsByDateDesc } from '../utils/data-utils.ts';
 
 export async function GET(context) {
-    const posts = (await publishedPosts()).sort(sortItemsByDateDesc);
+    const posts = (await writing()).sort(sortItemsByDateDesc);
     return rss({
         title: siteConfig.title,
         description: siteConfig.description,

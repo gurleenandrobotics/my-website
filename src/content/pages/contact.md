@@ -2,13 +2,7 @@
 title: I say hi back.
 seo:
   title: Contact
-  description: Contact Gurleen Batra for questions, opportunities, or just to say hi.
+  description: Email Gurleen Batra, send a message or schedule a meeting.
 ---
 
-Thank you for reaching out! Got a question, an opportunity, a suggestion, or just want to share your thoughts, I'm all ears. Feel free to get in touch through any of the methods below:
-
-_Email:_
-[gurleenbatra14@gmail.com](mailto:gurleenbatra14@gmail.com). I usually respond within 24 hours. For a guaranteed response include: "website:" at the beginning of your subject.
-
-_Social Media:_
-Find me on [Instagram](https://www.instagram.com/gurleenkbatra/) or [LinkedIn](https://www.linkedin.com/in/gurleenbatra/).
+[Email me](mailto:gurleenbatra14@gmail.com) or [book a meeting](/meet/). You can also find me on [Instagram](https://www.instagram.com/gurleenkbatra/) and [LinkedIn](https://www.linkedin.com/in/gurleenbatra/).

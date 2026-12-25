@@ -5,7 +5,7 @@ import Pagination from '../../components/Pagination.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import siteConfig from '../../data/site-config';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { publishedPosts, sortItemsByDateDesc } from '../../utils/data-utils';
+import { legacyPost, publishedPosts, sortItemsByDateDesc } from '../../utils/data-utils';
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
     const posts = (await publishedPosts()).sort(sortItemsByDateDesc);
@@ -25,16 +25,34 @@ const blog = page.data;
 >
     <h1 class="mb-12 font-serif text-2xl leading-tight italic sm:mb-16 sm:text-4xl">Thoughts</h1>
     {
-        blog.map((post) => (
-            <a href={'/blog/' + post.id + '/'} class="grid gap-2 border-t py-5 sm:grid-cols-[9rem_1fr]">
-                <>
-                    <span class="text-sm">
-                        <FormattedDate date={post.data.publishDate} />
-                    </span>
-                    <h2 class="font-serif text-2xl hover:underline">{post.data.title}</h2>
-                </>
-            </a>
-        ))
+        blog
+            .filter((post) => !legacyPost(post))
+            .map((post) => (
+                <a href={'/blog/' + post.id + '/'} class="grid gap-2 border-t py-5 sm:grid-cols-[9rem_1fr]">
+                    <>
+                        <span class="text-sm">
+                            <FormattedDate date={post.data.publishDate} />
+                        </span>
+                        <h2 class="font-serif text-2xl hover:underline">{post.data.title}</h2>
+                    </>
+                </a>
+            ))
+    }
+    {
+        blog.some(legacyPost) && (
+            <details class="border-y py-5">
+                <summary class="cursor-pointer">Legacy template archive</summary>
+                <ul class="my-6 space-y-4">
+                    {blog.filter(legacyPost).map((post) => (
+                        <li>
+                            <a class="underline" href={'/blog/' + post.id + '/'}>
+                                {post.data.title}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </details>
+        )
     }
     <Pagination page={page} class="my-16 sm:my-24" />
     <a class="underline" href="/tags/">Browse by tag</a> · <a class="underline" href="/rss.xml">RSS</a>

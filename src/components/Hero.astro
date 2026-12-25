@@ -1,36 +1,84 @@
 ---
 import type { Hero as Props } from '../types';
-import Button from './Button.astro';
-import CustomImage from './CustomImage.astro';
-
+import { Image } from 'astro:assets';
 const { title, image, actions } = Astro.props;
 ---
 
-<section class="mb-16 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:mb-14 sm:items-center sm:gap-8">
-    <div class="contents sm:block">
-        <div class="col-span-full mb-3 text-sm leading-relaxed">Hey welcome to my home on the internet (besides reddit ofc)</div>
-        <h1 class="self-center font-serif text-5xl leading-none font-medium sm:text-7xl">{title}</h1>
-        <!-- TODO Gurleen to confirm introduction. -->
-        <p class="col-span-full mt-4 leading-relaxed sm:max-w-sm">
-            I study computer engineering at Purdue. I build robots, write firmware and occasionally write about things that have nothing to do with engineering.
-        </p>
-        <div class="col-span-full mt-6 flex flex-wrap gap-3">
-            {actions?.map(({ href, text }) => <Button href={href}>{text}</Button>)}
+<header class="mast">
+    <p class="mb-4 text-sm">Hey welcome to my home on the internet (besides reddit ofc)</p>
+    <h1>{title}</h1>
+    <div class="spread">
+        <figure>
+            {
+                image && (
+                    <Image
+                        src={image.src as ImageMetadata}
+                        alt={image.alt ?? ''}
+                        fetchpriority="high"
+                        loading="eager"
+                        widths={[400, 720, 1152, 1440]}
+                        sizes="(min-width:1050px) 630px,(min-width:740px) 57vw,94vw"
+                        class="h-auto w-full"
+                    />
+                )
+            }
+            <figcaption class="mt-3 flex justify-between gap-4 text-xs">
+                <span>Purdue University · Computer Engineering</span><span class="text-right">Aug 2024 – Dec 2027 (expected)</span>
+            </figcaption>
+        </figure>
+        <div class="intro">
+            <p>
+                I study computer engineering at Purdue. I build robots, write firmware and occasionally write about things that have nothing to do with
+                engineering.
+            </p>
+            <a href="/meet/" class="invite">Book a Meeting</a>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                {
+                    actions?.map(({ href, text }) => (
+                        <a href={href} class="underline underline-offset-4">
+                            {text}
+                        </a>
+                    ))
+                }
+            </div>
         </div>
     </div>
-    {
-        image && (
-            <CustomImage
-                {...image}
-                width={420}
-                class="col-start-2 row-start-2 h-auto w-[108px] border-[6px] border-white shadow-sm sm:row-start-auto sm:w-[235px]"
-                loading="eager"
-                fetchpriority="high"
-            />
-        )
+</header>
+<style>
+    h1 {
+        font-family: 'Newsreader Variable', serif;
+        font-size: clamp(2.9rem, 13.9vw, 9.5rem);
+        letter-spacing: -0.052em;
+        line-height: 1;
+        padding-top: 0.13em;
+        border-top: 2px solid;
     }
-    <div class="col-span-full mt-4 border-t border-dashed pt-4 text-sm">
-        <strong>Purdue University</strong> · Computer Engineering · Aug 2024 – Dec 2027 (expected)
-        <p>My focus is on machine learning and embedded systems.</p>
-    </div>
-</section>
+    .spread {
+        display: grid;
+        gap: 1.8rem;
+        align-items: center;
+    }
+    .intro p {
+        font:
+            400 clamp(1.45rem, 2.5vw, 2rem) / 1.23 'Newsreader Variable',
+            serif;
+        max-width: 28ch;
+    }
+    .invite {
+        display: inline-block;
+        margin: 1.4rem 0 1rem;
+        padding: 0.75rem 1.45rem;
+        background: var(--text-main);
+        color: var(--bg-main);
+        outline-color: var(--text-main);
+    }
+    .invite:hover {
+        text-decoration: underline;
+    }
+    @media (min-width: 740px) {
+        .spread {
+            grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+            gap: 5%;
+        }
+    }
+</style>

@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Timing from '../components/Timing.astro';
+type Slider = [string, number, number, number, number?];
+const demos: [string, string, string, Slider[]][] = [
+    [
+        'servo',
+        'Servo pulses',
+        'Illustrative calibration at 50 Hz. A 1–2 ms high pulse maps to 0–180°. Actual servos vary. The second trace magnifies the first 2.5 ms.',
+        [['Angle (°)', 0, 180, 90]]
+    ],
+    [
+        'pid',
+        'Closing the loop',
+        'A unit step drives a simulated second-order plant. The dashed line is the target. Derivative acts on the measurement. The plot spans eight seconds.',
+        [
+            ['Proportional', 0, 15, 6, 0.1],
+            ['Integral', 0, 6, 2, 0.1],
+            ['Derivative', 0, 6, 0.6, 0.1]
+        ]
+    ],
+    [
+        'flex',
+        'Bend and resistance',
+        'An illustrative flex sensor rises linearly from 10 to 30 kΩ. A fixed 10 kΩ resistor connects the output to ground.',
+        [['Bend (°)', 0, 90, 45]]
+    ],
+    [
+        'spi',
+        'SPI · Mode 0',
+        'Chip select is active low. MOSI is sampled on rising clock edges, most significant bit first. The return line is omitted.',
+        [['Transmit byte', 0, 255, 165]]
+    ],
+    [
+        'uart',
+        'UART · 8N1',
+        'Idle is high. A low start bit precedes eight bits, least significant first, and one high stop bit. No parity.',
+        [
+            ['Transmit byte', 0, 255, 65],
+            ['Baud', 1200, 115200, 9600, 1200]
+        ]
+    ],
+    [
+        'i2c',
+        'I²C · Write',
+        'One address byte and one data byte. The eighth address bit selects write. The receiver pulls SDA low on each ninth clock to acknowledge.',
+        [
+            ['7-bit address', 8, 119, 60],
+            ['Data byte', 0, 255, 90]
+        ]
+    ],
+    [
+        'finger',
+        'A robotic finger',
+        'Three rigid links with independently adjustable joint angles. This planar model omits loads and motor limits.',
+        [
+            ['Base (°)', 0, 75, 25],
+            ['Middle (°)', 0, 95, 35],
+            ['Tip (°)', 0, 70, 20]
+        ]
+    ],
+    [
+        'clock',
+        'Clock distribution',
+        'Change the tap count to redraw an idealized H-tree. The measured results below compare the original and optimized designs. They do not assign each measurement to a grid size.',
+        [['Grid exponent (2ⁿ)', 2, 3, 2]]
+    ]
+];
+---
+
+<BaseLayout
+    wide
+    showHeader={false}
+    title="Engineering lab"
+    description="Explore control loops, signals, motion and clock distribution in eight interactive engineering experiments."
+>
+    <h1 class="font-serif text-6xl sm:text-8xl">Engineering lab</h1>
+    <p class="mt-3">Illustrative models · Adjust the inputs to inspect each signal.</p>
+    <noscript>Enable JavaScript for the interactive plots.</noscript>
+    <nav class="my-10 flex flex-wrap gap-x-6 gap-y-3 text-sm underline" aria-label="Experiments">
+        {demos.map(([id, title]) => <a href={'#' + id}>{title}</a>)}
+    </nav>
+    {
+        demos.map(([id, title, note, controls], i) => (
+            <section id={id} data-demo class="grid gap-8 border-t py-12 md:grid-cols-[2fr_3fr]">
+                <div>
+                    <>
+                        <p class="mb-3 text-sm">Experiment 0{i + 1}</p>
+                        <h2 class="font-serif text-4xl">{title}</h2>
+                        <p class="my-5 text-sm leading-relaxed">{note}</p>
+                    </>
+                    <form>
+                        {controls.map(([label, min, max, value, step]) => (
+                            <label class="mb-4 block text-sm">
+                                {label}
+                                <span class="float-right tabular-nums">{value}</span>
+                                <input
+                                    aria-label={label}
+                                    class="mt-1 block w-full accent-current"
+                                    type="range"
+                                    min={min}
+                                    max={max}
+                                    value={value}
+                                    step={step ?? 1}
+                                />
+                            </label>
+                        ))}
+                        <button type="reset" class="cursor-pointer text-sm underline">
+                            Reset
+                        </button>
+                    </form>
+                </div>
+                <div class="min-w-0 self-center">
+                    <svg class="w-full" viewBox="0 0 440 230" role="img" aria-label={title} fill="none" stroke="currentColor" stroke-width="1.5" />
+                    <p class="border-t border-dashed pt-4 text-sm tabular-nums" data-result aria-live="polite" />
+                    {id === 'clock' && <Timing />}
+                </div>
+            </section>
+        ))
+    }
+</BaseLayout>
+<script>
+    import '../scripts/lab';
+</script>

@@ -32,5 +32,11 @@ export function getPostsByTag(posts: CollectionEntry<'blog'>[], tagId: string) {
 }
 
 export function publishedPosts() {
-    return getCollection('blog', ({data})=>!data.draft);
+    return getCollection('blog', ({ data }) => !data.draft);
+}
+
+// Retain the original theme URLs separately from Gurleen's writing.
+export const legacyPost = (post: CollectionEntry<'blog'>) => /^post-(?:[1-9]|1[0-4])$/.test(post.id);
+export async function writing() {
+    return (await publishedPosts()).filter((post) => !legacyPost(post));
 }

@@ -7,7 +7,10 @@
         "start": "astro dev",
         "build": "astro build",
         "preview": "astro preview",
-        "astro": "astro"
+        "astro": "astro",
+        "typecheck": "tsc --noEmit",
+        "test": "node scripts/check-archive.mjs && node --test scripts/booking.test.mjs scripts/booking-ui.test.mjs scripts/models.test.mjs scripts/interactions.test.cjs",
+        "preview:mock": "node scripts/mock-preview.mjs"
     },
     "dependencies": {
         "@astrojs/mdx": "^4.3.10",

@@ -39,6 +39,14 @@ The plain color mounts with corner marks are temporary. Film and book slots are 
 | project-7.png | /projects/project-7/ · sensor plot |
 | protopaw.png | Timeline and /projects/protopaw/ · glove and robotic finger |
 
-Original JPGs 3–7 remain archived. Edit project Markdown, cover filenames, alt text and optional video paths in src/content/projects (put approved video files under public). Homepage selections live in src/components/Work.astro. Edit About, outreach, resume and contact under src/content/pages. Edit navigation in src/data/site-config.ts.
+Original JPGs 3–7 remain archived. Edit project Markdown, cover filenames, alt text and optional video paths in src/content/projects (put approved video files under public). Homepage selections live in src/data/experience.ts. Edit About, outreach, resume and contact under src/content/pages. Edit navigation in src/data/site-config.ts.
 
-Use src/content/blog for approved writing with optional tags such as Engineering Notes, Robotics & Society or Personal. TODO topics for author review only include debugging SPI, what a robotic finger taught me, the economics of automation and ethics of collecting human-motion data. TODO add /now and a footer link only after receiving building, learning, reading/thinking and update date.
+Use src/content/blog for approved writing with optional tags such as Engineering Notes, Robotics & Society or Personal. TODO topics for author review only include debugging SPI, what a robotic finger taught me, the economics of automation and ethics of collecting human-motion data. Update the confirmed status in src/data/archive.ts.
+
+## Exhibit and yearbook updates
+
+The six PNGs named project-3 through project-7 and protopaw now contain original labeled illustrations. They are conceptual, including the synthetic signal plot. Keep them or replace them with the approved media listed above. Change alt text in project frontmatter and src/data/timeline.ts when replacing. Eight SVG downloads are generated from src/data/exhibits.ts under /diagrams/. They explain signal paths and omit production implementation details.
+
+The timeline uses dimensional.png, purdue.png, stars-hollow.png and graduation.png as neutral mounts. The existing album still needs robot-03, robot-04 and robot-06. The movie, book, food and game filenames in the table are temporary. No new personal photo or poster was generated.
+
+Optional video destinations under public/video are piano-hand.mp4, protopaw.mp4 and rise.mp4. Only after media approval, set video in the corresponding project frontmatter to the absolute public path, for example /video/piano-hand.mp4. Supply captions or a transcript for speech. There are no video files or demo players in the current exhibits.

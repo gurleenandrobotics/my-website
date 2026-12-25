@@ -2,7 +2,7 @@
 title: 'Analog Audio Equalizer — Hardware Design'
 year: "2025"
 cover: project-6.png
-alt: Placeholder for the equalizer circuit
+alt: Illustrative low-pass, band-pass and high-pass responses
 description: I built an analog equalizer with op-amp filters and a crossover network.
 publishDate: 'Jan 01 2025'
 ---

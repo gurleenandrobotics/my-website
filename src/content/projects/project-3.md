@@ -2,7 +2,7 @@
 title: 'SoCET Clock Tree Synthesis — AFTx08 SoC'
 year: "2026"
 cover: project-3.png
-alt: Placeholder for a clock tree diagram
+alt: Two illustrative clock trees with sixteen and sixty-four endpoints
 description: I compared two clock distribution networks and automated tap driver setup in Tcl.
 publishDate: 'Aug 01 2026'
 ---

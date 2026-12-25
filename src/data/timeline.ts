@@ -1,6 +1,7 @@
 export type Milestone = {
     year: number;
     month?: string;
+    update?: { date: string; label: string };
     title: string;
     src: string;
     alt: string;
@@ -39,6 +40,7 @@ export const timeline: Milestone[] = [
     {
         year: 2026,
         month: 'December 4',
+        update: { date: '2026-12-04', label: 'RISE at Purdue' },
         title: 'I directed RISE',
         src: 'project-8.jpg',
         alt: 'Demonstrations and a panel at RISE',

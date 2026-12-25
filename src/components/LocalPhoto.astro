@@ -15,7 +15,13 @@ const full = enlarge ? await getImage({ src: photo, width: Math.min(photo.width,
 const Tag = full ? 'a' : 'span';
 ---
 
-<Tag class="block" href={full?.src} data-enlarge={full ? '' : undefined} aria-label={full ? 'Enlarge — ' + alt : undefined}>
+<Tag
+    class="block"
+    data-astro-reload={full ? '' : undefined}
+    href={full?.src}
+    data-enlarge={full ? '' : undefined}
+    aria-label={full ? 'Enlarge — ' + alt : undefined}
+>
     <Image
         src={photo}
         alt={alt}

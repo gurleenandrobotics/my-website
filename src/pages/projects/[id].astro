@@ -12,19 +12,19 @@ export async function getStaticPaths() {
         params: { id: project.id },
         props: {
             project,
-            prevProject: index + 1 !== projectCount ? projects[index + 1] : null,
-            nextProject: index !== 0 ? projects[index - 1] : null
+            nextProject: index + 1 !== projectCount ? projects[index + 1] : null,
+            prevProject: index !== 0 ? projects[index - 1] : null
         }
     }));
 }
 
 type Props = {
     project: CollectionEntry<'projects'>;
-    prevProject: CollectionEntry<'projects'> | null;
     nextProject: CollectionEntry<'projects'> | null;
+    prevProject: CollectionEntry<'projects'> | null;
 };
 
-const { project, prevProject, nextProject } = Astro.props;
+const { project, nextProject, prevProject } = Astro.props;
 const { title, description, seo, year, cover, alt } = project.data;
 const { Content } = await render(project);
 ---
@@ -52,22 +52,18 @@ const { Content } = await render(project);
     </article>
     <nav aria-label="Project archive" class="grid grid-cols-2 gap-6">
         {
-            nextProject && (
-                <a rel="prev" href={'/projects/' + nextProject.id + '/'}>
-                    <>
-                        <small>Previous project</small>
-                        <span class="mt-2 block font-serif text-xl underline">{nextProject.data.title}</span>
-                    </>
+            prevProject && (
+                <a rel="prev" href={'/projects/' + prevProject.id + '/'}>
+                    <small>Previous project</small>
+                    <span class="mt-2 block font-serif text-xl underline">{prevProject.data.title}</span>
                 </a>
             )
         }
         {
-            prevProject && (
-                <a class="col-start-2 text-right" rel="next" href={'/projects/' + prevProject.id + '/'}>
-                    <>
-                        <small>Next project</small>
-                        <span class="mt-2 block font-serif text-xl underline">{prevProject.data.title}</span>
-                    </>
+            nextProject && (
+                <a class="col-start-2 text-right" rel="next" href={'/projects/' + nextProject.id + '/'}>
+                    <small>Next project</small>
+                    <span class="mt-2 block font-serif text-xl underline">{nextProject.data.title}</span>
                 </a>
             )
         }

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Polaroid from '../components/Polaroid.astro';
+import { recommendations, robots } from '../data/recommendations';
+---
+
+<BaseLayout title="Gurleen Recommends" showHeader={false}>
+    <h1 class="mb-10 font-serif text-3xl leading-tight font-medium sm:text-5xl">Gurleen Recommends</h1>
+    <section class="mb-16 sm:mb-24">
+        <h2 class="mb-6 font-serif text-xl italic sm:text-2xl">Robot photos</h2>
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
+            {robots.map(({ src, alt, caption }, index) => (
+                <Polaroid caption={caption}>
+                    {src ? (
+                        <img src={src} alt={alt} loading="lazy" class="h-full w-full object-contain" />
+                    ) : (
+                        <span class="px-2 text-center text-sm">[Robot photo {index + 1}]</span>
+                    )}
+                </Polaroid>
+            ))}
+        </div>
+    </section>
+    <div class="mb-16 grid gap-12 sm:mb-24 sm:grid-cols-2 sm:gap-16">
+        {recommendations.map(({ title, entries }) => (
+            <section class="min-w-0">
+                <h2 class="mb-5 font-serif text-xl italic sm:text-2xl">{title}</h2>
+                <dl class="space-y-5">
+                    {entries.map(({ name, why, url }) => (
+                        <div>
+                            <dt class="font-medium">
+                                {url ? <a href={url} class="underline decoration-dashed underline-offset-4">{name}</a> : name}
+                            </dt>
+                            <dd class="mt-1 text-sm">{why}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </section>
+        ))}
+    </div>
+</BaseLayout>

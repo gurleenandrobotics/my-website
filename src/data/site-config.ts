@@ -30,6 +30,10 @@ const siteConfig: SiteConfig = {
         {
             text: 'Women in STEM',
             href: '/tags'
+        },
+        {
+            text: 'Gurleen Recommends',
+            href: '/recommends'
         }
     ],
     footerNavLinks: [

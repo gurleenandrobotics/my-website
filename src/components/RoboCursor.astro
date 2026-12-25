@@ -1,8 +1,8 @@
 ---
-const home = Astro.url.pathname === '/';
+const useHand = ['/', '/recommends', '/recommends/'].includes(Astro.url.pathname);
 ---
 
-{home ? (
+{useHand ? (
     <span hidden data-home-cursor></span>
 ) : (
     <div class="fixed bottom-4 right-4 bg-blue-500 text-white px-3 py-2 rounded-lg shadow-md">

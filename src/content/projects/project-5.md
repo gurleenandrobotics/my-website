@@ -1,10 +1,11 @@
 ---
 title: 'Fire Evacuation & Live Location Web App — MLH Hackathon #1'
-description: 'Real-time fire evacuation and live location tracking web app. Won 1st place at Major League Hacking × InnovateHer. Stack: MongoDB, Flask, React, Python, Figma.'
+year: "2025"
+cover: project-5.png
+alt: Illustrative location track on an abstract street plan
+description: Our live location and evacuation prototype took first place at MLH × InnovateHer.
 publishDate: 'Jan 01 2025'
 ---
-
-![Placeholder for the evacuation app](../../assets/images/project-5.png)
 
 ## Overview
 

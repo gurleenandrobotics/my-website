@@ -1,0 +1,22 @@
+---
+import LocalPhoto from './LocalPhoto.astro';
+import type { Print } from '../data/robots';
+interface Props {
+    items: Print[];
+}
+const { items } = Astro.props;
+---
+
+<div class="columns-2 gap-5 sm:columns-3 sm:gap-8">
+    {
+        items.map(({ src, alt, date, location, caption }, index) => (
+            <figure id={src.split('.')[0]} class="mb-7 inline-block w-full break-inside-avoid">
+                <LocalPhoto src={src} alt={alt} enlarge class="w-full bg-white p-1.5 shadow-sm" />
+                <figcaption class="mt-2 flex gap-2 text-xs leading-relaxed">
+                    <span class="tabular-nums">{String(index + 1).padStart(2, '0')}</span>
+                    {[date, location, caption].filter(Boolean).join(' · ')}
+                </figcaption>
+            </figure>
+        ))
+    }
+</div>

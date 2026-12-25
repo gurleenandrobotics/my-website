@@ -1,0 +1,45 @@
+---
+import { getEntry } from 'astro:content';
+import { rooms } from '../data/exhibits';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LocalPhoto from '../components/LocalPhoto.astro';
+const exhibits = await Promise.all(rooms.map(async (room) => ({ ...room, project: (await getEntry('projects', room.id))! })));
+---
+
+<BaseLayout title="Robot museum" description="Three robotic mechanisms from Purdue, with exhibits on feedback, sensing and actuation." wide showHeader={false}>
+    <h1 class="mb-10 font-serif text-6xl sm:text-8xl">Robot museum</h1>
+    {
+        exhibits.map(({ id, title, part, lab, project }, i) => (
+            <article class="grid items-center gap-6 border-t py-10 sm:grid-cols-5 sm:gap-12">
+                <div class:list={['sm:col-span-3', { 'sm:order-last': i === 1 }]}>
+                    <LocalPhoto
+                        src={project.data.cover}
+                        alt={project.data.alt}
+                        eager={!i}
+                        enlarge
+                        sizes="(min-width:900px) 570px,92vw"
+                        class="max-h-[65vh] w-full object-contain"
+                    />
+                </div>
+                <div class="sm:col-span-2">
+                    <p class="text-sm">
+                        0{i + 1} / {project.data.year}
+                    </p>
+                    <h2 class="my-5 font-serif text-5xl">
+                        <a href={'/projects/' + id + '/'} class="hover:underline">
+                            {title}
+                        </a>
+                    </h2>
+                    <p class="mb-6 font-serif text-2xl italic">{part}</p>
+                    <a class="mr-6 underline" href={'/projects/' + id + '/'}>
+                        Open exhibit
+                    </a>
+                    <a class="underline" href={'/lab/#' + lab}>
+                        Try in the lab
+                    </a>
+                </div>
+            </article>
+        ))
+    }
+    <a class="underline" href="/projects/">All projects</a>
+</BaseLayout>

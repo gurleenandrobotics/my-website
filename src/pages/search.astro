@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { recommendations } from '../data/recommendations';
+import { timeline } from '../data/timeline';
+import { writing } from '../utils/data-utils';
+
+const [projects, pages, posts] = await Promise.all([getCollection('projects'), getCollection('pages'), writing()]);
+const entries = [
+    { title: 'Book a Meeting', href: '/meet/', terms: 'booking calendar schedule chat' },
+    { title: 'Engineering lab', href: '/lab/', terms: 'servo PWM simulation finger SPI UART PID I2C clock trees flex sensor' },
+    { title: 'Robot museum', href: '/museum/', terms: 'Piano hand ProtoPaw leg' },
+    { title: 'Currently', href: '/now/', terms: 'STM32 migration now' },
+    ...projects.map(({ id, data, body }) => ({ title: data.title, href: '/projects/' + id + '/', terms: [data.year, data.description, body].join(' ') })),
+    ...pages.filter((page) => page.id !== 'terms').map(({ id, data, body }) => ({ title: data.title, href: '/' + id + '/', terms: body })),
+    ...posts.map(({ id, data, body }) => ({ title: data.title, href: '/blog/' + id + '/', terms: [data.excerpt, ...data.tags, body].join(' ') })),
+    {
+        title: 'Gurleen Recommends',
+        href: '/recommends/',
+        terms: recommendations
+            .flatMap((group) => [group.category, ...group.entries.filter((entry) => entry.status !== 'draft').map((entry) => entry.title)])
+            .join(' ')
+    },
+    { title: 'Through the years', href: '/timeline/', terms: timeline.map((item) => item.year + ' ' + item.title).join(' ') },
+    { title: 'Photographs', href: '/photos/', terms: 'Gurleen + Robots archive engineering university events' },
+    { title: 'Projects', href: '/projects/', terms: 'archive engineering' },
+    { title: 'Thoughts', href: '/blog/', terms: 'writing essays blog' },
+    { title: 'Gurleen Batra', href: '/', terms: 'home' }
+];
+---
+
+<BaseLayout title="Search" description="Search my projects, writing and personal archive." showHeader={false}>
+    <h1 class="mb-8 font-serif text-5xl">Search</h1>
+    <label for="query">Projects, writing and the archive</label>
+    <input type="search" id="query" class="mt-3 mb-4 block w-full border-b bg-transparent py-2 text-xl" autocomplete="off" />
+    <p role="status" class="mb-6 text-sm" id="count"></p>
+    <ul id="results">
+        {
+            entries.map(({ href, title, terms }) => (
+                <li class="border-t py-3" data-terms={terms?.replace(/<!--[\s\S]*?-->/g, '')}>
+                    <a href={href} class="font-serif text-xl hover:underline">
+                        {title}
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
+</BaseLayout>
+<script>
+    document.addEventListener('astro:page-load', () => {
+        const input = document.querySelector<HTMLInputElement>('#query');
+        if (!input) return;
+        const normalize = (value: string) =>
+            value
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        const rows = Array.from(document.querySelectorAll<HTMLElement>('#results li'), (item) => ({
+            item,
+            text: normalize(item.textContent + ' ' + (item.dataset.terms || ''))
+        }));
+        function filter() {
+            const words = normalize(input!.value).trim().split(/\s+/);
+            let count = 0;
+            for (const { item, text } of rows) {
+                item.hidden = !words.every((word) => text.includes(word));
+                if (!item.hidden) count++;
+            }
+            document.querySelector('#count')!.textContent = count === 0 ? 'No matches' : count === 1 ? '1 result' : count + ' results';
+        }
+        input.oninput = filter;
+        filter();
+    });
+</script>

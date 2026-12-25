@@ -1,0 +1,43 @@
+---
+const route = Astro.url.pathname;
+const documentIsArticle = /^\/blog\/[^0-9/]/.test(route);
+---
+
+{
+    !route.startsWith('/meet') && !documentIsArticle && (
+        <button hidden type="button" id="share-page" class="mt-8 cursor-pointer text-sm underline" aria-live="polite">
+            Copy link
+        </button>
+    )
+}
+<script>
+    document.addEventListener('keydown', (event) => {
+        if (!(event.ctrlKey || event.metaKey) || event.altKey || event.key.toLowerCase() !== 'k') return;
+        event.preventDefault();
+        const input = document.querySelector<HTMLInputElement>('#query');
+        if (input) {
+            input.focus();
+            input.select();
+        } else location.assign('/search/?focus=1');
+    });
+    document.addEventListener('astro:page-load', () => {
+        if (new URLSearchParams(location.search).get('focus') === '1') document.querySelector<HTMLInputElement>('#query')?.focus();
+        const share = document.querySelector<HTMLButtonElement>('#share-page');
+        if (share && navigator.clipboard) {
+            share.hidden = false;
+            share.onclick = async () => {
+                try {
+                    await navigator.clipboard.writeText(location.origin + location.pathname + location.hash);
+                    share.textContent = 'Link copied';
+                } catch {
+                    share.textContent = 'Copy the address from the browser';
+                }
+            };
+        }
+        const print = document.querySelector<HTMLButtonElement>('#print-resume');
+        if (print) {
+            print.hidden = false;
+            print.onclick = () => window.print();
+        }
+    });
+</script>

@@ -1,47 +1,182 @@
 ---
 import { getEntry } from 'astro:content';
-import LocalPhoto from '../components/LocalPhoto.astro';
-import Polaroid from '../components/Polaroid.astro';
-import { robots } from '../data/robots';
-import Button from '../components/Button.astro';
 import Hero from '../components/Hero.astro';
-import PostPreview from '../components/PostPreview.astro';
-import TechStack from '../components/TechStack.astro';
 import Work from '../components/Work.astro';
+import LocalPhoto from '../components/LocalPhoto.astro';
 import siteConfig from '../data/site-config';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
+import { timeline } from '../data/timeline';
+import { robots } from '../data/robots';
+import { current } from '../data/archive';
 const letter = await getEntry('blog', 'a-love-letter');
-const featuredPosts = letter?.data.isFeatured ? [letter] : [];
+const contents = [
+    ['Robot museum', '/museum/'],
+    ['Interactive lab', '/lab/'],
+    ['Women in STEM', '/women-in-stem/'],
+    ['Books, films & food', '/recommends/'],
+    ['About me', '/about/']
+];
 ---
 
-<BaseLayout showHeader={false} description={siteConfig.description}>
+<BaseLayout wide showHeader={false} description={siteConfig.description}>
     <Hero {...siteConfig.hero} />
+    <aside class="mt-9 mb-20 flex flex-wrap items-baseline gap-x-8 gap-y-2 border-y py-4 text-sm">
+        <a class="font-serif text-2xl italic underline-offset-4 hover:underline" href="/now/">Currently</a>
+        <span>{current}</span><a class="underline underline-offset-4 sm:ml-auto" href="/projects/project-1/">Piano hand v2</a>
+    </aside>
     <Work />
-    <section class="mb-16 sm:mb-24">
-        <h2 class="mb-8 font-serif text-xl italic sm:text-2xl">Gurleen + Robots</h2>
-        <div class="grid grid-cols-2 gap-5 sm:grid-cols-3 sm:gap-8">
+    <section class="departments">
+        <div class="reading">
+            <h2>From the notebook</h2>
             {
-                robots.map(({ src, alt, caption, date }) => (
-                    <Polaroid caption={[caption, date].filter(Boolean).join(' · ')}>
-                        <LocalPhoto src={src} alt={alt} />
-                    </Polaroid>
+                letter && !letter.data.draft && (
+                    <a href="/blog/a-love-letter/">
+                        <span class="text-sm">{letter.data.publishDate.toISOString().slice(0, 10)}</span>
+                        <strong class="my-4 block font-serif text-5xl font-normal italic sm:text-6xl">{letter.data.title}</strong>
+                        <p class="max-w-sm leading-relaxed">{letter.data.excerpt}</p>
+                    </a>
+                )
+            }
+            <a class="mt-6 inline-block underline" href="/blog/">All writing</a>
+        </div>
+        <div>
+            <h2>Explore</h2>{
+                contents.map(([name, url], i) => (
+                    <a class="index-row" href={url}>
+                        <small>0{i + 1}</small>
+                        {name}
+                    </a>
                 ))
             }
         </div>
     </section>
-    <TechStack />
-    {
-        featuredPosts?.length > 0 && (
-            <div class="mb-16 sm:mb-24">
-                <h2 class="mb-12 font-serif text-xl italic sm:mb-16 sm:text-2xl">Writing</h2>
-                {featuredPosts.map((post) => (
-                    <PostPreview post={post} class="mb-10 sm:mb-12 [&_svg]:hidden" headingLevel="h3" />
-                ))}
-                <div class="mt-12 sm:mt-16">
-                    <Button href="/blog">View All Posts</Button>
-                </div>
-            </div>
-        )
-    }
+    <section id="timeline" class="my-20 border-t pt-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-4">
+            <h2 class="font-serif text-5xl">Through the years</h2><a href="/timeline/" class="underline">Full timeline</a>
+        </div>
+        <ol tabindex="0" aria-label="Timeline preview" class="strip">
+            {
+                timeline.map((item) => (
+                    <li>
+                        <a href={'/timeline/#' + item.src.split('.')[0]}>
+                            <>
+                                <LocalPhoto src={item.src} alt={item.alt} class="h-32 w-auto max-w-none" />
+                                <span class="mt-2 block font-serif text-2xl">{item.year}</span>
+                                <span class="text-sm">{item.title}</span>
+                            </>
+                        </a>
+                    </li>
+                ))
+            }
+        </ol>
+    </section>
+    <section class="album">
+        <div>
+            <h2 class="font-serif text-5xl italic sm:text-6xl">Gurleen<br />+ Robots</h2><a href="/photos/#robots" class="mt-5 inline-block underline"
+                >Open the album</a>
+        </div>
+        {
+            robots
+                .filter((item) => !item.alt.startsWith('Placeholder'))
+                .slice(0, 3)
+                .map(({ src, alt }) => (
+                    <figure>
+                        <LocalPhoto src={src} alt={alt} enlarge sizes="(min-width:740px) 320px,46vw" />
+                    </figure>
+                ))
+        }
+    </section>
 </BaseLayout>
+<style>
+    .departments {
+        border-top: 2px solid;
+        padding-top: 1.5rem;
+        display: grid;
+        gap: 3rem;
+    }
+    .departments h2 {
+        font:
+            italic 1.5rem 'Newsreader Variable',
+            serif;
+        margin-bottom: 1.75rem;
+    }
+    .index-row {
+        display: flex;
+        gap: 1.5rem;
+        align-items: baseline;
+        border-top: 1px solid;
+        padding: 0.75rem 0;
+        font:
+            1.6rem 'Newsreader Variable',
+            serif;
+    }
+    .index-row small {
+        font:
+            0.8rem 'Inter Variable',
+            sans-serif;
+    }
+    .index-row:hover,
+    .reading a:hover strong,
+    .strip a:hover {
+        text-decoration: underline;
+    }
+    .strip {
+        display: flex;
+        gap: 1.75rem;
+        padding: 2rem 0.4rem 1.3rem;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scroll-snap-type: x proximity;
+    }
+    .strip li {
+        flex: none;
+        scroll-snap-align: start;
+    }
+    .strip span {
+        display: block;
+        max-width: 11rem;
+    }
+    .album {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        align-items: center;
+        padding: 1.5rem 0 3rem;
+        border-top: 1px solid;
+    }
+    .album div,
+    .album figure:last-child {
+        grid-column: span 2;
+    }
+    .album figure {
+        background: white;
+        padding: 0.45rem;
+        box-shadow: 0 3px 9px #0001;
+    }
+    @media (min-width: 740px) {
+        .departments {
+            grid-template-columns: 1.15fr 1fr;
+        }
+        .reading {
+            border-right: 1px solid;
+            padding: 0 2rem 1rem 0;
+        }
+        .album {
+            grid-template-columns: 1fr 1.2fr 0.9fr;
+            gap: 2rem;
+        }
+        .album div {
+            grid-column: 1;
+        }
+        .album figure:nth-child(2) {
+            grid-row: span 2;
+        }
+        .album figure:last-child {
+            grid-column: 3;
+        }
+        .album figure:nth-child(3) {
+            width: 70%;
+            justify-self: end;
+        }
+    }
+</style>

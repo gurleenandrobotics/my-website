@@ -3,30 +3,7 @@ import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import Polaroid from './Polaroid.astro';
 
-const selections = [
-    {
-        id: 'project-2',
-        title: 'Embedded Systems Internship, Wavelogix',
-        caption: 'I wrote GNSS firmware and built a test bench',
-        alt: 'Circuit boards, cables and test equipment connected on the Wavelogix electronics bench',
-        lines: ['Production C firmware on Quectel 4G/GNSS modules', 'Automated HIL test bench (Python + RPi)']
-    },
-    {
-        id: 'project-1',
-        title: 'Electronics Lead',
-        caption: 'I led the electronics for a piano-playing robotic hand',
-        alt: 'A five-finger robotic hand positioned over the keys of an electronic keyboard',
-        lines: ['Our team built the first hand around an ESP32.', 'I used encoder feedback to keep finger position error below 10%.']
-    },
-    {
-        id: 'project-8',
-        title: 'Director of RISE',
-        caption: "I directed Purdue's Robotics & Intelligent Systems Expo",
-        alt: 'Photos from RISE showing student robot demonstrations and a panel discussion',
-        lines: ['I joined as Director of Outreach and later became the Director.', 'Our team raised $6,000 to put on the event.']
-    }
-];
-
+import { selections } from '../data/experience';
 const work = await Promise.all(
     selections.map(async (item) => {
         const project = await getEntry('projects', item.id);
@@ -38,8 +15,8 @@ const work = await Promise.all(
 ---
 
 <section class="mb-16 sm:mb-24">
-    <h2 class="mb-8 font-serif text-xl italic sm:mb-12 sm:text-2xl">Work</h2>
-    <div class="grid gap-6 sm:grid-cols-3 sm:gap-4">
+    <h2 class="mb-8 font-serif text-5xl sm:mb-12 sm:text-6xl">Selected work</h2>
+    <div class="prints grid items-start gap-10 sm:grid-cols-3 sm:gap-6">
         {
             work.map(({ id, title, alt, photo, caption, lines }) => (
                 <project-print class="relative mx-auto block w-full max-w-xs min-w-0">
@@ -57,8 +34,8 @@ const work = await Promise.all(
                                 src={photo}
                                 alt={alt}
                                 widths={[320, 480, 640]}
-                                sizes="(min-width: 640px) 245px, 320px"
-                                class="h-full w-full object-contain"
+                                sizes="(min-width: 1024px) 320px, (min-width: 640px) 30vw, 320px"
+                                class={id === 'project-8' ? 'h-full w-full object-contain' : 'h-full w-full object-cover'}
                             />
                         </Polaroid>
                         <div id={id} class="back flex flex-col justify-center gap-3 bg-white p-5 text-sm text-neutral-900 shadow-md">
@@ -79,10 +56,29 @@ const work = await Promise.all(
             ))
         }
     </div>
-    <a href="/projects" class="mt-10 inline-block underline decoration-dashed underline-offset-4 hover:decoration-solid">See all projects</a>
+    <a href="/projects" class="mt-10 inline-block underline decoration-dashed underline-offset-4 hover:decoration-solid">See all projects</a><span
+        class="ml-6 text-xs">Flip a print for notes</span
+    >
 </section>
 
 <style>
+    @media (min-width: 640px) {
+        project-print:first-child {
+            rotate: -2deg;
+        }
+        project-print:nth-child(2) {
+            margin-top: 2.8rem;
+            rotate: 1.7deg;
+        }
+        project-print:last-child {
+            rotate: -1deg;
+            margin-top: 0.5rem;
+        }
+        project-print:focus-within {
+            rotate: 0deg;
+            z-index: 1;
+        }
+    }
     project-print {
         perspective: 1000px;
     }
@@ -99,7 +95,9 @@ const work = await Promise.all(
         pointer-events: auto;
     }
     @media (scripting: enabled) {
-        project-print:not(:defined) .faces > :global(*) { grid-area: 1 / 1; }
+        project-print:not(:defined) .faces > :global(*) {
+            grid-area: 1 / 1;
+        }
         project-print:not(:defined) .back {
             visibility: hidden;
         }
@@ -135,6 +133,12 @@ const work = await Promise.all(
                 button.setAttribute('aria-expanded', String(open));
                 back.inert = !open;
                 front.inert = open;
+            };
+            this.onkeydown = (event) => {
+                if (event.key === 'Escape') {
+                    show(false);
+                    button.focus();
+                }
             };
             button.hidden = false;
             show(false);

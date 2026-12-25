@@ -1,14 +1,14 @@
 ---
 import type { GetStaticPathsOptions, Page } from 'astro';
-import { type CollectionEntry, getCollection } from 'astro:content';
+import { type CollectionEntry } from 'astro:content';
 import Pagination from '../../components/Pagination.astro';
-import PostPreview from '../../components/PostPreview.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
 import siteConfig from '../../data/site-config';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { sortItemsByDateDesc } from '../../utils/data-utils';
+import { legacyPost, publishedPosts, sortItemsByDateDesc } from '../../utils/data-utils';
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
-    const posts = (await getCollection('blog')).sort(sortItemsByDateDesc);
+    const posts = (await publishedPosts()).sort(sortItemsByDateDesc);
     return paginate(posts, { pageSize: siteConfig.postsPerPage || 4 });
 }
 
@@ -18,9 +18,42 @@ const { page } = Astro.props;
 const blog = page.data;
 ---
 
-<BaseLayout title={page.currentPage===1?"Thoughts":"Thoughts · "+page.currentPage} description={"My writing archive, page "+page.currentPage+"."} showHeader={false}>
+<BaseLayout
+    title={page.currentPage === 1 ? 'Thoughts' : 'Thoughts · ' + page.currentPage}
+    description={'My writing archive, page ' + page.currentPage + '.'}
+    showHeader={false}
+>
     <h1 class="mb-12 font-serif text-2xl leading-tight italic sm:mb-16 sm:text-4xl">Thoughts</h1>
-    {blog.map((post) => <PostPreview post={post} class="mb-10 sm:mb-12" />)}
+    {
+        blog
+            .filter((post) => !legacyPost(post))
+            .map((post) => (
+                <a href={'/blog/' + post.id + '/'} class="grid gap-2 border-t py-5 sm:grid-cols-[9rem_1fr]">
+                    <>
+                        <span class="text-sm">
+                            <FormattedDate date={post.data.publishDate} />
+                        </span>
+                        <h2 class="font-serif text-2xl hover:underline">{post.data.title}</h2>
+                    </>
+                </a>
+            ))
+    }
+    {
+        blog.some(legacyPost) && (
+            <details class="border-y py-5">
+                <summary class="cursor-pointer">Legacy template archive</summary>
+                <ul class="my-6 space-y-4">
+                    {blog.filter(legacyPost).map((post) => (
+                        <li>
+                            <a class="underline" href={'/blog/' + post.id + '/'}>
+                                {post.data.title}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </details>
+        )
+    }
     <Pagination page={page} class="my-16 sm:my-24" />
     <a class="underline" href="/tags/">Browse by tag</a> · <a class="underline" href="/rss.xml">RSS</a>
 </BaseLayout>

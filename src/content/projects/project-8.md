@@ -1,5 +1,8 @@
 ---
 title: 'Director of RISE'
+year: "2026"
+cover: project-8.jpg
+alt: Robot demonstrations and a panel at RISE
 description: I directed Purdue’s Robotics & Intelligent Systems Expo. Our team raised $6,000 in sponsorship.
 publishDate: 'Aug 01 2024'
 order: 3
@@ -9,8 +12,6 @@ seo:
     src: '../../assets/images/project-8.jpg'
     alt: 'Director of RISE preview'
 ---
-
-![Robot demonstrations and a panel at RISE](../../assets/images/project-8.jpg)
 
 ## Bringing exhibitors to Purdue
 

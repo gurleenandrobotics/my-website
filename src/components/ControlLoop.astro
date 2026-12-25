@@ -1,0 +1,39 @@
+<section class="my-10 border-y py-6">
+    <h2 class="mb-4 font-serif text-2xl">Inside the feedback loop</h2>
+    <p class="text-sm">Move the target and encoder reading to compare two positions. This is an illustration in arbitrary units.</p>
+    <figure class="mt-5">
+        <svg
+            viewBox="0 0 340 128"
+            class="mx-auto w-full max-w-md"
+            fill="none"
+            stroke="currentColor"
+            aria-label="A finger mechanism with a dashed target and a solid measured position"
+            role="img"
+        >
+            <path d="M10 110H330 M20 114v6m30-6v4m30-4v6m30-6v4m30-4v6m30-6v4m30-4v6m30-6v4m30-4v6m30-6v4m30-4v6"></path>
+            <g id="target-arm" transform="rotate(25.6 95 22)" stroke-dasharray="5 4"><path d="M95 14H241v16H95z"></path></g>
+            <g id="actual-arm" transform="rotate(16 95 22)"><path d="M95 14H241q10 8 0 16H95z"></path><circle cx="230" cy="22" r="4"></circle></g>
+            <circle cx="95" cy="22" r="12" style="fill:var(--bg-main)"></circle><circle cx="95" cy="22" r="3"></circle>
+        </svg>
+        <figcaption class="text-center font-serif italic">Dashed target · solid encoder reading</figcaption>
+    </figure>
+    <form id="feedback" class="mt-5 grid gap-3 text-sm">
+        <label>Target <input name="targetPosition" class="mx-3 w-1/2 align-middle accent-current" type="range" value="80" /></label>
+        <label>Encoder <input name="measured" class="mx-3 w-1/2 align-middle accent-current" type="range" value="50" /></label>
+        <output class="tabular-nums">Position error = 80 − 50 = 30</output>
+    </form>
+</section>
+<script>
+    document.addEventListener('astro:page-load', () => {
+        const form = document.querySelector<HTMLFormElement>('#feedback');
+        if (!form) return;
+        const draw = () => {
+            const [target, actual] = Array.from(form.querySelectorAll('input'), (input) => input.valueAsNumber);
+            document.querySelector('#target-arm')!.setAttribute('transform', 'rotate(' + target * 0.32 + ' 95 22)');
+            document.querySelector('#actual-arm')!.setAttribute('transform', 'rotate(' + actual * 0.32 + ' 95 22)');
+            form.querySelector('output')!.value = 'Position error = ' + target + ' − ' + actual + ' = ' + (target - actual);
+        };
+        form.oninput = draw;
+        draw();
+    });
+</script>

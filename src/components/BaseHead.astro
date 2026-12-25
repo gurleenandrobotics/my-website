@@ -59,7 +59,11 @@ function formatCanonicalURL(url: string | URL) {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>{title}</title>
-{['/404','/404.html','/terms'].includes(Astro.url.pathname.replace(/\/$/,'')) && <meta name="robots" content="noindex" />}
+{
+    (/^\/blog\/post-\d+/.test(Astro.url.pathname) || ['/404', '/404.html', '/terms'].includes(Astro.url.pathname.replace(/\/$/, ''))) && (
+        <meta name="robots" content="noindex" />
+    )
+}
 <meta name="generator" content={Astro.generator} />
 
 <!-- Fonts -->

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Local archive checks</title>
+<h1>Browser checks · local mock only</h1>
+<pre id="log" aria-live="polite"></pre>
+<script type="module">
+const log=document.querySelector('#log');
+const failures=[];
+function report(message){log.textContent+=message+'\n'}
+function check(ok,label){if(!ok)failures.push(label)}
+for(const width of [360,390,768,1440]){
+ const frame=document.createElement('iframe');
+ frame.width=String(width);frame.height='900';frame.title='Test viewport';frame.style.border='none';document.body.append(frame);
+ for(const path of ['/','/timeline/','/projects/','/projects/project-1/','/projects/project-3/','/museum/','/lab/','/meet/','/photos/','/recommends/','/contact/','/resume/','/about/','/blog/','/blog/a-love-letter/','/women-in-stem/','/search/','/404.html']){
+ const key=width+' '+path;
+ try{
+ await new Promise((resolve,reject)=>{
+ const timeout=setTimeout(()=>reject(Error('load timeout')),12000);
+ frame.onload=()=>{clearTimeout(timeout);resolve()};frame.src=path;
+ });
+ const doc=frame.contentDocument;
+ const win=frame.contentWindow;
+ await doc.fonts.ready;
+ await Promise.all([...doc.images].map(img=>{img.loading='eager';return img.decode()}));
+ check(doc.documentElement.scrollWidth<=doc.documentElement.clientWidth+1,key+' overflow');
+ check(doc.querySelectorAll('h1').length===1,key+' heading');
+ check(!win.testErrors?.length,key+' '+win.testErrors);
+ if(path==='/'){
+ const b=doc.querySelector('project-print button');b.focus();b.click();check(b.ariaExpanded==='true',key+' card');
+ b.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));check(b.ariaExpanded==='false',key+' close');
+ if(width<768){const menu=doc.querySelector('.menu-toggle');menu.click();check(menu.ariaExpanded==='true',key+' menu');menu.click()}
+ }
+ if(path==='/timeline/'){
+ const rail=doc.querySelector('#years');rail.focus();rail.dispatchEvent(new win.KeyboardEvent('keydown',{key:'End'}));check(rail.scrollLeft>0,key+' timeline');
+ }
+ if(path==='/photos/'){
+ doc.querySelector('[data-enlarge]').click();const dialog=doc.querySelector('dialog');check(dialog.open,key+' lightbox');
+ dialog.dispatchEvent(new win.KeyboardEvent('keydown',{key:'ArrowRight'}));check(dialog.querySelector('span').textContent.startsWith('2 /'),key+' next photograph');dialog.close()
+ }
+ if(path==='/lab/')check(doc.querySelectorAll('[data-demo] svg path,[data-demo] svg polyline,[data-demo] svg line').length>=8,key+' plots');
+ if(path==='/meet/')check(!doc.querySelector('#demo').hidden,key+' mock label');
+ report(key+' checked');
+ }catch(e){failures.push(key+' '+String(e))}
+ }
+ frame.remove();
+}
+report(failures.length?failures.join('\n'):'All checks passed');
+</script></html>

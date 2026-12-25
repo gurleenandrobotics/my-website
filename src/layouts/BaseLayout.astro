@@ -1,14 +1,16 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import BaseHead, { type Props as HeadProps } from '../components/BaseHead.astro';
+import Lightbox from '../components/Lightbox.astro';
+import Utilities from '../components/Utilities.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Nav from '../components/Nav.astro';
 import RoboCursor from '../components/RoboCursor.astro';
 
-export type Props = HeadProps & { showHeader?: boolean };
+export type Props = HeadProps & { wide?: boolean; showHeader?: boolean };
 
-const { showHeader = true, ...head } = Astro.props;
+const { wide = false, showHeader = true, ...head } = Astro.props;
 ---
 
 <!doctype html>
@@ -25,11 +27,12 @@ const { showHeader = true, ...head } = Astro.props;
     </head>
     <body class="bg-main text-main">
         <div class="flex min-h-screen flex-col px-4 md:px-8">
-            <Nav />
+            <a class="sr-only focus:not-sr-only" href="#main">Skip to content</a><Nav />
             {showHeader && <Header />}
-            <main class="mx-auto w-full max-w-3xl grow">
-                <slot />
+            <main id="main" class:list={['mx-auto w-full min-w-0 grow', wide ? 'max-w-5xl' : 'max-w-3xl']}>
+                <slot /><Utilities />
             </main>
+            <Lightbox />
             <Footer />
             <RoboCursor />
         </div>

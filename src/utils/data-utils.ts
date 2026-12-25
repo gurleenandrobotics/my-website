@@ -1,7 +1,7 @@
-import { type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { slugify } from './common-utils';
 
-export function sortItemsByDateDesc(itemA: CollectionEntry<'blog' | 'projects' | 'ghost'>, itemB: CollectionEntry<'blog' | 'projects' | 'ghost'>) {
+export function sortItemsByDateDesc(itemA: CollectionEntry<'blog' | 'projects'>, itemB: CollectionEntry<'blog' | 'projects'>) {
     const aOrder = (itemA.data as any).order;
     const bOrder = (itemB.data as any).order;
     if (typeof aOrder === 'number' && typeof bOrder === 'number') {
@@ -29,4 +29,14 @@ export function getAllTags(posts: CollectionEntry<'blog'>[]) {
 export function getPostsByTag(posts: CollectionEntry<'blog'>[], tagId: string) {
     const filteredPosts: CollectionEntry<'blog'>[] = posts.filter((post) => (post.data.tags || []).map((tag) => slugify(tag)).includes(tagId));
     return filteredPosts;
+}
+
+export function publishedPosts() {
+    return getCollection('blog', ({ data }) => !data.draft);
+}
+
+// Retain the original theme URLs separately from Gurleen's writing.
+export const legacyPost = (post: CollectionEntry<'blog'>) => /^post-(?:[1-9]|1[0-4])$/.test(post.id);
+export async function writing() {
+    return (await publishedPosts()).filter((post) => !legacyPost(post));
 }

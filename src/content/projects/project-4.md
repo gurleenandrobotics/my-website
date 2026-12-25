@@ -1,10 +1,11 @@
 ---
 title: 'Humanoid Robot Full-Leg PCB Design'
-description: 'Designed the full-leg actuation PCB for Purdue Humanoid Robotics Club using Altium Designer, with hardware testing via Unitree proprietary software.'
+year: "2025"
+cover: project-4.png
+alt: Conceptual leg linkage with three motor axes
+description: I designed a leg actuation board in Altium and tested Unitree hardware.
 publishDate: 'Jan 01 2025'
 ---
-
-![Placeholder for the leg actuation board](../../assets/images/project-4.png)
 
 ## Overview
 

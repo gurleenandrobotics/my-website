@@ -34,9 +34,17 @@ const siteConfig: SiteConfig = {
         {
             text: 'Gurleen Recommends',
             href: '/recommends'
-        }
+        },
+        { text: 'Lab', href: '/lab/' },
+        { text: 'Meet', href: '/meet/' },
+        { text: 'Search', href: '/search/' }
     ],
     footerNavLinks: [
+        { text: 'Currently', href: '/now/' },
+        { text: 'Museum', href: '/museum/' },
+        { text: 'Timeline', href: '/timeline/' },
+        { text: 'Photographs', href: '/photos/' },
+        { text: 'Colophon', href: '/colophon/' },
         { text: 'Resume', href: '/resume' },
         {
             text: 'About',
@@ -69,7 +77,7 @@ const siteConfig: SiteConfig = {
         title: 'Gurleen Batra',
         image: {
             src: hero,
-            alt: 'beautiful photo of gurleen batra in a black saree'
+            alt: 'Gurleen Batra in a black saree'
         },
         actions: [
             {

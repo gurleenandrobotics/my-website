@@ -1,0 +1,25 @@
+---
+import { timing } from '../data/exhibits';
+---
+
+<figure class="my-8">
+    <figcaption class="font-serif text-2xl">AFTx08 · Before and after</figcaption>
+    {
+        timing.map(({ label, before, after }) => (
+            <div class="my-5">
+                <p class="mb-2 flex justify-between gap-2 text-sm">
+                    {label}
+                    <span>{((1 - after / before) * 100).toFixed(1)}% lower</span>
+                </p>
+                {[before, after].map((value, i) => (
+                    <div class="mb-1 grid grid-cols-[4rem_1fr_6rem] items-center text-sm">
+                        <span>{i ? 'After' : 'Before'}</span>
+                        <span style={{ width: (value / before) * 100 + '%', height: '8px', background: 'currentColor' }} />
+                        <span class="text-right tabular-nums">{value} ns</span>
+                    </div>
+                ))}
+            </div>
+        ))
+    }
+    <p class="text-sm">Each pair is scaled to its own starting value.</p>
+</figure>

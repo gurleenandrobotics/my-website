@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { current, discoveries, questions, keepsakes } from '../data/archive';
+import Album from '../components/Album.astro';
+import { timeline } from '../data/timeline';
+const recent = timeline.filter((item) => item.update && item.href).at(-1);
+---
+
+<BaseLayout title="Currently" description="The next version of the piano hand and a recent entry from my timeline." showHeader={false}>
+    <article class="prose sm:prose-lg">
+        <h1>Currently</h1><p class="font-serif text-3xl">{current}</p>
+        <a href="/projects/project-1/">See the electronics and version history</a>
+        {
+            recent?.update && (
+                <p>
+                    <time datetime={recent.update.date}>
+                        {recent.month}, {recent.year}
+                    </time>{' '}
+                    · <a href={recent.href}>{recent.update.label}</a>
+                </p>
+            )
+        }
+        {
+            discoveries.length > 0 && (
+                <section>
+                    <h2>Internet discoveries</h2>
+                    {discoveries.map(({ title, url }) => (
+                        <p>
+                            <a href={url}>{title}</a>
+                        </p>
+                    ))}
+                </section>
+            )
+        }
+        {
+            questions.length > 0 && (
+                <section>
+                    <h2>Open questions</h2>
+                    {questions.map((question) => (
+                        <p>{question}</p>
+                    ))}
+                </section>
+            )
+        }
+    </article>
+    {
+        keepsakes.length > 0 && (
+            <section>
+                <>
+                    <h2 class="my-6 font-serif text-3xl">Memorabilia</h2>
+                    <Album items={keepsakes} />
+                </>
+            </section>
+        )
+    }
+</BaseLayout>

@@ -1,20 +1,34 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 interface Props {
     src: string;
     alt: string;
-    small?: boolean;
+    sizes?: string;
+    enlarge?: boolean;
+    eager?: boolean;
+    class?: string;
 }
-const { src, alt, small } = Astro.props;
-const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.{png,jpg}');
+const { src, alt, sizes = '(min-width:768px) 240px, 44vw', enlarge = false, eager = false, class: style = 'h-auto w-full' } = Astro.props;
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.{png,jpg,jpeg}');
 const { default: photo } = await photos['../assets/images/' + src]();
+const full = enlarge ? await getImage({ src: photo, width: Math.min(photo.width, 1600) }) : null;
+const Tag = full ? 'a' : 'span';
 ---
 
-<Image
-    src={photo}
-    alt={alt}
-    loading="lazy"
-    widths={small ? [64, 128] : [180, 320, 480, 640]}
-    sizes={small ? '64px' : '(min-width:640px) 220px, 42vw'}
-    class={small ? 'size-16 shrink-0 object-cover' : 'h-full w-full object-cover'}
-/>
+<Tag
+    class="block"
+    data-astro-reload={full ? '' : undefined}
+    href={full?.src}
+    data-enlarge={full ? '' : undefined}
+    aria-label={full ? 'Enlarge — ' + alt : undefined}
+>
+    <Image
+        src={photo}
+        alt={alt}
+        loading={eager ? 'eager' : 'lazy'}
+        widths={[...new Set([120, 240, 360, 480, 720, 960, 1440].map((w) => Math.min(w, photo.width)))]}
+        sizes={sizes}
+        class={style}
+        draggable="false"
+    />
+</Tag>

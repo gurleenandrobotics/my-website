@@ -126,20 +126,6 @@ figure[id],
 .prose table {
     overflow-wrap: anywhere;
 }
-@media (scripting: none) and (max-width: 767px) {
-    nav .menu-toggle {
-        display: none;
-    }
-    nav #menu-items {
-        position: static;
-        visibility: visible;
-        opacity: 1;
-        max-width: 100%;
-        padding: 0 2rem 0 0;
-        border: 0;
-    }
-}
-
 @media print {
     html,
     html.dark {
@@ -171,8 +157,5 @@ figure[id],
     #resume li {
         break-inside: avoid;
         margin: 0.5em 0;
-    }
-    #resume a[href^='mailto:']::after {
-        content: ' · gurleenbatra14@gmail.com';
     }
 }

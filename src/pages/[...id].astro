@@ -1,20 +1,14 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import ContactForm from '../components/ContactForm.astro';
+import Outreach from '../components/Outreach.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { email } from '../data/archive';
 
 export async function getStaticPaths() {
-    const pages = await getCollection('pages');
-    return pages.map((page) => {
-        return {
-            params: { id: page.id },
-            props: { page }
-        };
-    });
+    return (await getCollection('pages')).map((page) => ({ params: { id: page.id }, props: { page } }));
 }
-
 type Props = { page: CollectionEntry<'pages'> };
-
 const { page } = Astro.props;
 const { title, seo } = page.data;
 const { Content } = await render(page);
@@ -24,33 +18,33 @@ const { Content } = await render(page);
     title={seo?.title ?? title}
     description={page.id === 'terms' ? 'Contact Gurleen with questions about the website.' : seo?.description}
     image={seo?.image}
+    wide={['contact', 'women-in-stem'].includes(page.id)}
     showHeader={false}
 >
-    <article id={page.id} class="mb-16 sm:mb-24">
-        <header class="mb-8">
-            <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{title}</h1>
-            {
-                page.id === 'resume' && (
-                    <button id="print-resume" hidden class="mt-3 cursor-pointer underline" type="button">
-                        Print résumé
-                    </button>
-                )
-            }
-        </header>
-        <div class="prose sm:prose-lg max-w-none">
-            {page.id === 'terms' ? <a href="/contact/">Contact me with questions about this site.</a> : <Content />}
-        </div>
-        {
-            page.id === 'contact' && (
-                <>
-                    <>
-                        <a href="/gurleen.vcf" download class="mt-4 block underline">
-                            Download vCard
-                        </a>
-                        <ContactForm />
-                    </>
-                </>
-            )
-        }
-    </article>
+    {
+        page.id === 'contact' ? (
+            <ContactForm />
+        ) : page.id === 'women-in-stem' ? (
+            <Outreach>
+                <Content />
+            </Outreach>
+        ) : (
+            <article id={page.id} class="mb-16 sm:mb-24">
+                <header class="mb-8">
+                    <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl">{title}</h1>
+                    {page.id === 'resume' && (
+                        <div class="mt-4 flex flex-wrap justify-between gap-3">
+                            <a href={'mailto:' + email}>{email}</a>
+                            <button id="print-resume" hidden class="cursor-pointer underline" type="button">
+                                Print résumé
+                            </button>
+                        </div>
+                    )}
+                </header>
+                <div class="prose sm:prose-lg max-w-none">
+                    {page.id === 'terms' ? <a href="/contact/">Contact me with questions about this site.</a> : <Content />}
+                </div>
+            </article>
+        )
+    }
 </BaseLayout>

@@ -1,32 +1,88 @@
 ---
 import type { GetStaticPathsOptions, Page } from 'astro';
-import { type CollectionEntry, getCollection } from 'astro:content';
-import Pagination from '../../components/Pagination.astro';
-import ProjectPreview from '../../components/ProjectPreview.astro';
-import siteConfig from '../../data/site-config';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LocalPhoto from '../../components/LocalPhoto.astro';
+import Pagination from '../../components/Pagination.astro';
 import { sortItemsByDateDesc } from '../../utils/data-utils';
+import site from '../../data/site-config';
+import { catalogue } from '../../data/exhibits';
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
-    const projects = (await getCollection('projects')).sort(sortItemsByDateDesc);
-    return paginate(projects, { pageSize: siteConfig.projectsPerPage || 6 });
+    return paginate((await getCollection('projects')).sort(sortItemsByDateDesc), { pageSize: site.projectsPerPage || 9 });
 }
-
 type Props = { page: Page<CollectionEntry<'projects'>> };
-
 const { page } = Astro.props;
-const portfolio = page.data;
+const rise = page.data.find((item) => item.id === 'project-8');
+const projects = page.data.filter((item) => item !== rise);
+const lead = projects.slice(0, 2);
+const index = projects.slice(2);
 ---
 
 <BaseLayout
     wide
-    title={page.currentPage === 1 ? 'Projects' : 'Projects · ' + page.currentPage}
-    description="My work in robotics, firmware, circuit design and student leadership at Purdue."
     showHeader={false}
+    title={page.currentPage === 1 ? 'Engineering' : 'Engineering · ' + page.currentPage}
+    description="Firmware, robotic hands, circuit design, signal processing and the robotics expo at Purdue."
 >
-    <h1 class="mb-12 font-serif text-5xl leading-tight sm:mb-16 sm:text-7xl">Projects</h1><nav class="mb-8 flex gap-8 underline">
-        <a href="/museum/">Robot museum</a><a href="/lab/">Interactive lab</a>
-    </nav>
-    {portfolio.map((project, index) => <ProjectPreview project={project} index={index + (page.currentPage - 1) * page.size} />)}
-    <Pagination page={page} class="my-16 sm:my-24" />
+    <header class="flex flex-wrap items-baseline justify-between gap-5 border-t-2 pt-6">
+        <h1 class="font-serif text-6xl sm:text-8xl">Engineering</h1>
+        <nav aria-label="Engineering resources" class="flex gap-6 underline underline-offset-4">
+            <a href="/museum/">Robot museum</a><a href="/lab/">Interactive lab</a>
+        </nav>
+    </header>
+    <div class="mt-10 mb-16 grid items-start gap-12 sm:grid-cols-[1.45fr_1fr] sm:gap-[7%]">
+        {
+            lead.map(({ id, data }, i) => (
+                <a href={'/projects/' + id + '/'} class="group block min-w-0 sm:even:mt-24">
+                    <LocalPhoto
+                        src={data.cover}
+                        alt={data.alt}
+                        sizes={i ? '(min-width:768px) 385px,90vw' : '(min-width:768px) 560px,90vw'}
+                        eager
+                        class={i ? 'h-auto w-full' : 'aspect-[1.08] w-full object-cover'}
+                    />
+                    <div class="mt-4 flex items-baseline justify-between gap-3">
+                        <>
+                            <h2 class="font-serif text-3xl leading-tight group-hover:underline">{catalogue[id]?.name ?? data.title}</h2>
+                            <span class="shrink-0 text-xs">{data.year}</span>
+                        </>
+                    </div>
+                    <p class="mt-2 text-sm">{catalogue[id]?.focus}</p>
+                </a>
+            ))
+        }
+    </div>
+    {
+        index.map(({ id, data }) => (
+            <a class="group grid grid-cols-[26%_1fr] items-center gap-5 border-t py-5 sm:grid-cols-[8rem_1fr_auto] sm:gap-9" href={'/projects/' + id + '/'}>
+                <LocalPhoto src={data.cover} alt={data.alt} sizes="130px" />
+                <div>
+                    <>
+                        <span class="text-xs sm:hidden">{data.year}</span>
+                        <h2 class="font-serif text-2xl group-hover:underline sm:text-3xl">{catalogue[id]?.name ?? data.title}</h2>
+                        <p class="mt-1 text-sm">{catalogue[id]?.focus}</p>
+                    </>
+                </div>
+                <span class="hidden text-sm sm:block">{data.year}</span>
+            </a>
+        ))
+    }
+    {
+        rise && (
+            <section class="mt-10 border-t-2 pt-7">
+                <a href={'/projects/' + rise.id + '/'} class="group grid items-center gap-8 sm:grid-cols-[1fr_1.8fr]">
+                    <div>
+                        <>
+                            <p class="mb-4 text-sm">Robotics leadership · {rise.data.year}</p>
+                            <h2 class="mb-3 font-serif text-5xl italic group-hover:underline">RISE</h2>
+                            <p>Robotics &amp; Intelligent Systems Expo</p>
+                        </>
+                    </div>
+                    <LocalPhoto src={rise.data.cover} alt={rise.data.alt} sizes="(min-width:768px) 640px,94vw" />
+                </a>
+            </section>
+        )
+    }
+    <Pagination page={page} class="my-12" />
 </BaseLayout>

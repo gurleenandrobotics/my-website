@@ -11,7 +11,7 @@ I keep the [timeline](/timeline/), [photo albums](/photos/) and [recommendations
 ## Changes
 
 - Opened the [robot museum](/museum/) and [engineering lab](/lab/).
-- Added [meeting scheduling](/meet/), printable résumés and a downloadable contact card.
+- Added a [contact form](/contact/), a print view for my résumé and a downloadable contact card.
 - Added a timeline, a photo viewer and a searchable index.
 - Added a position error demonstration to the [piano hand](/projects/project-1/).
 - Added [ProtoPaw](/projects/protopaw/) and a [résumé](/resume/).

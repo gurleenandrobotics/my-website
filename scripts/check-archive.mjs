@@ -19,6 +19,10 @@ for (const file of readdirSync('dist', { recursive: true })) {
             .split(sep)
             .join('/')
             .replace(/index\.html$/, '');
+    if (route === '/meet/') {
+        assert.match(html, /contact\//);
+        continue;
+    }
     routes.set(route, html);
     const ids = Array.from(html.matchAll(/\sid="([^"]+)"/g), (match) => match[1]);
     assert.equal(ids.length, new Set(ids).size, 'Duplicate IDs in ' + file);
@@ -56,7 +60,7 @@ assert.equal(routes.get('/photos/').match(/<figure /g)?.length >= 6, true);
 for (const path of [
     '/lab/',
     '/timeline/',
-    '/meet/',
+    '/contact/',
     '/museum/',
     '/now/',
     '/projects/',

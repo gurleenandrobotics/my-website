@@ -169,22 +169,7 @@ const inline = (pattern) => [...home.matchAll(/<script[^>]*>([\s\S]*?)<\/script>
     }
     console.log('Lightbox arrow checks passed');
 }
-{
-    const events = {},
-        location = {
-            assign(url) {
-                this.url = url;
-            }
-        };
-    const document = { addEventListener: (k, v) => (events[k] = v), querySelector: () => null };
-    vm.runInNewContext(inline('#query'), { document, location });
-    for (const modifier of ['ctrlKey', 'metaKey']) {
-        location.url = null;
-        events.keydown({ [modifier]: true, key: 'k', preventDefault() {} });
-        assert.equal(location.url, '/search/?focus=1');
-    }
-    console.log('Search keyboard checks passed');
-}
+
 {
     const html = read('dist/lab/index.html');
     const file = html.match(/src="(\/_astro\/lab[^"]+\.js)"/)[1];

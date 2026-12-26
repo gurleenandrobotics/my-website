@@ -17,8 +17,7 @@
 - Add any dated learning or reading notes to /now when supplied. Currently shows only the confirmed migration and dated RISE entry. Keep Ishara unpublished pending approval.
 - Supply additional recommendations, photographs or author-written articles when ready. No explanations, ratings or photo captions are required.
 
-## Scheduling and collections
+## Contact and collections
 
-- Confirm working hours, time zone, booking calendar, conflict calendars, buffers, notice, durations and window. The defaults in CALENDAR_SETUP.md are proposed settings. Only the owner should perform OAuth setup. Confirm Meet support and a dedicated Redis store before enabling bookings.
-- Approve Netlify Forms delivery and retention settings. Verify form detection after an authorized deploy.
+- Approve Netlify Forms delivery and retention settings. Follow CONTACT_SETUP.md to verify detection, delivery to batrag@purdue.edu and Reply-To after an authorized deploy.
 - Send approved videos, photo replacements and any items for memorabilia, discoveries, open questions or favorite things. Those collections are hidden until real entries exist. No location history or public guest submissions are enabled.

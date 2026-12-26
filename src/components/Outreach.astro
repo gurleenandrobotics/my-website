@@ -1,0 +1,44 @@
+---
+import { program, initiatives } from '../data/outreach';
+import { timeline } from '../data/timeline';
+import LocalPhoto from './LocalPhoto.astro';
+const image = timeline.find((item) => item.src === 'dimensional.png')!;
+---
+
+<article>
+    <h1 class="border-t-2 pt-6 font-serif text-6xl leading-none sm:text-8xl">Women in STEM</h1>
+    <section class="my-12 grid items-start gap-8 md:grid-cols-[1fr_1.8fr] md:gap-16">
+        <div>
+            <p class="mb-3 text-sm">{program.dates}</p><h2 class="font-serif text-4xl italic">{program.title}</h2>
+            {
+                !image.alt.startsWith('Placeholder') && (
+                    <div class="mt-5">
+                        <LocalPhoto src={image.src} alt={image.alt} enlarge />
+                    </div>
+                )
+            }
+        </div>
+        <div>
+            <div class="font-serif text-3xl leading-tight sm:text-4xl"><slot /></div>
+            <p class="mt-6 leading-relaxed">{program.work}</p><p class="mt-4 leading-relaxed">{program.mentorship}</p>
+        </div>
+    </section>
+    <section class="border-t pt-7">
+        <h2 class="mb-8 font-serif text-4xl">At Purdue</h2>
+        {
+            initiatives.map((item) => (
+                <section class="grid gap-3 border-t border-dashed py-6 md:grid-cols-[1fr_1.8fr] md:gap-16">
+                    <>
+                        <p class="text-sm">{item.dates}</p>
+                        <div>
+                            <>
+                                <h3 class="font-serif text-3xl">{item.title}</h3>
+                                <p class="mt-2 leading-relaxed">{item.work}</p>
+                            </>
+                        </div>
+                    </>
+                </section>
+            ))
+        }
+    </section>
+</article>

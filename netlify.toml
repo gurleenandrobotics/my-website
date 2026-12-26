@@ -1,9 +1,10 @@
 [build]
 command = "npm run build"
 publish = "dist"
-functions = "netlify/functions"
-[[headers]]
-for = "/meet/*"
-[headers.values]
-Referrer-Policy = "no-referrer"
-X-Frame-Options = "DENY"
+
+# Netlify normalizes the trailing slash, so this also handles /meet/.
+[[redirects]]
+from = "/meet"
+to = "/contact/"
+status = 301
+force = true

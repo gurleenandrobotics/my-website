@@ -7,8 +7,9 @@ import siteConfig from './src/data/site-config';
 // https://astro.build/config
 export default defineConfig({
     site: siteConfig.website,
+    redirects: { '/meet': '/contact/' },
     vite: {
         plugins: [tailwindcss()]
     },
-    integrations: [mdx(), sitemap({ filter: (url) => !url.endsWith('/terms/') && !/\/blog\/post-\d+/.test(url) })]
+    integrations: [mdx(), sitemap({ filter: (url) => !url.endsWith('/terms/') && !url.endsWith('/meet/') && !/\/blog\/post-\d+/.test(url) })]
 });

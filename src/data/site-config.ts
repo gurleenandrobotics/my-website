@@ -15,31 +15,12 @@ const siteConfig: SiteConfig = {
         alt: "Gurleen Batra's portfolio"
     },
     headerNavLinks: [
-        {
-            text: 'Home',
-            href: '/'
-        },
-        {
-            text: 'Projects',
-            href: '/projects'
-        },
-        {
-            text: 'Thoughts',
-            href: '/blog'
-        },
-        {
-            text: 'Women in STEM',
-            href: '/women-in-stem'
-        },
-        {
-            text: 'Gurleen Recommends',
-            href: '/recommends'
-        },
-        { text: 'Lab', href: '/lab/' },
-        { text: 'Meet', href: '/meet/' },
-        { text: 'Search', href: '/search/' }
+        { text: 'Thoughts', href: '/blog/' },
+        { text: 'Recommendations', href: '/recommends/' },
+        { text: 'Contact', href: '/contact/' }
     ],
     footerNavLinks: [
+        { text: 'Lab', href: '/lab/' },
         { text: 'Currently', href: '/now/' },
         { text: 'Museum', href: '/museum/' },
         { text: 'Timeline', href: '/timeline/' },
@@ -51,11 +32,7 @@ const siteConfig: SiteConfig = {
             href: '/about'
         },
         {
-            text: 'Contact',
-            href: '/contact'
-        },
-        {
-            text: 'Projects',
+            text: 'Engineering',
             href: '/projects'
         }
     ],
@@ -81,11 +58,7 @@ const siteConfig: SiteConfig = {
         },
         actions: [
             {
-                text: 'Get in touch',
-                href: '/contact'
-            },
-            {
-                text: 'View projects',
+                text: 'Engineering',
                 href: '/projects'
             }
         ]

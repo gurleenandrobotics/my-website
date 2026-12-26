@@ -4,8 +4,6 @@ seo:
   description: My education at Purdue, embedded systems internship, robotics projects, research and leadership experience.
 ---
 
-[Email me](mailto:gurleenbatra14@gmail.com)
-
 ## Purdue University
 
 Computer Engineering · August 2024 – December 2027 (expected) · GPA 3.48

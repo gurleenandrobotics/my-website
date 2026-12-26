@@ -17,3 +17,14 @@ export const rooms = [
     { id: 'protopaw', title: 'ProtoPaw', part: 'Wearable sensing', lab: 'flex' },
     { id: 'project-4', title: 'Humanoid leg', part: 'Actuation electronics', lab: 'servo' }
 ];
+
+export const catalogue: Record<string, { name: string; focus: string }> = {
+    'project-2': { name: 'Embedded Systems Internship — Wavelogix', focus: 'GNSS firmware and hardware-in-the-loop testing' },
+    'project-1': { name: 'Piano-playing Robotic Hand', focus: 'Motor control and encoder feedback' },
+    protopaw: { name: 'ProtoPaw', focus: 'Glove sensing and servo control on RP2350' },
+    'project-3': { name: 'SoCET Clock Optimization', focus: 'Multi-source H-trees on AFTx08' },
+    'project-4': { name: 'Humanoid Robotics', focus: 'Leg actuation board and sensor integration' },
+    'project-6': { name: 'Audio Equalizer', focus: 'Analog filters, summing and crossover circuits' },
+    'project-7': { name: 'Adaptive Cruise Control', focus: 'Noise reduction and sensor lag in MATLAB' },
+    'project-5': { name: 'Fire Evacuation & Live Location', focus: 'Location sharing and evacuation routes' }
+};

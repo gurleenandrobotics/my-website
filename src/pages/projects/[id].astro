@@ -38,7 +38,7 @@ const { Content } = await render(project);
     <article class="mb-16 sm:mb-24">
         <div class:list={['mb-10 grid items-center gap-8', { 'sm:grid-cols-2': project.id === 'project-1' || project.id === 'project-2' }]}>
             <header>
-                <a href="/projects/" class="text-sm underline">Projects</a> · {year}
+                <a href="/projects/" class="text-sm underline">Engineering</a> · {year}
                 <h1 class="my-5 font-serif text-4xl leading-tight sm:text-5xl">{title}</h1>
                 <p class="max-w-lg leading-relaxed">{description}</p>
             </header>
@@ -69,22 +69,22 @@ const { Content } = await render(project);
         {
             project.id === 'project-1' && (
                 <>
-                        <Board />
-                        <ControlLoop />
-                        <a class="mb-6 block underline" href="/lab/#finger">
-                            Move the finger joints
-                        </a>
-                    </>
+                    <Board />
+                    <ControlLoop />
+                    <a class="mb-6 block underline" href="/lab/#finger">
+                        Move the finger joints
+                    </a>
+                </>
             )
         }
         {
             project.id === 'project-3' && (
                 <>
-                        <Timing />
-                        <a class="mb-6 block underline" href="/lab/#clock">
-                            Compare clock trees
-                        </a>
-                    </>
+                    <Timing />
+                    <a class="mb-6 block underline" href="/lab/#clock">
+                        Compare clock trees
+                    </a>
+                </>
             )
         }
         <details open={project.id === 'project-8'} class="border-y py-5">
